@@ -1,0 +1,7 @@
+.env
+*.key
+__pycache__/
+.pytest_cache/
+results_*.csv
+results_*.jsonl
+run_summary.json

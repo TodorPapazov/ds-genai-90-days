@@ -1,0 +1,101 @@
+{
+ "additionalProperties": false,
+ "properties": {
+  "primary_diagnosis": {
+   "enum": [
+    "Heart failure",
+    "COPD exacerbation",
+    "Pneumonia",
+    "Type 2 diabetes, hyperglycemia",
+    "Hip replacement",
+    "Sepsis, urinary source",
+    "Atrial fibrillation",
+    "Cellulitis"
+   ],
+   "title": "Primary Diagnosis",
+   "type": "string"
+  },
+  "age": {
+   "anyOf": [
+    {
+     "maximum": 120,
+     "minimum": 0,
+     "type": "integer"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "description": "age in years, null if not stated",
+   "title": "Age"
+  },
+  "length_of_stay_days": {
+   "anyOf": [
+    {
+     "maximum": 365,
+     "minimum": 0,
+     "type": "integer"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "description": "whole days, null if not stated",
+   "title": "Length Of Stay Days"
+  },
+  "lives_alone": {
+   "title": "Lives Alone",
+   "type": "boolean"
+  },
+  "medications": {
+   "description": "generic drug names, lower case, [] if none",
+   "items": {
+    "type": "string"
+   },
+   "title": "Medications",
+   "type": "array"
+  },
+  "followup_booked": {
+   "title": "Followup Booked",
+   "type": "boolean"
+  },
+  "followup_days": {
+   "anyOf": [
+    {
+     "maximum": 365,
+     "minimum": 1,
+     "type": "integer"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "description": "days until follow-up, null if none",
+   "title": "Followup Days"
+  },
+  "followup_with": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "description": "clinic or specialty, lower case, null if none",
+   "title": "Followup With"
+  }
+ },
+ "required": [
+  "primary_diagnosis",
+  "age",
+  "length_of_stay_days",
+  "lives_alone",
+  "medications",
+  "followup_booked",
+  "followup_days",
+  "followup_with"
+ ],
+ "title": "DischargeExtract",
+ "type": "object"
+}

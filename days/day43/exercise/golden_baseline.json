@@ -1,0 +1,6 @@
+{
+ "_note": "Floors for the golden regression tests. Set from the accepted run (mock on the lesson box: 1.00 everywhere). After a real run, set each floor to what you accept and commit the change with a reason.",
+ "field_floor": {"primary_diagnosis": 0.95, "age": 0.95, "length_of_stay_days": 0.95, "lives_alone": 0.95,
+                 "medications": 0.9, "followup_booked": 0.95, "followup_days": 0.9, "followup_with": 0.95},
+ "max_avg_attempts": 1.5
+}

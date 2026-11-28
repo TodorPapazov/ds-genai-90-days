@@ -708,6 +708,26 @@
     "Discharge notes",
     "Mock client"
    ]
+  },
+  {
+   "day": 43,
+   "folder": "day43",
+   "title": "Structured output: JSON schemas, Pydantic validation with retry on failure, and pytest prompt regression tests over a golden set",
+   "tags": [
+    "Structured output",
+    "JSON Schema",
+    "Pydantic",
+    "Validation",
+    "Retry on failure",
+    "pytest",
+    "Regression tests",
+    "Golden set",
+    "Risk flags",
+    "LLM API",
+    "Python",
+    "Discharge notes",
+    "Mock client"
+   ]
   }
  ]
 }

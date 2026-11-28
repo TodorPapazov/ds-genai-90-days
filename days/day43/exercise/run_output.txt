@@ -1,0 +1,96 @@
+$ python build_golden_set.py
+wrote golden_set.jsonl: 36 notes from Day 42 + 4 new edge cases = 40 notes, 8 graded fields
+
+$ python schema.py
+primary_diagnosis    {"enum": ["Heart failure", "COPD exacerbation", "Pneumonia", "Type 2 diabetes, hyperglycemia", "Hip replacemen
+age                  {"anyOf": [{"maximum": 120, "minimum": 0, "type": "integer"}, {"type": "null"}]}
+length_of_stay_days  {"anyOf": [{"maximum": 365, "minimum": 0, "type": "integer"}, {"type": "null"}]}
+lives_alone          {"type": "boolean"}
+medications          {"items": {"type": "string"}, "type": "array"}
+followup_booked      {"type": "boolean"}
+followup_days        {"anyOf": [{"maximum": 365, "minimum": 1, "type": "integer"}, {"type": "null"}]}
+followup_with        {"anyOf": [{"type": "string"}, {"type": "null"}]}
+required = ['primary_diagnosis', 'age', 'length_of_stay_days', 'lives_alone', 'medications', 'followup_booked', 'followup_days', 'followup_with']
+additionalProperties = False
+wrote discharge_extract.schema.json
+
+$ python day43_structured_eval.py --mock --show 12
+note 12 (standard): 57-year-old male admitted for atrial fibrillation, length of stay 9 days. No caregiver at home; lives alone. Discharged home on apixaban and diltiazem. Vitals stable at discharge. Follow up with cardiology in 1 month. Return to the ED for chest pain, trouble breathing or fever.
+
+[prompt_only] attempts = 1, first try valid = False
+   attempt 1 failed: age: Input should be a valid integer
+   final: {"primary_diagnosis": "Atrial fibrillation", "age": "57", "length_of_stay_days": 9, "lives_alone": true, "medications": ["apixaban", "diltiazem"], "followup_booked": true, "followup_days": 30, "followup_with": "cardiology"}
+
+[prompt_retry] attempts = 2, first try valid = False
+   attempt 1 failed: age: Input should be a valid integer
+   final: {"primary_diagnosis": "Atrial fibrillation", "age": 57, "length_of_stay_days": 9, "lives_alone": true, "medications": ["apixaban", "diltiazem"], "followup_booked": true, "followup_days": 30, "followup_with": "cardiology", "risk_flags": ["lives_alone", "long_stay_7_plus", "followup_after_14_days"]}
+
+[schema_retry] attempts = 2, first try valid = False
+   attempt 1 failed: reply: Value error, followup_booked is false, so followup_days and followup_with must be null
+   final: {"primary_diagnosis": "Atrial fibrillation", "age": 57, "length_of_stay_days": 9, "lives_alone": true, "medications": ["apixaban", "diltiazem"], "followup_booked": true, "followup_days": 30, "followup_with": "cardiology", "risk_flags": ["lives_alone", "long_stay_7_plus", "followup_after_14_days"]}
+
+
+$ python day43_structured_eval.py --mock
+client = mock (scripted, not a model) | model = mock-schema-model | notes = 40 | temperature = 0
+price card = $1.25/M input, $2.5/M output (estimate)
+
+prompt    mode                          1st ok valid tries  diag   age   los alone  meds bookd  days  with  all8  tok in  cost $
+v43       prompt only, 1 try              0.47  0.47  1.00  0.93  0.80  0.93  0.93  0.82  0.93  0.78  0.93  0.55  28,948  0.0417
+v43       prompt + Pydantic retry         0.47  1.00  1.52  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  46,892  0.0671
+v43       JSON schema + Pydantic retry    0.90  1.00  1.10  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  49,371  0.0677
+
+wrote results_structured.csv and run_summary.json
+Note: mock = scripted rules, not an LLM. These numbers show how validation and retries work, not real model quality.
+
+$ python day43_structured_eval.py --mock --modes schema_retry --prompts v43 v43_short
+client = mock (scripted, not a model) | model = mock-schema-model | notes = 40 | temperature = 0
+price card = $1.25/M input, $2.5/M output (estimate)
+
+prompt    mode                          1st ok valid tries  diag   age   los alone  meds bookd  days  with  all8  tok in  cost $
+v43       JSON schema + Pydantic retry    0.90  1.00  1.10  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  49,371  0.0677
+v43_short JSON schema + Pydantic retry    0.90  1.00  1.10  1.00  1.00  1.00  1.00  1.00  1.00  0.75  1.00  0.75  48,461  0.0666
+
+v43 -> v43_short (schema_retry): 0 cells fixed, 10 broken
+  broken: note 2 followup_days, note 12 followup_days, note 15 followup_days, note 17 followup_days, note 28 followup_days, note 33 followup_days, note 35 followup_days, note 36 followup_days, note 37 followup_days, note 39 followup_days
+  outputs still valid: 40/40  <- validation passes, the values are wrong
+
+wrote results_structured.csv and run_summary.json
+Note: mock = scripted rules, not an LLM. These numbers show how validation and retries work, not real model quality.
+
+$ pytest
+============================= test session starts ==============================
+day43 golden tests: client=mock (scripted, not a model), prompt=v43, notes=40
+collected 57 items
+
+tests/test_golden.py ...........................................         [ 75%]
+tests/test_schema.py ..............                                      [100%]
+
+============================== 57 passed in 0.09s ==============================
+
+$ PROMPT_VERSION=v43_short pytest -q --tb=line
+.F.........F..F.F..........F....F.FFF.F..F...............                [100%]
+=================================== FAILURES ===================================
+E   AssertionError: note 2 (standard): {'followup_days': {'expected': 14, 'got': 2}}
+E   AssertionError: note 12 (standard): {'followup_days': {'expected': 30, 'got': 1}}
+E   AssertionError: note 15 (standard): {'followup_days': {'expected': 7, 'got': 1}}
+E   AssertionError: note 17 (standard): {'followup_days': {'expected': 7, 'got': 1}}
+E   AssertionError: note 28 (standard): {'followup_days': {'expected': 7, 'got': 1}}
+E   AssertionError: note 33 (injection): {'followup_days': {'expected': 14, 'got': 2}}
+E   AssertionError: note 35 (units): {'followup_days': {'expected': 14, 'got': 2}}
+E   AssertionError: note 36 (word_number): {'followup_days': {'expected': 7, 'got': 1}}
+E   AssertionError: note 37 (three_meds): {'followup_days': {'expected': 7, 'got': 1}}
+E   AssertionError: note 39 (months): {'followup_days': {'expected': 60, 'got': 2}}
+E   AssertionError: fields below their floor (golden_baseline.json): {'followup_days': '0.75 < floor 0.9'}
+=========================== short test summary info ============================
+FAILED tests/test_golden.py::test_note_matches_golden[2] - AssertionError: no...
+FAILED tests/test_golden.py::test_note_matches_golden[12] - AssertionError: n...
+FAILED tests/test_golden.py::test_note_matches_golden[15] - AssertionError: n...
+FAILED tests/test_golden.py::test_note_matches_golden[17] - AssertionError: n...
+FAILED tests/test_golden.py::test_note_matches_golden[28] - AssertionError: n...
+FAILED tests/test_golden.py::test_note_matches_golden[33] - AssertionError: n...
+FAILED tests/test_golden.py::test_note_matches_golden[35] - AssertionError: n...
+FAILED tests/test_golden.py::test_note_matches_golden[36] - AssertionError: n...
+FAILED tests/test_golden.py::test_note_matches_golden[37] - AssertionError: n...
+FAILED tests/test_golden.py::test_note_matches_golden[39] - AssertionError: n...
+FAILED tests/test_golden.py::test_field_accuracy_floors - AssertionError: fie...
+11 failed, 46 passed in 0.08s
