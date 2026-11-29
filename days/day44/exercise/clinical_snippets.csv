@@ -1,0 +1,41 @@
+note_id,patient_id,topic,note_text
+1,SIM44001,heart_failure,"Admitted for acute on chronic heart failure with leg swelling. Diuresed with IV furosemide, weight down 3 kg. Discharged home on oral furosemide and metoprolol."
+2,SIM44002,heart_failure,"CHF exacerbation, volume overloaded on arrival. Responded to diuretics. Daily weights at home, low salt diet, cardiology visit in 7 days."
+3,SIM44003,heart_failure,Shortness of breath and ankle edema from reduced ejection fraction. Started on sacubitril valsartan. Discharged home with a scale.
+4,SIM44004,heart_failure,"Fluid overload with orthopnea, needed three pillows to sleep. BNP elevated. Water pill dose increased before discharge."
+5,SIM44005,heart_failure,Decompensated HFrEF. Echo shows EF 30 percent. Lasix switched to torsemide. Follow up with heart clinic next week.
+6,SIM44006,copd,"COPD exacerbation with wheezing and productive cough. Treated with nebulizers, prednisone and azithromycin. Discharged home on an albuterol inhaler."
+7,SIM44007,copd,Chronic obstructive lung disease flare after a cold. Needed BiPAP for one night. Steroid taper and inhaler teaching done.
+8,SIM44008,copd,"Emphysema patient, 40 pack-year smoker, short of breath walking to the mailbox. Home oxygen 2 liters arranged."
+9,SIM44009,copd,"AECOPD. Peak flow improved after duonebs. Pulmonology follow up in 2 weeks, smoking cessation counseling given."
+10,SIM44010,copd,"Worsening breathlessness and sputum change in a patient with chronic bronchitis. Tiotropium continued, prednisone burst for 5 days."
+11,SIM44011,pneumonia,"Community acquired pneumonia, right lower lobe infiltrate on chest x-ray. Treated with ceftriaxone and azithromycin, switched to oral antibiotics."
+12,SIM44012,pneumonia,"Fever, cough and crackles at the left base. CXR consolidation. Discharged on amoxicillin clavulanate to finish 7 days."
+13,SIM44013,pneumonia,"CAP in an older adult, oxygen weaned to room air. Blood cultures negative. Primary care follow up in one week."
+14,SIM44014,pneumonia,Lung infection with high fever and chills. Sputum grew strep pneumoniae. Doxycycline at discharge.
+15,SIM44015,pneumonia,"Aspiration pneumonia after a choking episode. Speech therapy swallow study done, diet changed to soft foods."
+16,SIM44016,diabetes,"Type 2 diabetes with hyperglycemia, glucose over 400 on arrival. Insulin glargine started, metformin continued."
+17,SIM44017,diabetes,"Uncontrolled sugars, A1c 11.2 percent. Diabetes educator taught insulin pen use and glucose checks before meals."
+18,SIM44018,diabetes,High blood sugar with dehydration in a patient who stopped her diabetes pills. Restarted on metformin and a basal insulin.
+19,SIM44019,diabetes,DKA resolved after an insulin drip. Transitioned to subcutaneous insulin. Endocrinology follow up in 2 weeks.
+20,SIM44020,diabetes,"Hyperglycemic episode, HbA1c 9.8. Started on a GLP-1 agonist, given a glucometer and a log sheet."
+21,SIM44021,hip_replacement,"Elective total hip replacement on the right. Physical therapy started day one, walking with a walker. Enoxaparin for clot prevention."
+22,SIM44022,hip_replacement,"Status post left THA. Pain controlled with oral medications. Hip precautions reviewed, discharged to home with home health PT."
+23,SIM44023,hip_replacement,Hip arthroplasty for severe osteoarthritis. Incision clean and dry. Orthopedics staple removal in 14 days.
+24,SIM44024,hip_replacement,"Fractured hip after a fall, treated with hemiarthroplasty. Discharged to a rehab facility for strengthening."
+25,SIM44025,hip_replacement,"Joint replacement of the hip, cleared by PT for stairs. Aspirin twice daily for 4 weeks. Surgeon follow up in 2 weeks."
+26,SIM44026,sepsis_uti,Sepsis from a urinary source with fever and low blood pressure. Urine culture grew E. coli. IV fluids and ceftriaxone given.
+27,SIM44027,sepsis_uti,"Urosepsis in an older woman, confused on arrival. Lactate cleared after fluids. Oral cephalexin to complete the course."
+28,SIM44028,sepsis_uti,"Kidney infection with flank pain and rigors, pyelonephritis on CT. Blood cultures positive, switched to ciprofloxacin."
+29,SIM44029,sepsis_uti,UTI that progressed to sepsis. Foley catheter removed. Discharged on antibiotics with a repeat urine test in a week.
+30,SIM44030,sepsis_uti,"Septic shock from a bladder infection, briefly in the ICU on pressors. Now stable on oral antibiotics."
+31,SIM44031,afib,"Atrial fibrillation with rapid ventricular response, heart rate 140. Rate controlled with diltiazem. Started apixaban."
+32,SIM44032,afib,"New onset AFib found on ECG after palpitations. CHA2DS2-VASc score 3, anticoagulation started. Cardiology in 3 days."
+33,SIM44033,afib,Irregular heartbeat and fluttering in the chest. Converted to sinus rhythm after cardioversion. Metoprolol continued.
+34,SIM44034,afib,"A-fib with RVR in the setting of infection. Rhythm controlled, blood thinner warfarin with INR checks at the clinic."
+35,SIM44035,afib,"Paroxysmal atrial fibrillation, racing heart at night. Heart monitor for 2 weeks, apixaban twice daily."
+36,SIM44036,cellulitis,"Cellulitis of the left lower leg with redness and warmth. IV cefazolin, then oral cephalexin. Borders marked and improving."
+37,SIM44037,cellulitis,Skin infection of the forearm spreading from a scratch. No abscess on ultrasound. Discharged on clindamycin.
+38,SIM44038,cellulitis,"Red, swollen, painful shin, soft tissue infection. Leg elevated, antibiotics for 10 days. Wound clinic follow up."
+39,SIM44039,cellulitis,"Abscess on the thigh drained at the bedside, surrounding cellulitis. Sulfamethoxazole trimethoprim for MRSA coverage."
+40,SIM44040,cellulitis,"Lower extremity cellulitis in a diabetic patient. Foot checked, no ulcer. Antibiotics switched to oral before discharge."

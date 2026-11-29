@@ -1,0 +1,6 @@
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8
+pytest>=8
+# optional, for the local model (about 90 MB download the first time, CPU is fine):
+# sentence-transformers>=3.0

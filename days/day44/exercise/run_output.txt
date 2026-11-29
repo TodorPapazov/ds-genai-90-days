@@ -1,0 +1,102 @@
+$ python3 build_snippets.py
+wrote clinical_snippets.csv (40 simulated snippets, 8 topics) and similarity_queries.csv (8 labeled queries, 5 relevant notes each)
+
+$ python3 day44_embeddings_eval.py --embedders tfidf hash
+== 1. Cosine vs dot vs Euclidean (toy vectors) ==
+  a vs b = 2a (same direction, twice as long): dot 10.00  cosine 1.000  euclidean 2.236
+  a vs c (different direction): dot 4.00  cosine 0.763  euclidean 1.581
+  Raw: dot and euclidean disagree about which is closer. Cosine says b points the same way as a.
+  After L2 normalize: a.b 1.000  a.c 0.763; |a-b|^2 0.000 = 2 - 2*cos 0.000; |a-c|^2 0.474 = 0.474
+
+== 2. Does the metric change the top 5? (raw TF-IDF counts, 8 queries) ==
+  raw       : top-5 overlap with cosine  dot 0.85  euclidean 0.53
+  normalized: top-5 overlap with cosine  dot 1.00  euclidean 1.00
+  Raw vector length vs note length (words): correlation 0.93. Normalize, and all three give the same ranking.
+
+== 3. Find similar notes: 8 labeled queries, 5 relevant notes each, cosine on normalized vectors ==
+
+  embedder  dim   P@1   P@3   P@5  R@5  R@10  note-to-note P@4  cos same/other topic  secs
+  tfidf     369  0.88  0.62  0.60  0.60  0.73        0.26             0.05 / 0.02       0.0
+  hash      256  0.50  0.38  0.33  0.33  0.48        0.17             0.16 / 0.12       0.0
+
+== 4. Cost (estimate: characters / 4) ==
+  This run: 1,301 tokens (40 notes + 8 queries, about 30 tokens per note)
+  API at $0.02/1M tokens = $0.00002 per 1K tokens: this run $0.000026; 1 million notes like these about $0.59
+  Snowflake AI_EMBED arctic-embed-m-v1.5 at 0.03 credits/1M tokens: this run 0.000039 credits; 1 million notes about 0.89 credits (plus warehouse time)
+
+wrote embedding_card.json and results_neighbors.csv
+
+(sentence-transformers 6.3.0 + torch 2.15.0 CPU installed for the next runs)
+$ python day44_embeddings_eval.py --show 1
+== 1. Cosine vs dot vs Euclidean (toy vectors) ==
+  a vs b = 2a (same direction, twice as long): dot 10.00  cosine 1.000  euclidean 2.236
+  a vs c (different direction): dot 4.00  cosine 0.763  euclidean 1.581
+  Raw: dot and euclidean disagree about which is closer. Cosine says b points the same way as a.
+  After L2 normalize: a.b 1.000  a.c 0.763; |a-b|^2 0.000 = 2 - 2*cos 0.000; |a-c|^2 0.474 = 0.474
+
+== 2. Does the metric change the top 5? (raw TF-IDF counts, 8 queries) ==
+  raw       : top-5 overlap with cosine  dot 0.85  euclidean 0.53
+  normalized: top-5 overlap with cosine  dot 1.00  euclidean 1.00
+  Raw vector length vs note length (words): correlation 0.93. Normalize, and all three give the same ranking.
+
+== 3. Find similar notes: 8 labeled queries, 5 relevant notes each, cosine on normalized vectors ==
+
+  [tfidf] query 1: "patient going home on diuretics after fluid buildup from a weak heart" (relevant: heart_failure)
+   1. HIT  cos 0.207  note  2 [heart_failure] CHF exacerbation, volume overloaded on arrival. Responded to diuretics...
+   2. miss cos 0.187  note 35 [afib] Paroxysmal atrial fibrillation, racing heart at night. Heart monitor f...
+   3. miss cos 0.155  note  8 [copd] Emphysema patient, 40 pack-year smoker, short of breath walking to the...
+   4. HIT  cos 0.143  note  4 [heart_failure] Fluid overload with orthopnea, needed three pillows to sleep. BNP elev...
+   5. miss cos 0.136  note 22 [hip_replacement] Status post left THA. Pain controlled with oral medications. Hip preca...
+
+  [hash] query 1: "patient going home on diuretics after fluid buildup from a weak heart" (relevant: heart_failure)
+   1. miss cos 0.312  note  8 [copd] Emphysema patient, 40 pack-year smoker, short of breath walking to the...
+   2. miss cos 0.274  note 18 [diabetes] High blood sugar with dehydration in a patient who stopped her diabete...
+   3. HIT  cos 0.238  note  3 [heart_failure] Shortness of breath and ankle edema from reduced ejection fraction. St...
+   4. miss cos 0.228  note 10 [copd] Worsening breathlessness and sputum change in a patient with chronic b...
+   5. miss cos 0.223  note 20 [diabetes] Hyperglycemic episode, HbA1c 9.8. Started on a GLP-1 agonist, given a ...
+
+  [st] query 1: "patient going home on diuretics after fluid buildup from a weak heart" (relevant: heart_failure)
+   1. HIT  cos 0.570  note  2 [heart_failure] CHF exacerbation, volume overloaded on arrival. Responded to diuretics...
+   2. HIT  cos 0.498  note  1 [heart_failure] Admitted for acute on chronic heart failure with leg swelling. Diurese...
+   3. HIT  cos 0.426  note  3 [heart_failure] Shortness of breath and ankle edema from reduced ejection fraction. St...
+   4. miss cos 0.410  note 26 [sepsis_uti] Sepsis from a urinary source with fever and low blood pressure. Urine ...
+   5. miss cos 0.382  note 29 [sepsis_uti] UTI that progressed to sepsis. Foley catheter removed. Discharged on a...
+
+  embedder  dim   P@1   P@3   P@5  R@5  R@10  note-to-note P@4  cos same/other topic  secs
+  tfidf     369  0.88  0.62  0.60  0.60  0.73        0.26             0.05 / 0.02       0.0
+  hash      256  0.50  0.38  0.33  0.33  0.48        0.17             0.16 / 0.12       0.0
+  st        384  1.00  0.96  0.85  0.85  0.95        0.74             0.45 / 0.21       0.6
+
+== 4. Cost (estimate: characters / 4) ==
+  This run: 1,301 tokens (40 notes + 8 queries, about 30 tokens per note)
+  API at $0.02/1M tokens = $0.00002 per 1K tokens: this run $0.000026; 1 million notes like these about $0.59
+  Snowflake AI_EMBED arctic-embed-m-v1.5 at 0.03 credits/1M tokens: this run 0.000039 credits; 1 million notes about 0.89 credits (plus warehouse time)
+
+wrote embedding_card.json and results_neighbors.csv
+
+$ python day44_embeddings_eval.py --show 7 (only the query 7 view shown)
+  [tfidf] query 7: "irregular fast heart rhythm, started on a blood thinner" (relevant: afib)
+   1. HIT  cos 0.352  note 34 [afib] A-fib with RVR in the setting of infection. Rhythm controlled, blood t...
+   2. HIT  cos 0.285  note 33 [afib] Irregular heartbeat and fluttering in the chest. Converted to sinus rh...
+   3. HIT  cos 0.170  note 35 [afib] Paroxysmal atrial fibrillation, racing heart at night. Heart monitor f...
+   4. HIT  cos 0.140  note 31 [afib] Atrial fibrillation with rapid ventricular response, heart rate 140. R...
+   5. miss cos 0.079  note 28 [sepsis_uti] Kidney infection with flank pain and rigors, pyelonephritis on CT. Blo...
+  [hash] query 7: "irregular fast heart rhythm, started on a blood thinner" (relevant: afib)
+   1. miss cos 0.254  note 18 [diabetes] High blood sugar with dehydration in a patient who stopped her diabete...
+   2. miss cos 0.248  note 20 [diabetes] Hyperglycemic episode, HbA1c 9.8. Started on a GLP-1 agonist, given a ...
+   3. HIT  cos 0.243  note 33 [afib] Irregular heartbeat and fluttering in the chest. Converted to sinus rh...
+   4. miss cos 0.219  note 21 [hip_replacement] Elective total hip replacement on the right. Physical therapy started ...
+   5. HIT  cos 0.208  note 34 [afib] A-fib with RVR in the setting of infection. Rhythm controlled, blood t...
+  [st] query 7: "irregular fast heart rhythm, started on a blood thinner" (relevant: afib)
+   1. HIT  cos 0.544  note 35 [afib] Paroxysmal atrial fibrillation, racing heart at night. Heart monitor f...
+   2. HIT  cos 0.533  note 33 [afib] Irregular heartbeat and fluttering in the chest. Converted to sinus rh...
+   3. HIT  cos 0.493  note 31 [afib] Atrial fibrillation with rapid ventricular response, heart rate 140. R...
+   4. HIT  cos 0.483  note 34 [afib] A-fib with RVR in the setting of infection. Rhythm controlled, blood t...
+   5. HIT  cos 0.465  note 32 [afib] New onset AFib found on ECG after palpitations. CHA2DS2-VASc score 3, ...
+
+$ pytest -q
+7 passed in 0.06s
+
+$ (lesson box only) ApiEmbedder against a LOCAL FAKE /v1/embeddings server, dummy key, no real API
+40 passages in 2 requests (32 + 8), 1 query request; path /v1/embeddings; Authorization: Bearer; body keys encoding_format, input, model;
+inputs prefixed "passage: " / "query: "; replies returned out of order on purpose and the client put them back in input order. shape (40, 8).

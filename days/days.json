@@ -728,6 +728,31 @@
     "Discharge notes",
     "Mock client"
    ]
+  },
+  {
+   "day": 44,
+   "folder": "day44",
+   "title": "Embeddings basics: cosine vs dot vs Euclidean, normalization, brute-force nearest neighbors and a precision@k eval on simulated clinical notes",
+   "tags": [
+    "Embeddings",
+    "Vectors",
+    "Cosine similarity",
+    "Dot product",
+    "Euclidean distance",
+    "L2 normalization",
+    "Nearest neighbors",
+    "numpy",
+    "TF-IDF",
+    "sentence-transformers",
+    "Precision@k",
+    "Recall@k",
+    "PCA",
+    "Embeddings API",
+    "Snowflake AI_EMBED",
+    "VECTOR type",
+    "Clinical notes",
+    "Mock embedder"
+   ]
   }
  ]
 }

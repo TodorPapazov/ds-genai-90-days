@@ -1,0 +1,9 @@
+query_id,topic,query_text,relevant_note_ids
+1,heart_failure,patient going home on diuretics after fluid buildup from a weak heart,1 2 3 4 5
+2,copd,smoker with a lung disease flare who needed breathing treatments and steroids,6 7 8 9 10
+3,pneumonia,chest infection seen on x-ray treated with antibiotics,11 12 13 14 15
+4,diabetes,"very high glucose, new insulin teaching before discharge",16 17 18 19 20
+5,hip_replacement,"after hip surgery, needs walker and physical therapy at home",21 22 23 24 25
+6,sepsis_uti,bloodstream infection that started in the urine,26 27 28 29 30
+7,afib,"irregular fast heart rhythm, started on a blood thinner",31 32 33 34 35
+8,cellulitis,red hot swollen leg skin infection on antibiotics,36 37 38 39 40
