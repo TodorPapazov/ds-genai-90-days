@@ -1,0 +1,213 @@
+{
+ "n": 40000,
+ "k": 10,
+ "faiss": "1.16.0",
+ "real": {
+  "embedder": "st",
+  "dim": 384,
+  "p@5": 0.85
+ },
+ "duckdb_same_top5": true,
+ "full": [
+  {
+   "method": "numpy brute force",
+   "build_s": 0.0,
+   "ms_per_query": 2.1021,
+   "recall@10": 1.0
+  },
+  {
+   "method": "numpy IVF (nprobe 8)",
+   "build_s": 0.51,
+   "ms_per_query": 0.5242,
+   "recall@10": 0.895
+  },
+  {
+   "method": "faiss Flat (exact)",
+   "build_s": 0.03,
+   "ms_per_query": 2.3597,
+   "recall@10": 1.0
+  },
+  {
+   "method": "faiss IVF (nprobe 8)",
+   "build_s": 2.02,
+   "ms_per_query": 0.1636,
+   "recall@10": 0.906
+  },
+  {
+   "method": "faiss HNSW (M 32, ef 64)",
+   "build_s": 8.83,
+   "ms_per_query": 0.2175,
+   "recall@10": 0.862
+  }
+ ],
+ "nlist": 200,
+ "nprobe_sweep": [
+  {
+   "nprobe": 1,
+   "numpy_recall": 0.438,
+   "numpy_ms": 0.135,
+   "share_scanned": 0.0093,
+   "faiss_recall": 0.448,
+   "faiss_ms": 0.0486
+  },
+  {
+   "nprobe": 2,
+   "numpy_recall": 0.63,
+   "numpy_ms": 0.181,
+   "share_scanned": 0.0155,
+   "faiss_recall": 0.655,
+   "faiss_ms": 0.0654
+  },
+  {
+   "nprobe": 4,
+   "numpy_recall": 0.802,
+   "numpy_ms": 0.265,
+   "share_scanned": 0.025,
+   "faiss_recall": 0.826,
+   "faiss_ms": 0.095
+  },
+  {
+   "nprobe": 8,
+   "numpy_recall": 0.895,
+   "numpy_ms": 0.452,
+   "share_scanned": 0.047,
+   "faiss_recall": 0.906,
+   "faiss_ms": 0.1662
+  },
+  {
+   "nprobe": 16,
+   "numpy_recall": 0.946,
+   "numpy_ms": 0.835,
+   "share_scanned": 0.0958,
+   "faiss_recall": 0.951,
+   "faiss_ms": 0.2701
+  },
+  {
+   "nprobe": 32,
+   "numpy_recall": 0.974,
+   "numpy_ms": 1.499,
+   "share_scanned": 0.1826,
+   "faiss_recall": 0.975,
+   "faiss_ms": 0.4789
+  }
+ ],
+ "latency_vs_n": [
+  {
+   "n": 1000,
+   "numpy_brute_ms": 0.0477,
+   "nlist": 25,
+   "numpy_ivf_ms": 0.0714,
+   "numpy_ivf_recall": 0.839,
+   "faiss_flat_ms": 0.0344,
+   "faiss_ivf_ms": 0.0172,
+   "faiss_ivf_recall": 0.835,
+   "faiss_hnsw_ms": 0.0523,
+   "faiss_hnsw_recall": 0.991
+  },
+  {
+   "n": 5000,
+   "numpy_brute_ms": 0.3001,
+   "nlist": 71,
+   "numpy_ivf_ms": 0.1498,
+   "numpy_ivf_recall": 0.88,
+   "faiss_flat_ms": 0.2845,
+   "faiss_ivf_ms": 0.0448,
+   "faiss_ivf_recall": 0.884,
+   "faiss_hnsw_ms": 0.145,
+   "faiss_hnsw_recall": 0.95
+  },
+  {
+   "n": 10000,
+   "numpy_brute_ms": 0.5444,
+   "nlist": 100,
+   "numpy_ivf_ms": 0.2192,
+   "numpy_ivf_recall": 0.894,
+   "faiss_flat_ms": 0.5573,
+   "faiss_ivf_ms": 0.0717,
+   "faiss_ivf_recall": 0.907,
+   "faiss_hnsw_ms": 0.1847,
+   "faiss_hnsw_recall": 0.927
+  },
+  {
+   "n": 20000,
+   "numpy_brute_ms": 1.0777,
+   "nlist": 141,
+   "numpy_ivf_ms": 0.3589,
+   "numpy_ivf_recall": 0.905,
+   "faiss_flat_ms": 1.0178,
+   "faiss_ivf_ms": 0.1081,
+   "faiss_ivf_recall": 0.902,
+   "faiss_hnsw_ms": 0.187,
+   "faiss_hnsw_recall": 0.891
+  },
+  {
+   "n": 40000,
+   "numpy_brute_ms": 2.0598,
+   "nlist": 200,
+   "numpy_ivf_ms": 0.4874,
+   "numpy_ivf_recall": 0.895,
+   "faiss_flat_ms": 2.2455,
+   "faiss_ivf_ms": 0.1665,
+   "faiss_ivf_recall": 0.906,
+   "faiss_hnsw_ms": 0.207,
+   "faiss_hnsw_recall": 0.862
+  }
+ ],
+ "filter": {
+  "selectivity": 0.0177,
+  "rows": [
+   {
+    "method": "pre-filter (filter, then rank)",
+    "avg_returned": 10.0,
+    "recall@10": 1.0,
+    "share_with_10": 1.0
+   },
+   {
+    "method": "post-filter, top 10 then filter",
+    "avg_returned": 0.17,
+    "recall@10": 0.018,
+    "share_with_10": 0.0
+   },
+   {
+    "method": "post-filter, top 100 then filter",
+    "avg_returned": 1.64,
+    "recall@10": 0.164,
+    "share_with_10": 0.015
+   },
+   {
+    "method": "post-filter, top 500 then filter",
+    "avg_returned": 6.17,
+    "recall@10": 0.618,
+    "share_with_10": 0.19
+   }
+  ]
+ },
+ "persist": {
+  "mb": 61.8,
+  "save_s": 0.37,
+  "load_s": 0.11,
+  "same": true,
+  "faiss_same": true
+ },
+ "incremental": {
+  "added later, centroids NOT retrained": {
+   "recall_new_topic": 0.313,
+   "recall_old_topics": 0.889,
+   "largest_list": 838,
+   "median_list": 151,
+   "ms_per_query": 0.52
+  },
+  "rebuilt (retrained on all rows)": {
+   "recall_new_topic": 0.874,
+   "recall_old_topics": 0.894,
+   "largest_list": 1068,
+   "median_list": 167,
+   "ms_per_query": 0.488
+  }
+ },
+ "snowflake": {
+  "tokens_per_note": 30,
+  "tokens": 1200000,
+  "credits": 0.036
+ }
+}

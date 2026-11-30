@@ -1,0 +1,109 @@
+(system Python 3.13: numpy, pandas, pyarrow, duckdb; no FAISS, no sentence-transformers)
+$ python3 day45_vector_search.py --n 10000 --embedder tfidf --no-faiss
+== 1. Vector table: 40 notes x 369 dims (tfidf), float32, with metadata columns ==
+   id         topic  note_date          unit
+    1 heart_failure 2026-10-09 Cardiology 4W
+    2 heart_failure 2026-02-05 Cardiology 4W
+    3 heart_failure 2026-05-27   Medicine 6N
+  P@5 on the 8 labeled queries, searched through the store: 0.60 (same vectors as Day 44)
+
+  DuckDB table note_vecs (emb FLOAT[369]), query 1 top 5 by SQL: [2, 35, 8, 4, 22]
+  numpy store top 5: [2, 35, 8, 4, 22]  -> same: True
+  With WHERE unit = 'Cardiology 4W' (a pre-filter): [(2, 'heart_failure'), (35, 'afib'), (4, 'heart_failure'), (1, 'heart_failure'), (31, 'afib')]
+
+== 2. 10,000 synthetic vectors near the 40 note vectors (0.1 s), 15 MB as float32; 200 query vectors ==
+  Exact top 10: 0.95 of neighbors share the query's topic (sanity check of the synthetic set)
+
+== 3. Exact vs approximate search, N = 10,000, top 10, 200 queries one at a time, 1 CPU thread ==
+  method                    build s  ms/query  recall@10
+  numpy brute force            0.00     0.600      1.000
+  numpy IVF (nprobe 8)         0.13     0.210      0.968
+
+== 4. IVF trade-off: nprobe (partitions scanned of 100) vs recall@10 and speed ==
+  nprobe 1  numpy_recall 0.632  numpy_ms 0.055  share_scanned 0.0147
+  nprobe 2  numpy_recall 0.878  numpy_ms 0.074  share_scanned 0.0238
+  nprobe 4  numpy_recall 0.953  numpy_ms 0.114  share_scanned 0.0424
+  nprobe 8  numpy_recall 0.968  numpy_ms 0.204  share_scanned 0.0813
+  nprobe 16  numpy_recall 0.978  numpy_ms 0.375  share_scanned 0.1619
+  nprobe 32  numpy_recall 0.991  numpy_ms 0.679  share_scanned 0.3205
+
+== 5. Latency vs N (ms per query, one query at a time; ANN recall@10 vs exact) ==
+  n 1000  numpy_brute_ms 0.0443  nlist 25  numpy_ivf_ms 0.0616  numpy_ivf_recall 0.85
+  n 5000  numpy_brute_ms 0.2933  nlist 71  numpy_ivf_ms 0.1397  numpy_ivf_recall 0.96
+  n 10000  numpy_brute_ms 0.5711  nlist 100  numpy_ivf_ms 0.1979  numpy_ivf_recall 0.968
+
+== 6. Metadata filter: unit = 'ICU' AND note_date >= 2026-09-01 (1.7% of rows match), top 10, 200 queries ==
+  pre-filter (filter, then rank)     avg results 10.00 of 10; recall@10 vs filtered truth 1.000; queries with all 10: 100%
+  post-filter, top 10 then filter    avg results  0.13 of 10; recall@10 vs filtered truth 0.013; queries with all 10: 0%
+  post-filter, top 100 then filter   avg results  1.62 of 10; recall@10 vs filtered truth 0.162; queries with all 10: 2%
+  post-filter, top 500 then filter   avg results  6.50 of 10; recall@10 vs filtered truth 0.651; queries with all 10: 22%
+
+== 7. Save, reload, and add new notes later ==
+  store: vectors.npy + meta.parquet = 14.8 MB, save 0.02 s, load 0.02 s, same results after reload: True; numpy IVF saved/reloaded same results: True
+  added later, centroids NOT retrained   recall@10 new topic 0.206, old topics 0.969; partition sizes median 82, largest 287; 0.21 ms/query
+  rebuilt (retrained on all rows)        recall@10 new topic 0.971, old topics 0.967; partition sizes median 80, largest 273; 0.21 ms/query
+  (1,333 cellulitis vectors were added after training on 8,667; 31 of the 200 queries are cellulitis)
+
+== 8. Snowflake estimate (not run here) ==
+  10,000 notes x about 30 tokens = 300,000 tokens; AI_EMBED arctic-embed-m-v1.5 at 0.03 credits/1M = 0.009 credits, plus X-Small warehouse time (1 credit/hour, billed per second, 60 s minimum per resume)
+
+wrote vector_card.json, results_latency.csv, note_store/, notes.duckdb
+
+(separate venv: + sentence-transformers 6.3.0, torch 2.15.0 CPU, faiss-cpu 1.16.0)
+$ python day45_vector_search.py
+== 1. Vector table: 40 notes x 384 dims (st), float32, with metadata columns ==
+   id         topic  note_date          unit
+    1 heart_failure 2026-10-09 Cardiology 4W
+    2 heart_failure 2026-02-05 Cardiology 4W
+    3 heart_failure 2026-05-27   Medicine 6N
+  P@5 on the 8 labeled queries, searched through the store: 0.85 (same vectors as Day 44)
+
+  DuckDB table note_vecs (emb FLOAT[384]), query 1 top 5 by SQL: [2, 1, 3, 26, 29]
+  numpy store top 5: [2, 1, 3, 26, 29]  -> same: True
+  With WHERE unit = 'Cardiology 4W' (a pre-filter): [(2, 'heart_failure'), (1, 'heart_failure'), (29, 'sepsis_uti'), (4, 'heart_failure'), (35, 'afib')]
+
+== 2. 40,000 synthetic vectors near the 40 note vectors (0.4 s), 61 MB as float32; 200 query vectors ==
+  Exact top 10: 0.91 of neighbors share the query's topic (sanity check of the synthetic set)
+
+== 3. Exact vs approximate search, N = 40,000, top 10, 200 queries one at a time, 1 CPU thread ==
+  method                    build s  ms/query  recall@10
+  numpy brute force            0.00     2.102      1.000
+  numpy IVF (nprobe 8)         0.51     0.524      0.895
+  faiss Flat (exact)           0.03     2.360      1.000
+  faiss IVF (nprobe 8)         2.02     0.164      0.906
+  faiss HNSW (M 32, ef 64)     8.83     0.217      0.862
+
+== 4. IVF trade-off: nprobe (partitions scanned of 200) vs recall@10 and speed ==
+  nprobe 1  numpy_recall 0.438  numpy_ms 0.135  share_scanned 0.0093  faiss_recall 0.448  faiss_ms 0.0486
+  nprobe 2  numpy_recall 0.63  numpy_ms 0.181  share_scanned 0.0155  faiss_recall 0.655  faiss_ms 0.0654
+  nprobe 4  numpy_recall 0.802  numpy_ms 0.265  share_scanned 0.025  faiss_recall 0.826  faiss_ms 0.095
+  nprobe 8  numpy_recall 0.895  numpy_ms 0.452  share_scanned 0.047  faiss_recall 0.906  faiss_ms 0.1662
+  nprobe 16  numpy_recall 0.946  numpy_ms 0.835  share_scanned 0.0958  faiss_recall 0.951  faiss_ms 0.2701
+  nprobe 32  numpy_recall 0.974  numpy_ms 1.499  share_scanned 0.1826  faiss_recall 0.975  faiss_ms 0.4789
+
+== 5. Latency vs N (ms per query, one query at a time; ANN recall@10 vs exact) ==
+  n 1000  numpy_brute_ms 0.0477  nlist 25  numpy_ivf_ms 0.0714  numpy_ivf_recall 0.839  faiss_flat_ms 0.0344  faiss_ivf_ms 0.0172  faiss_ivf_recall 0.835  faiss_hnsw_ms 0.0523  faiss_hnsw_recall 0.991
+  n 5000  numpy_brute_ms 0.3001  nlist 71  numpy_ivf_ms 0.1498  numpy_ivf_recall 0.88  faiss_flat_ms 0.2845  faiss_ivf_ms 0.0448  faiss_ivf_recall 0.884  faiss_hnsw_ms 0.145  faiss_hnsw_recall 0.95
+  n 10000  numpy_brute_ms 0.5444  nlist 100  numpy_ivf_ms 0.2192  numpy_ivf_recall 0.894  faiss_flat_ms 0.5573  faiss_ivf_ms 0.0717  faiss_ivf_recall 0.907  faiss_hnsw_ms 0.1847  faiss_hnsw_recall 0.927
+  n 20000  numpy_brute_ms 1.0777  nlist 141  numpy_ivf_ms 0.3589  numpy_ivf_recall 0.905  faiss_flat_ms 1.0178  faiss_ivf_ms 0.1081  faiss_ivf_recall 0.902  faiss_hnsw_ms 0.187  faiss_hnsw_recall 0.891
+  n 40000  numpy_brute_ms 2.0598  nlist 200  numpy_ivf_ms 0.4874  numpy_ivf_recall 0.895  faiss_flat_ms 2.2455  faiss_ivf_ms 0.1665  faiss_ivf_recall 0.906  faiss_hnsw_ms 0.207  faiss_hnsw_recall 0.862
+
+== 6. Metadata filter: unit = 'ICU' AND note_date >= 2026-09-01 (1.8% of rows match), top 10, 200 queries ==
+  pre-filter (filter, then rank)     avg results 10.00 of 10; recall@10 vs filtered truth 1.000; queries with all 10: 100%
+  post-filter, top 10 then filter    avg results  0.17 of 10; recall@10 vs filtered truth 0.018; queries with all 10: 0%
+  post-filter, top 100 then filter   avg results  1.64 of 10; recall@10 vs filtered truth 0.164; queries with all 10: 2%
+  post-filter, top 500 then filter   avg results  6.17 of 10; recall@10 vs filtered truth 0.618; queries with all 10: 19%
+
+== 7. Save, reload, and add new notes later ==
+  store: vectors.npy + meta.parquet = 61.8 MB, save 0.37 s, load 0.11 s, same results after reload: True; numpy IVF saved/reloaded same results: True; FAISS IVF write_index/read_index same results: True
+  added later, centroids NOT retrained   recall@10 new topic 0.313, old topics 0.889; partition sizes median 151, largest 838; 0.52 ms/query
+  rebuilt (retrained on all rows)        recall@10 new topic 0.874, old topics 0.894; partition sizes median 167, largest 1068; 0.49 ms/query
+  (4,989 cellulitis vectors were added after training on 35,011; 23 of the 200 queries are cellulitis)
+
+== 8. Snowflake estimate (not run here) ==
+  40,000 notes x about 30 tokens = 1,200,000 tokens; AI_EMBED arctic-embed-m-v1.5 at 0.03 credits/1M = 0.036 credits, plus X-Small warehouse time (1 credit/hour, billed per second, 60 s minimum per resume)
+
+wrote vector_card.json, results_latency.csv, note_store/, notes.duckdb
+
+$ pytest -q
+7 passed in 0.30s

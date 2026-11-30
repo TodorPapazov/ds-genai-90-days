@@ -1,0 +1,9 @@
+numpy>=1.26
+pandas>=2.0
+pyarrow>=14        # parquet files for the saved store
+duckdb>=1.0        # the SQL vector table (FLOAT[384] + array_cosine_similarity)
+matplotlib>=3.8
+pytest>=8
+# optional:
+# faiss-cpu>=1.8              fast exact and approximate indexes (IVF, HNSW) in C++
+# sentence-transformers>=3.0  the local all-MiniLM-L6-v2 model from Day 44 (else TF-IDF is used)

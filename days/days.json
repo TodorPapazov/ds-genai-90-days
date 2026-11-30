@@ -753,6 +753,32 @@
     "Clinical notes",
     "Mock embedder"
    ]
+  },
+  {
+   "day": 45,
+   "folder": "day45",
+   "title": "Vector search: a vector table with metadata, exact vs IVF and HNSW indexes, recall vs latency, pre vs post filtering on simulated clinical notes",
+   "tags": [
+    "Vector search",
+    "Vector table",
+    "Metadata filtering",
+    "Pre-filter vs post-filter",
+    "ANN",
+    "IVF",
+    "HNSW",
+    "FAISS",
+    "k-means",
+    "Recall@k",
+    "Latency",
+    "Index persistence",
+    "Incremental adds",
+    "DuckDB",
+    "numpy",
+    "Snowflake VECTOR type",
+    "AI_EMBED",
+    "VECTOR_COSINE_SIMILARITY",
+    "Clinical notes"
+   ]
   }
  ]
 }
