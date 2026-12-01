@@ -1,0 +1,6 @@
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8
+pytest>=8
+# optional:
+# sentence-transformers>=3.0  the local all-MiniLM-L6-v2 model from Day 44 (else TF-IDF and the hash mock are used)

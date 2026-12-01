@@ -779,6 +779,29 @@
     "VECTOR_COSINE_SIMILARITY",
     "Clinical notes"
    ]
+  },
+  {
+   "day": 46,
+   "folder": "day46",
+   "title": "Chunking long clinical notes: fixed, overlap, sentence, recursive and section-aware chunks, recall@k and MRR, local MiniLM vs Snowflake Cortex",
+   "tags": [
+    "Chunking",
+    "Fixed-size chunks",
+    "Overlap",
+    "Sentence chunks",
+    "Recursive splitting",
+    "Section-aware chunking",
+    "Chunk metadata",
+    "Recall@k",
+    "MRR",
+    "Embeddings",
+    "MiniLM",
+    "Snowflake Cortex",
+    "SPLIT_TEXT_RECURSIVE_CHARACTER",
+    "EMBED_TEXT_768",
+    "RAG",
+    "Clinical notes"
+   ]
   }
  ]
 }

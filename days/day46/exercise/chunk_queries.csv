@@ -1,0 +1,43 @@
+qid,note_id,section,key,query
+1,1,MEDICATIONS,Furosemide was increased to 40 mg twice daily,Which patient had the water pill dose raised to twice a day for leg swelling that would not go down?
+2,1,HPI,salty soup at a family reunion,heart failure flare that started after a high sodium meal at a family gathering
+3,2,PLAN,pulmonary rehabilitation three times a week,Who was sent to lung rehab several days a week after discharge?
+4,3,COURSE,grew Streptococcus pneumoniae sensitive to ceftriaxone,What organism grew in the sputum and which antibiotic was it susceptible to?
+5,3,ALLERGIES,Penicillin causes hives,patient allergic to penicillin with an itchy rash reaction
+6,4,COURSE,Lactate peaked at 4.8,highest lactic acid level during the septic shock admission
+7,4,FOLLOW_UP,Repeat urine culture in one week,When should the urine culture be rechecked after the kidney infection?
+8,5,MEDICATIONS,Insulin glargine 22 units at bedtime,long acting insulin dose at night for the patient admitted with ketoacidosis
+9,5,HPI,Ran out of insulin four days before admission,Why did the diabetic patient stop taking insulin before coming in?
+10,6,ASSESSMENT,with expressive aphasia,stroke patient who had trouble getting words out
+11,6,PLAN,swallow re-evaluation before advancing to thin liquids,When can the stroke patient move from thickened drinks to regular liquids?
+12,7,MEDICATIONS,aspirin was stopped to lower bleeding risk,Which atrial fibrillation patient had aspirin discontinued when the blood thinner was started?
+13,8,COURSE,right hip hemiarthroplasty on hospital day 2,What surgery was done for the broken hip and on which day?
+14,8,FOLLOW_UP,Staple removal at the orthopedic clinic in 14 days,When are the surgical staples coming out?
+15,9,PLAN,gain of more than 3 pounds in a day,weight gain threshold that should trigger a call to the heart clinic
+16,10,MEDICATIONS,Prednisone 40 mg daily for 5 days,steroid burst length for the emphysema exacerbation
+17,10,PMH,quit in March 2026,When did the COPD patient stop smoking cigarettes?
+18,11,COURSE,small parapneumonic effusion,pneumonia with fluid around the lung on imaging
+19,12,COURSE,narrowed from piperacillin-tazobactam to ceftriaxone,Which septic patient had broad antibiotics de-escalated after the blood culture result?
+20,13,ASSESSMENT,anion gap closed at 11,"When did the ketoacidosis resolve, and what was the gap?"
+21,13,FOLLOW_UP,continuous glucose monitor training,who is getting training on a CGM sensor
+22,14,COURSE,tenecteplase in the emergency department 95 minutes,clot busting drug given how long after the stroke symptoms started
+23,15,COURSE,Cardioverted with 200 joules,electrical shock to restore a normal heart rhythm
+24,15,PLAN,suspected obstructive sleep apnea,Which patient needs an overnight sleep test for possible apnea?
+25,16,PMH,Osteoporosis on alendronate since 2021,bone thinning treated with a bisphosphonate
+26,16,PLAN,removal of loose rugs,fall prevention changes to the house
+27,17,MEDICATIONS,replaced lisinopril after a 36 hour washout,switch from the ACE inhibitor to Entresto and the waiting period
+28,18,COURSE,Required BiPAP for 18 hours,"noninvasive ventilation for CO2 retention, how long"
+29,19,HPI,returning from a cruise to the Bahamas,pneumonia after travel on a ship
+30,19,FOLLOW_UP,Repeat chest X-ray in 6 weeks,follow-up imaging to make sure the lung infection cleared
+31,20,ASSESSMENT,creatinine 2.9 from a baseline of 1.0,"kidney function worsened during sepsis, creatinine peak and baseline"
+32,21,HPI,15 pound weight loss and constant thirst,new diabetes presenting with weight loss and drinking a lot
+33,22,MEDICATIONS,Clopidogrel 75 mg daily for 21 days,dual antiplatelet therapy duration after the minor stroke
+34,22,FOLLOW_UP,30 day heart rhythm monitor,wearable monitor to search for an irregular heartbeat as a stroke cause
+35,23,ALLERGIES,Amiodarone caused thyroid problems,rhythm drug that hurt the thyroid
+36,24,COURSE,Postoperative delirium on night 2,confusion after hip surgery
+37,25,PLAN,2 gram sodium diet,salt restriction target for the heart failure patient
+38,26,MEDICATIONS,Tiotropium inhaler once daily added,new long acting maintenance inhaler for COPD
+39,27,ASSESSMENT,Aspiration pneumonia in the setting of dysphagia,lung infection from food going down the wrong way
+40,28,HPI,fever of 102.4 F,nursing home resident found confused with a high temperature
+41,29,PLAN,Hold metformin for 48 hours after the CT contrast,pause the diabetes pill because of imaging dye
+42,30,ASSESSMENT,presenting with vertigo and unsteady gait,stroke that showed up as dizziness and trouble walking
