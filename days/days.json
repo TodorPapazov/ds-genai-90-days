@@ -802,6 +802,29 @@
     "RAG",
     "Clinical notes"
    ]
+  },
+  {
+   "day": 47,
+   "folder": "day47",
+   "title": "Hybrid search: BM25 keywords plus vectors, weighted blend and Reciprocal Rank Fusion, cross-encoder reranking, recall@k and MRR, Snowflake Cortex Search",
+   "tags": [
+    "Hybrid search",
+    "BM25",
+    "Keyword search",
+    "Dense retrieval",
+    "Embeddings",
+    "MiniLM",
+    "Score normalization",
+    "Weighted blend",
+    "Reciprocal Rank Fusion",
+    "Reranking",
+    "Cross-encoder",
+    "Recall@k",
+    "MRR",
+    "Snowflake Cortex Search",
+    "RAG",
+    "Clinical notes"
+   ]
   }
  ]
 }
