@@ -1,0 +1,7 @@
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8
+pytest>=8
+# optional:
+# sentence-transformers>=3.0  local all-MiniLM-L6-v2 dense model; without it the script uses a numpy LSA dense fallback
+# a real LLM (--llm real) needs no extra package: llm_client.py uses the standard library and a key in LLM_API_KEY / XAI_API_KEY

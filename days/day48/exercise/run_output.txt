@@ -1,0 +1,145 @@
+(system Python 3.13: numpy, pandas; no sentence-transformers; no LLM key: MOCK LLM)
+$ python3 queries_gen.py
+80 notes; 126 queries 42 semantic, 42 keyword, 42 abbrev
+
+$ python3 day48_query_transform.py --dense lsa
+== 3. Every strategy by query type (dense = LSA (numpy fallback); baseline = Day 47 hybrid RRF k=60 on the raw query) ==
+                                  R@5 semantic  R@5 keyword  R@5 abbrev  R@5 all  MRR all
+method                                                                                   
+BM25 (raw)                                0.45         1.00        0.71     0.72     0.71
+dense LSA (numpy fallback) (raw)          0.19         0.67        0.33     0.40     0.37
+hybrid RRF (Day 47 baseline)              0.19         0.81        0.38     0.46     0.44
+rewrite + hybrid                          0.19         0.81        0.43     0.48     0.44
+multi-query (3) + RRF                     0.33         0.81        0.74     0.63     0.57
+HyDE + hybrid                             0.38         0.86        0.67     0.63     0.58
+multi-query + HyDE                        0.38         0.79        0.64     0.60     0.56
+                                  MRR semantic  MRR keyword  MRR abbrev
+method                                                                 
+BM25 (raw)                                0.42         1.00        0.71
+dense LSA (numpy fallback) (raw)          0.18         0.63        0.30
+hybrid RRF (Day 47 baseline)              0.18         0.77        0.37
+rewrite + hybrid                          0.18         0.77        0.36
+multi-query (3) + RRF                     0.28         0.76        0.68
+HyDE + hybrid                             0.38         0.79        0.57
+multi-query + HyDE                        0.31         0.76        0.63
+  check: baseline on the 84 Day 47 queries only -> R@5 0.50, MRR 0.48 (Day 47 reported 0.71 / 0.67 with MiniLM)
+  rewrite + hybrid         vs baseline: first hit moved up for 12 queries, down for 12
+  multi-query (3) + RRF    vs baseline: first hit moved up for 34 queries, down for 6
+  HyDE + hybrid            vs baseline: first hit moved up for 41 queries, down for 15
+  multi-query + HyDE       vs baseline: first hit moved up for 34 queries, down for 13
+
+(separate venv: + sentence-transformers 6.3.0, torch 2.15.0 CPU, all-MiniLM-L6-v2; MOCK LLM)
+$ python day48_query_transform.py
+== 1. Data: 80 SIMULATED discharge summaries -> 1144 section-aware chunks (<= 800 chars, [SECTION] prefix) ==
+  126 labeled queries: 42 semantic, 42 keyword, 42 abbrev (same 42 facts, three ways of asking)
+  semantic q1: 'Which patient had the water pill dose raised to twice a day for leg swelling that would not go down?'
+  keyword  q43: 'furosemide 40 mg'
+  abbrev   q85: 'CHF pt w/ SOB, lasix incr to 40 BID'
+  relevant = note 1 AND the chunk contains 'Furosemide was increased to 40 mg twice daily'
+  (one query = 0.024 of recall within a 42-query type, 0.008 across all 126)
+
+== 2. Query rewriting and normalization (LLM = MOCK, offline, deterministic) ==
+  abbreviation table: 109 entries; 40 of 42 abbrev queries contain at least one known abbreviation
+  'CHF pt w/ SOB, lasix incr to 40 BID'
+     rules -> 'congestive heart failure patient with shortness of breath, furosemide increased to 40 twice daily'
+  'DM2 hold metformin 48h post CT contrast'
+     rules -> 'type 2 diabetes hold metformin 48 hour post CT contrast'
+  'DKA pt lantus 22u qHS'
+     rules -> 'diabetic ketoacidosis patient insulin glargine 22 units at bedtime'
+  "AFib pt ASA d/c'd, bleeding risk on DOAC"
+     rules -> 'atrial fibrillation patient aspirin stopped, bleeding risk on anticoagulant'
+  'OP on fosamax since 2021'
+     rules -> 'outpatient on alendronate since 2021'
+  note the last one: a context-free table reads OP as 'outpatient'; here it meant osteoporosis
+
+== 3. Every strategy by query type (dense = MiniLM; baseline = Day 47 hybrid RRF k=60 on the raw query) ==
+                              R@5 semantic  R@5 keyword  R@5 abbrev  R@5 all  MRR all
+method                                                                               
+BM25 (raw)                            0.45         1.00        0.71     0.72     0.71
+dense MiniLM (raw)                    0.40         0.81        0.36     0.52     0.49
+hybrid RRF (Day 47 baseline)          0.50         0.93        0.57     0.67     0.62
+rewrite + hybrid                      0.55         0.93        0.69     0.72     0.69
+multi-query (3) + RRF                 0.76         0.93        0.81     0.83     0.78
+HyDE + hybrid                         0.64         0.93        0.83     0.80     0.72
+multi-query + HyDE                    0.74         0.93        0.79     0.82     0.77
+                              MRR semantic  MRR keyword  MRR abbrev
+method                                                             
+BM25 (raw)                            0.42         1.00        0.71
+dense MiniLM (raw)                    0.35         0.81        0.31
+hybrid RRF (Day 47 baseline)          0.43         0.91        0.52
+rewrite + hybrid                      0.48         0.91        0.68
+multi-query (3) + RRF                 0.63         0.91        0.80
+HyDE + hybrid                         0.53         0.87        0.75
+multi-query + HyDE                    0.68         0.89        0.76
+  check: baseline on the 84 Day 47 queries only -> R@5 0.71, MRR 0.67 (Day 47 reported 0.71 / 0.67 with MiniLM)
+  rewrite + hybrid         vs baseline: first hit moved up for 19 queries, down for 6
+  multi-query (3) + RRF    vs baseline: first hit moved up for 37 queries, down for 2
+  HyDE + hybrid            vs baseline: first hit moved up for 31 queries, down for 14
+  multi-query + HyDE       vs baseline: first hit moved up for 36 queries, down for 10
+
+== 4. Multi-query: original + N LLM variants, each searched by BM25 and dense, all lists fused with RRF ==
+          R@5 semantic  R@5 keyword  R@5 abbrev  R@5 all  MRR all  lists  ms/query
+variants                                                                          
+0                 0.50         0.93        0.57     0.67     0.62      2      1.60
+1                 0.55         0.93        0.83     0.77     0.72      4      2.47
+2                 0.62         0.93        0.83     0.79     0.75      6      3.55
+3                 0.76         0.93        0.81     0.83     0.78      8      6.40
+  variants = 0 is the Day 47 baseline; each variant adds 2 searches and 1 query embedding, the LLM call is one call for all 3
+  variants for q1: 'Which patient had the water pill dose raised to twice a day for leg swelling that would not go down?' | 'Which patient had the diuretic furosemide dose increased to twice a day for ankle swelling edema that would not go down?' | 'diuretic furosemide dose increased twice day ankle swelling edema would not go down'
+
+== 5. HyDE: embed a hypothetical answer passage instead of the question ==
+                                    R@5 semantic  R@5 keyword  R@5 abbrev  R@5 all  MRR all
+method                                                                                     
+dense MiniLM, question                      0.40         0.81        0.36     0.52     0.49
+dense MiniLM, HyDE passage                  0.64         0.79        0.62     0.68     0.63
+hybrid, question (baseline)                 0.50         0.93        0.57     0.67     0.62
+hybrid, HyDE dense + BM25 question          0.64         0.93        0.83     0.80     0.72
+  q1 question: 'Which patient had the water pill dose raised to twice a day for leg swelling that would not go down?'
+        HyDE passage: '[MEDICATIONS] Had the diuretic furosemide dose increased to twice a day for ankle swelling edema that would not go down.'
+  risk: a real LLM may invent details (a dose, a date) that pull in the WRONG patient; keep BM25 on the original words
+
+== 6. Router: rules pick one strategy per query (no LLM call for the decision) ==
+routed as  semantic  keyword  abbrev
+true type                           
+semantic         41        1       0
+keyword           0       42       0
+abbrev            0        2      40
+  routing accuracy 0.98; routes: abbrev -> rewrite + hybrid; keyword -> BM25 only; semantic -> HyDE + hybrid
+  semantic: router R@5 0.62 MRR 0.52 | baseline 0.50 / 0.43 | best fixed (picked after the fact) multi-query + HyDE 0.74 / 0.68
+  keyword : router R@5 1.00 MRR 1.00 | baseline 0.93 / 0.91 | best fixed (picked after the fact) BM25 (raw) 1.00 / 1.00
+  abbrev  : router R@5 0.71 MRR 0.70 | baseline 0.57 / 0.52 | best fixed (picked after the fact) multi-query (3) + RRF 0.81 / 0.80
+  all: router R@5 0.78, MRR 0.74, with 0.64 LLM calls per query on average
+
+== 7. Cost and latency per query: what each strategy adds on top of retrieval ==
+                      method  llm_calls  query_embeds  prompt_tokens  completion_tokens  retrieval_ms llm_ms_measured usd_per_1k_queries sf_credits_per_1k_queries  recall@5  mrr@10
+                  BM25 (raw)       0.00          0.00           0.00               0.00          0.05           0.000              0.000                    0.0000      0.72    0.71
+          dense MiniLM (raw)       0.00          1.00           0.00               0.00          0.66           0.000              0.000                    0.0000      0.52    0.49
+hybrid RRF (Day 47 baseline)       0.00          1.00           0.00               0.00          2.32           0.000              0.000                    0.0000      0.67    0.62
+            rewrite + hybrid       1.00          1.00          92.18              11.30          2.07           0.021              0.143                    0.0137      0.72    0.69
+       multi-query (3) + RRF       1.00          4.00         124.02              38.28          4.87           0.166              0.251                    0.0214      0.83    0.78
+               HyDE + hybrid       1.00          1.00         121.78              13.64          2.36           0.161              0.186                    0.0179      0.80    0.72
+          multi-query + HyDE       2.00          5.00         245.79              51.92          6.93           0.327              0.437                    0.0393      0.82    0.77
+              router (rules)       0.64          0.64          68.89               8.03          1.44           0.059              0.106                    0.0102      0.78    0.74
+  tokens are estimates (about 4 characters per token) from the real prompts and the mock answers; USD at $1.25/$2.5 per 1M in/out (grok-4.3 list price in llm_client.py)
+  llm_ms is the MOCK's time (no network). A real call adds a network round trip per call: run --llm real to measure it
+  all LLM transformations for 126 queries took 0.04 s (378 calls; repeats come from the cache for free, and with --llm real the cache is saved to disk)
+
+== 8. Where the right chunk lands, strategy by strategy (rank 0 = not in the top 10) ==
+  q85 (abbrev) 'CHF pt w/ SOB, lasix incr to 40 BID'
+    rewrite: 'congestive heart failure patient with shortness of breath, furosemide increased to 40 twice daily'
+    BM25 (raw): 0  dense MiniLM (raw): 0  hybrid RRF (Day 47 baseline): 0  rewrite + hybrid: 1  multi-query (3) + RRF: 1  HyDE + hybrid: 2  multi-query + HyDE: 1  router (rules): 1
+  q2 (semantic) 'heart failure flare that started after a high sodium meal at a family gathering'
+    rewrite: 'heart failure flare that started after a high sodium meal at a family gathering'
+    BM25 (raw): 0  dense MiniLM (raw): 0  hybrid RRF (Day 47 baseline): 0  rewrite + hybrid: 0  multi-query (3) + RRF: 3  HyDE + hybrid: 2  multi-query + HyDE: 2  router (rules): 2
+  q97 (abbrev) 'hip fx s/p hemiarthroplasty HD2'
+    rewrite: 'hip fracture status post hemiarthroplasty hospital day 2'
+    BM25 (raw): 1  dense MiniLM (raw): 0  hybrid RRF (Day 47 baseline): 1  rewrite + hybrid: 5  multi-query (3) + RRF: 1  HyDE + hybrid: 2  multi-query + HyDE: 2  router (rules): 5
+
+== 9. Snowflake estimate (NOT run; SQL in snowflake_cortex_query_rewrite_note.md) ==
+  rewriting all 126 queries with SNOWFLAKE.CORTEX.COMPLETE('llama3.1-8b', ...): about 13,039 tokens -> about 0.0017 AI credits (0.132 per 1M tokens), plus X-Small warehouse time (AUTO_SUSPEND = 60)
+  the Cortex Search service itself costs the same as Day 47 (serving per GB-month while resumed): suspend or drop it after
+
+wrote transform_card.json, transformed_queries.csv, results_summary.csv, results_cost.csv
+
+$ pytest -q
+12 passed in 0.38s

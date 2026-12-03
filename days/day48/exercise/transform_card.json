@@ -1,0 +1,849 @@
+{
+ "queries": 126,
+ "chunks": 1144,
+ "notes": 80,
+ "n_semantic": 42,
+ "n_keyword": 42,
+ "n_abbrev": 42,
+ "rewrite_examples": [
+  {
+   "query": "CHF pt w/ SOB, lasix incr to 40 BID",
+   "rules": "congestive heart failure patient with shortness of breath, furosemide increased to 40 twice daily",
+   "llm_rewrite": "congestive heart failure patient with shortness of breath, furosemide increased to 40 twice daily"
+  },
+  {
+   "query": "DM2 hold metformin 48h post CT contrast",
+   "rules": "type 2 diabetes hold metformin 48 hour post CT contrast",
+   "llm_rewrite": "type 2 diabetes hold metformin 48 hour post CT contrast"
+  },
+  {
+   "query": "DKA pt lantus 22u qHS",
+   "rules": "diabetic ketoacidosis patient insulin glargine 22 units at bedtime",
+   "llm_rewrite": "diabetic ketoacidosis patient insulin glargine 22 units at bedtime"
+  },
+  {
+   "query": "AFib pt ASA d/c'd, bleeding risk on DOAC",
+   "rules": "atrial fibrillation patient aspirin stopped, bleeding risk on anticoagulant",
+   "llm_rewrite": "atrial fibrillation patient aspirin stopped, bleeding risk on anticoagulant"
+  },
+  {
+   "query": "OP on fosamax since 2021",
+   "rules": "outpatient on alendronate since 2021",
+   "llm_rewrite": "outpatient on alendronate since 2021"
+  }
+ ],
+ "abbr_entries": 109,
+ "abbr_hit": 40,
+ "dense": "st",
+ "dense_label": "MiniLM",
+ "d47_check": {
+  "recall@1": 0.6309523809523809,
+  "recall@3": 0.6785714285714286,
+  "recall@5": 0.7142857142857143,
+  "recall@10": 0.7857142857142857,
+  "mrr@10": 0.6695436507936507
+ },
+ "multi": [
+  {
+   "variants": 0,
+   "lists": 2,
+   "qtype": "semantic",
+   "recall@1": 0.38095238095238093,
+   "recall@3": 0.4523809523809524,
+   "recall@5": 0.5,
+   "recall@10": 0.5714285714285714,
+   "mrr@10": 0.42936507936507934,
+   "ms_per_query": 1.5999756587483542
+  },
+  {
+   "variants": 0,
+   "lists": 2,
+   "qtype": "keyword",
+   "recall@1": 0.8809523809523809,
+   "recall@3": 0.9047619047619048,
+   "recall@5": 0.9285714285714286,
+   "recall@10": 1.0,
+   "mrr@10": 0.9097222222222221,
+   "ms_per_query": 1.5999756587483542
+  },
+  {
+   "variants": 0,
+   "lists": 2,
+   "qtype": "abbrev",
+   "recall@1": 0.4523809523809524,
+   "recall@3": 0.5238095238095238,
+   "recall@5": 0.5714285714285714,
+   "recall@10": 0.7380952380952381,
+   "mrr@10": 0.5163265306122449,
+   "ms_per_query": 1.5999756587483542
+  },
+  {
+   "variants": 0,
+   "lists": 2,
+   "qtype": "all",
+   "recall@1": 0.5714285714285714,
+   "recall@3": 0.626984126984127,
+   "recall@5": 0.6666666666666666,
+   "recall@10": 0.7698412698412699,
+   "mrr@10": 0.6184712773998489,
+   "ms_per_query": 1.5999756587483542
+  },
+  {
+   "variants": 1,
+   "lists": 4,
+   "qtype": "semantic",
+   "recall@1": 0.40476190476190477,
+   "recall@3": 0.5,
+   "recall@5": 0.5476190476190477,
+   "recall@10": 0.6190476190476191,
+   "mrr@10": 0.46507936507936504,
+   "ms_per_query": 2.470558333337226
+  },
+  {
+   "variants": 1,
+   "lists": 4,
+   "qtype": "keyword",
+   "recall@1": 0.8809523809523809,
+   "recall@3": 0.9047619047619048,
+   "recall@5": 0.9285714285714286,
+   "recall@10": 1.0,
+   "mrr@10": 0.9097222222222221,
+   "ms_per_query": 2.470558333337226
+  },
+  {
+   "variants": 1,
+   "lists": 4,
+   "qtype": "abbrev",
+   "recall@1": 0.7380952380952381,
+   "recall@3": 0.8095238095238095,
+   "recall@5": 0.8333333333333334,
+   "recall@10": 0.9285714285714286,
+   "mrr@10": 0.7873582766439908,
+   "ms_per_query": 2.470558333337226
+  },
+  {
+   "variants": 1,
+   "lists": 4,
+   "qtype": "all",
+   "recall@1": 0.6746031746031746,
+   "recall@3": 0.7380952380952381,
+   "recall@5": 0.7698412698412699,
+   "recall@10": 0.8492063492063492,
+   "mrr@10": 0.720719954648526,
+   "ms_per_query": 2.470558333337226
+  },
+  {
+   "variants": 2,
+   "lists": 6,
+   "qtype": "semantic",
+   "recall@1": 0.5238095238095238,
+   "recall@3": 0.5952380952380952,
+   "recall@5": 0.6190476190476191,
+   "recall@10": 0.7142857142857143,
+   "mrr@10": 0.5647108843537415,
+   "ms_per_query": 3.5525374523930378
+  },
+  {
+   "variants": 2,
+   "lists": 6,
+   "qtype": "keyword",
+   "recall@1": 0.8809523809523809,
+   "recall@3": 0.9047619047619048,
+   "recall@5": 0.9285714285714286,
+   "recall@10": 1.0,
+   "mrr@10": 0.9097222222222221,
+   "ms_per_query": 3.5525374523930378
+  },
+  {
+   "variants": 2,
+   "lists": 6,
+   "qtype": "abbrev",
+   "recall@1": 0.7380952380952381,
+   "recall@3": 0.8095238095238095,
+   "recall@5": 0.8333333333333334,
+   "recall@10": 0.9285714285714286,
+   "mrr@10": 0.7873582766439908,
+   "ms_per_query": 3.5525374523930378
+  },
+  {
+   "variants": 2,
+   "lists": 6,
+   "qtype": "all",
+   "recall@1": 0.7142857142857143,
+   "recall@3": 0.7698412698412699,
+   "recall@5": 0.7936507936507936,
+   "recall@10": 0.8809523809523809,
+   "mrr@10": 0.7539304610733182,
+   "ms_per_query": 3.5525374523930378
+  },
+  {
+   "variants": 3,
+   "lists": 8,
+   "qtype": "semantic",
+   "recall@1": 0.5476190476190477,
+   "recall@3": 0.7619047619047619,
+   "recall@5": 0.7619047619047619,
+   "recall@10": 0.8095238095238095,
+   "mrr@10": 0.6326058201058201,
+   "ms_per_query": 6.399855150765876
+  },
+  {
+   "variants": 3,
+   "lists": 8,
+   "qtype": "keyword",
+   "recall@1": 0.8809523809523809,
+   "recall@3": 0.9047619047619048,
+   "recall@5": 0.9285714285714286,
+   "recall@10": 1.0,
+   "mrr@10": 0.9097222222222221,
+   "ms_per_query": 6.399855150765876
+  },
+  {
+   "variants": 3,
+   "lists": 8,
+   "qtype": "abbrev",
+   "recall@1": 0.7619047619047619,
+   "recall@3": 0.7857142857142857,
+   "recall@5": 0.8095238095238095,
+   "recall@10": 0.9523809523809523,
+   "mrr@10": 0.7992630385487528,
+   "ms_per_query": 6.399855150765876
+  },
+  {
+   "variants": 3,
+   "lists": 8,
+   "qtype": "all",
+   "recall@1": 0.7301587301587301,
+   "recall@3": 0.8174603174603174,
+   "recall@5": 0.8333333333333334,
+   "recall@10": 0.9206349206349206,
+   "mrr@10": 0.7805303602922651,
+   "ms_per_query": 6.399855150765876
+  }
+ ],
+ "hyde": [
+  {
+   "method": "dense MiniLM, question",
+   "qtype": "semantic",
+   "recall@1": 0.30952380952380953,
+   "recall@3": 0.38095238095238093,
+   "recall@5": 0.40476190476190477,
+   "recall@10": 0.42857142857142855,
+   "mrr@10": 0.34943310657596377
+  },
+  {
+   "method": "dense MiniLM, question",
+   "qtype": "keyword",
+   "recall@1": 0.8095238095238095,
+   "recall@3": 0.8095238095238095,
+   "recall@5": 0.8095238095238095,
+   "recall@10": 0.8333333333333334,
+   "mrr@10": 0.8134920634920635
+  },
+  {
+   "method": "dense MiniLM, question",
+   "qtype": "abbrev",
+   "recall@1": 0.2857142857142857,
+   "recall@3": 0.3333333333333333,
+   "recall@5": 0.35714285714285715,
+   "recall@10": 0.35714285714285715,
+   "mrr@10": 0.3075396825396825
+  },
+  {
+   "method": "dense MiniLM, question",
+   "qtype": "all",
+   "recall@1": 0.46825396825396826,
+   "recall@3": 0.5079365079365079,
+   "recall@5": 0.5238095238095238,
+   "recall@10": 0.5396825396825397,
+   "mrr@10": 0.49015495086923655
+  },
+  {
+   "method": "dense MiniLM, HyDE passage",
+   "qtype": "semantic",
+   "recall@1": 0.5238095238095238,
+   "recall@3": 0.5952380952380952,
+   "recall@5": 0.6428571428571429,
+   "recall@10": 0.7142857142857143,
+   "mrr@10": 0.5798280423280423
+  },
+  {
+   "method": "dense MiniLM, HyDE passage",
+   "qtype": "keyword",
+   "recall@1": 0.6904761904761905,
+   "recall@3": 0.7380952380952381,
+   "recall@5": 0.7857142857142857,
+   "recall@10": 0.8095238095238095,
+   "mrr@10": 0.7276455026455027
+  },
+  {
+   "method": "dense MiniLM, HyDE passage",
+   "qtype": "abbrev",
+   "recall@1": 0.5476190476190477,
+   "recall@3": 0.5952380952380952,
+   "recall@5": 0.6190476190476191,
+   "recall@10": 0.6666666666666666,
+   "mrr@10": 0.5746031746031746
+  },
+  {
+   "method": "dense MiniLM, HyDE passage",
+   "qtype": "all",
+   "recall@1": 0.5873015873015873,
+   "recall@3": 0.6428571428571429,
+   "recall@5": 0.6825396825396826,
+   "recall@10": 0.7301587301587301,
+   "mrr@10": 0.6273589065255731
+  },
+  {
+   "method": "hybrid, question (baseline)",
+   "qtype": "semantic",
+   "recall@1": 0.38095238095238093,
+   "recall@3": 0.4523809523809524,
+   "recall@5": 0.5,
+   "recall@10": 0.5714285714285714,
+   "mrr@10": 0.42936507936507934
+  },
+  {
+   "method": "hybrid, question (baseline)",
+   "qtype": "keyword",
+   "recall@1": 0.8809523809523809,
+   "recall@3": 0.9047619047619048,
+   "recall@5": 0.9285714285714286,
+   "recall@10": 1.0,
+   "mrr@10": 0.9097222222222221
+  },
+  {
+   "method": "hybrid, question (baseline)",
+   "qtype": "abbrev",
+   "recall@1": 0.4523809523809524,
+   "recall@3": 0.5238095238095238,
+   "recall@5": 0.5714285714285714,
+   "recall@10": 0.7380952380952381,
+   "mrr@10": 0.5163265306122449
+  },
+  {
+   "method": "hybrid, question (baseline)",
+   "qtype": "all",
+   "recall@1": 0.5714285714285714,
+   "recall@3": 0.626984126984127,
+   "recall@5": 0.6666666666666666,
+   "recall@10": 0.7698412698412699,
+   "mrr@10": 0.6184712773998489
+  },
+  {
+   "method": "hybrid, HyDE dense + BM25 question",
+   "qtype": "semantic",
+   "recall@1": 0.4523809523809524,
+   "recall@3": 0.5714285714285714,
+   "recall@5": 0.6428571428571429,
+   "recall@10": 0.7142857142857143,
+   "mrr@10": 0.5319727891156463
+  },
+  {
+   "method": "hybrid, HyDE dense + BM25 question",
+   "qtype": "keyword",
+   "recall@1": 0.8333333333333334,
+   "recall@3": 0.8809523809523809,
+   "recall@5": 0.9285714285714286,
+   "recall@10": 0.9761904761904762,
+   "mrr@10": 0.8742063492063492
+  },
+  {
+   "method": "hybrid, HyDE dense + BM25 question",
+   "qtype": "abbrev",
+   "recall@1": 0.6666666666666666,
+   "recall@3": 0.8095238095238095,
+   "recall@5": 0.8333333333333334,
+   "recall@10": 0.9285714285714286,
+   "mrr@10": 0.7511904761904762
+  },
+  {
+   "method": "hybrid, HyDE dense + BM25 question",
+   "qtype": "all",
+   "recall@1": 0.6507936507936508,
+   "recall@3": 0.753968253968254,
+   "recall@5": 0.8015873015873016,
+   "recall@10": 0.873015873015873,
+   "mrr@10": 0.7191232048374904
+  }
+ ],
+ "router": {
+  "confusion": {
+   "semantic": {
+    "semantic": 41,
+    "keyword": 0,
+    "abbrev": 0
+   },
+   "keyword": {
+    "semantic": 1,
+    "keyword": 42,
+    "abbrev": 2
+   },
+   "abbrev": {
+    "semantic": 0,
+    "keyword": 0,
+    "abbrev": 40
+   }
+  },
+  "accuracy": 0.9761904761904762,
+  "llm_calls": 0.6428571428571429,
+  "best_fixed": {
+   "semantic": "multi-query + HyDE",
+   "keyword": "BM25 (raw)",
+   "abbrev": "multi-query (3) + RRF"
+  }
+ },
+ "cost": [
+  {
+   "method": "BM25 (raw)",
+   "llm_calls": 0,
+   "query_embeds": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "retrieval_ms": 0.0533527460310512,
+   "llm_ms_measured": 0,
+   "usd_per_1k_queries": 0.0,
+   "sf_credits_per_1k_queries": 0.0,
+   "recall@5": 0.7222222222222222,
+   "mrr@10": 0.7071649029982364
+  },
+  {
+   "method": "dense MiniLM (raw)",
+   "llm_calls": 0,
+   "query_embeds": 1,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "retrieval_ms": 0.6604013015887522,
+   "llm_ms_measured": 0,
+   "usd_per_1k_queries": 0.0,
+   "sf_credits_per_1k_queries": 0.0,
+   "recall@5": 0.5238095238095238,
+   "mrr@10": 0.49015495086923655
+  },
+  {
+   "method": "hybrid RRF (Day 47 baseline)",
+   "llm_calls": 0,
+   "query_embeds": 1,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "retrieval_ms": 2.3240898015732427,
+   "llm_ms_measured": 0,
+   "usd_per_1k_queries": 0.0,
+   "sf_credits_per_1k_queries": 0.0,
+   "recall@5": 0.6666666666666666,
+   "mrr@10": 0.6184712773998489
+  },
+  {
+   "method": "rewrite + hybrid",
+   "llm_calls": 1,
+   "query_embeds": 1,
+   "prompt_tokens": 92.18253968253968,
+   "completion_tokens": 11.301587301587302,
+   "retrieval_ms": 2.0696565000449363,
+   "llm_ms_measured": 0.020869055579024708,
+   "usd_per_1k_queries": 0.14348214285714286,
+   "sf_credits_per_1k_queries": 0.013659904761904762,
+   "recall@5": 0.7222222222222222,
+   "mrr@10": 0.6902651801461326
+  },
+  {
+   "method": "multi-query (3) + RRF",
+   "llm_calls": 1,
+   "query_embeds": 4,
+   "prompt_tokens": 124.01587301587301,
+   "completion_tokens": 38.27777777777778,
+   "retrieval_ms": 4.867293047619381,
+   "llm_ms_measured": 0.16613069001034583,
+   "usd_per_1k_queries": 0.2507142857142857,
+   "sf_credits_per_1k_queries": 0.021422761904761903,
+   "recall@5": 0.8333333333333334,
+   "mrr@10": 0.7805303602922651
+  },
+  {
+   "method": "HyDE + hybrid",
+   "llm_calls": 1,
+   "query_embeds": 1,
+   "prompt_tokens": 121.77777777777777,
+   "completion_tokens": 13.642857142857142,
+   "retrieval_ms": 2.355909952408789,
+   "llm_ms_measured": 0.16071426216512918,
+   "usd_per_1k_queries": 0.1863293650793651,
+   "sf_credits_per_1k_queries": 0.01787552380952381,
+   "recall@5": 0.8015873015873016,
+   "mrr@10": 0.7191232048374904
+  },
+  {
+   "method": "multi-query + HyDE",
+   "llm_calls": 2,
+   "query_embeds": 5,
+   "prompt_tokens": 245.79365079365078,
+   "completion_tokens": 51.920634920634924,
+   "retrieval_ms": 6.931796484134375,
+   "llm_ms_measured": 0.32684495217547505,
+   "usd_per_1k_queries": 0.4370436507936508,
+   "sf_credits_per_1k_queries": 0.039298285714285716,
+   "recall@5": 0.8174603174603174,
+   "mrr@10": 0.7734536407155455
+  },
+  {
+   "method": "router (rules)",
+   "llm_calls": 0.6428571428571429,
+   "query_embeds": 0.6428571428571428,
+   "prompt_tokens": 68.8904006046863,
+   "completion_tokens": 8.027147896195515,
+   "retrieval_ms": 1.4426939811266275,
+   "llm_ms_measured": 0.058921007713740356,
+   "usd_per_1k_queries": 0.10618087049634667,
+   "sf_credits_per_1k_queries": 0.010153116402116401,
+   "recall@5": 0.7777777777777778,
+   "mrr@10": 0.7406714537666919
+  }
+ ],
+ "price": {
+  "in": 1.25,
+  "out": 2.5,
+  "model": "grok-4.3",
+  "sf_per_m": 0.132
+ },
+ "trace": [
+  {
+   "qid": 85,
+   "qtype": "abbrev",
+   "query": "CHF pt w/ SOB, lasix incr to 40 BID",
+   "rewrite": "congestive heart failure patient with shortness of breath, furosemide increased to 40 twice daily",
+   "BM25 (raw)": 0,
+   "dense MiniLM (raw)": 0,
+   "hybrid RRF (Day 47 baseline)": 0,
+   "rewrite + hybrid": 1,
+   "multi-query (3) + RRF": 1,
+   "HyDE + hybrid": 2,
+   "multi-query + HyDE": 1,
+   "router (rules)": 1
+  },
+  {
+   "qid": 2,
+   "qtype": "semantic",
+   "query": "heart failure flare that started after a high sodium meal at a family gathering",
+   "rewrite": "heart failure flare that started after a high sodium meal at a family gathering",
+   "BM25 (raw)": 0,
+   "dense MiniLM (raw)": 0,
+   "hybrid RRF (Day 47 baseline)": 0,
+   "rewrite + hybrid": 0,
+   "multi-query (3) + RRF": 3,
+   "HyDE + hybrid": 2,
+   "multi-query + HyDE": 2,
+   "router (rules)": 2
+  },
+  {
+   "qid": 97,
+   "qtype": "abbrev",
+   "query": "hip fx s/p hemiarthroplasty HD2",
+   "rewrite": "hip fracture status post hemiarthroplasty hospital day 2",
+   "BM25 (raw)": 1,
+   "dense MiniLM (raw)": 0,
+   "hybrid RRF (Day 47 baseline)": 1,
+   "rewrite + hybrid": 5,
+   "multi-query (3) + RRF": 1,
+   "HyDE + hybrid": 2,
+   "multi-query + HyDE": 2,
+   "router (rules)": 5
+  }
+ ],
+ "snowflake": {
+  "queries": 126,
+  "tokens": 13039.0,
+  "credits": 0.001721148,
+  "per_m": 0.132
+ },
+ "summary": [
+  {
+   "method": "BM25 (raw)",
+   "qtype": "semantic",
+   "recall@1": 0.38095238095238093,
+   "recall@3": 0.4523809523809524,
+   "recall@5": 0.4523809523809524,
+   "recall@10": 0.47619047619047616,
+   "mrr@10": 0.41567460317460314
+  },
+  {
+   "method": "BM25 (raw)",
+   "qtype": "keyword",
+   "recall@1": 1.0,
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr@10": 1.0
+  },
+  {
+   "method": "BM25 (raw)",
+   "qtype": "abbrev",
+   "recall@1": 0.6904761904761905,
+   "recall@3": 0.7142857142857143,
+   "recall@5": 0.7142857142857143,
+   "recall@10": 0.7857142857142857,
+   "mrr@10": 0.7058201058201059
+  },
+  {
+   "method": "BM25 (raw)",
+   "qtype": "all",
+   "recall@1": 0.6904761904761905,
+   "recall@3": 0.7222222222222222,
+   "recall@5": 0.7222222222222222,
+   "recall@10": 0.753968253968254,
+   "mrr@10": 0.7071649029982364
+  },
+  {
+   "method": "dense MiniLM (raw)",
+   "qtype": "semantic",
+   "recall@1": 0.30952380952380953,
+   "recall@3": 0.38095238095238093,
+   "recall@5": 0.40476190476190477,
+   "recall@10": 0.42857142857142855,
+   "mrr@10": 0.34943310657596377
+  },
+  {
+   "method": "dense MiniLM (raw)",
+   "qtype": "keyword",
+   "recall@1": 0.8095238095238095,
+   "recall@3": 0.8095238095238095,
+   "recall@5": 0.8095238095238095,
+   "recall@10": 0.8333333333333334,
+   "mrr@10": 0.8134920634920635
+  },
+  {
+   "method": "dense MiniLM (raw)",
+   "qtype": "abbrev",
+   "recall@1": 0.2857142857142857,
+   "recall@3": 0.3333333333333333,
+   "recall@5": 0.35714285714285715,
+   "recall@10": 0.35714285714285715,
+   "mrr@10": 0.3075396825396825
+  },
+  {
+   "method": "dense MiniLM (raw)",
+   "qtype": "all",
+   "recall@1": 0.46825396825396826,
+   "recall@3": 0.5079365079365079,
+   "recall@5": 0.5238095238095238,
+   "recall@10": 0.5396825396825397,
+   "mrr@10": 0.49015495086923655
+  },
+  {
+   "method": "hybrid RRF (Day 47 baseline)",
+   "qtype": "semantic",
+   "recall@1": 0.38095238095238093,
+   "recall@3": 0.4523809523809524,
+   "recall@5": 0.5,
+   "recall@10": 0.5714285714285714,
+   "mrr@10": 0.42936507936507934
+  },
+  {
+   "method": "hybrid RRF (Day 47 baseline)",
+   "qtype": "keyword",
+   "recall@1": 0.8809523809523809,
+   "recall@3": 0.9047619047619048,
+   "recall@5": 0.9285714285714286,
+   "recall@10": 1.0,
+   "mrr@10": 0.9097222222222221
+  },
+  {
+   "method": "hybrid RRF (Day 47 baseline)",
+   "qtype": "abbrev",
+   "recall@1": 0.4523809523809524,
+   "recall@3": 0.5238095238095238,
+   "recall@5": 0.5714285714285714,
+   "recall@10": 0.7380952380952381,
+   "mrr@10": 0.5163265306122449
+  },
+  {
+   "method": "hybrid RRF (Day 47 baseline)",
+   "qtype": "all",
+   "recall@1": 0.5714285714285714,
+   "recall@3": 0.626984126984127,
+   "recall@5": 0.6666666666666666,
+   "recall@10": 0.7698412698412699,
+   "mrr@10": 0.6184712773998489
+  },
+  {
+   "method": "rewrite + hybrid",
+   "qtype": "semantic",
+   "recall@1": 0.42857142857142855,
+   "recall@3": 0.5,
+   "recall@5": 0.5476190476190477,
+   "recall@10": 0.6428571428571429,
+   "mrr@10": 0.4799603174603174
+  },
+  {
+   "method": "rewrite + hybrid",
+   "qtype": "keyword",
+   "recall@1": 0.8809523809523809,
+   "recall@3": 0.9047619047619048,
+   "recall@5": 0.9285714285714286,
+   "recall@10": 1.0,
+   "mrr@10": 0.9097222222222221
+  },
+  {
+   "method": "rewrite + hybrid",
+   "qtype": "abbrev",
+   "recall@1": 0.6428571428571429,
+   "recall@3": 0.6666666666666666,
+   "recall@5": 0.6904761904761905,
+   "recall@10": 0.8809523809523809,
+   "mrr@10": 0.6811130007558578
+  },
+  {
+   "method": "rewrite + hybrid",
+   "qtype": "all",
+   "recall@1": 0.6507936507936508,
+   "recall@3": 0.6904761904761905,
+   "recall@5": 0.7222222222222222,
+   "recall@10": 0.8412698412698413,
+   "mrr@10": 0.6902651801461326
+  },
+  {
+   "method": "multi-query (3) + RRF",
+   "qtype": "semantic",
+   "recall@1": 0.5476190476190477,
+   "recall@3": 0.7619047619047619,
+   "recall@5": 0.7619047619047619,
+   "recall@10": 0.8095238095238095,
+   "mrr@10": 0.6326058201058201
+  },
+  {
+   "method": "multi-query (3) + RRF",
+   "qtype": "keyword",
+   "recall@1": 0.8809523809523809,
+   "recall@3": 0.9047619047619048,
+   "recall@5": 0.9285714285714286,
+   "recall@10": 1.0,
+   "mrr@10": 0.9097222222222221
+  },
+  {
+   "method": "multi-query (3) + RRF",
+   "qtype": "abbrev",
+   "recall@1": 0.7619047619047619,
+   "recall@3": 0.7857142857142857,
+   "recall@5": 0.8095238095238095,
+   "recall@10": 0.9523809523809523,
+   "mrr@10": 0.7992630385487528
+  },
+  {
+   "method": "multi-query (3) + RRF",
+   "qtype": "all",
+   "recall@1": 0.7301587301587301,
+   "recall@3": 0.8174603174603174,
+   "recall@5": 0.8333333333333334,
+   "recall@10": 0.9206349206349206,
+   "mrr@10": 0.7805303602922651
+  },
+  {
+   "method": "HyDE + hybrid",
+   "qtype": "semantic",
+   "recall@1": 0.4523809523809524,
+   "recall@3": 0.5714285714285714,
+   "recall@5": 0.6428571428571429,
+   "recall@10": 0.7142857142857143,
+   "mrr@10": 0.5319727891156463
+  },
+  {
+   "method": "HyDE + hybrid",
+   "qtype": "keyword",
+   "recall@1": 0.8333333333333334,
+   "recall@3": 0.8809523809523809,
+   "recall@5": 0.9285714285714286,
+   "recall@10": 0.9761904761904762,
+   "mrr@10": 0.8742063492063492
+  },
+  {
+   "method": "HyDE + hybrid",
+   "qtype": "abbrev",
+   "recall@1": 0.6666666666666666,
+   "recall@3": 0.8095238095238095,
+   "recall@5": 0.8333333333333334,
+   "recall@10": 0.9285714285714286,
+   "mrr@10": 0.7511904761904762
+  },
+  {
+   "method": "HyDE + hybrid",
+   "qtype": "all",
+   "recall@1": 0.6507936507936508,
+   "recall@3": 0.753968253968254,
+   "recall@5": 0.8015873015873016,
+   "recall@10": 0.873015873015873,
+   "mrr@10": 0.7191232048374904
+  },
+  {
+   "method": "multi-query + HyDE",
+   "qtype": "semantic",
+   "recall@1": 0.6190476190476191,
+   "recall@3": 0.7142857142857143,
+   "recall@5": 0.7380952380952381,
+   "recall@10": 0.8095238095238095,
+   "mrr@10": 0.6751984126984127
+  },
+  {
+   "method": "multi-query + HyDE",
+   "qtype": "keyword",
+   "recall@1": 0.8571428571428571,
+   "recall@3": 0.9047619047619048,
+   "recall@5": 0.9285714285714286,
+   "recall@10": 0.9761904761904762,
+   "mrr@10": 0.888718820861678
+  },
+  {
+   "method": "multi-query + HyDE",
+   "qtype": "abbrev",
+   "recall@1": 0.6904761904761905,
+   "recall@3": 0.7857142857142857,
+   "recall@5": 0.7857142857142857,
+   "recall@10": 0.9523809523809523,
+   "mrr@10": 0.7564436885865456
+  },
+  {
+   "method": "multi-query + HyDE",
+   "qtype": "all",
+   "recall@1": 0.7222222222222222,
+   "recall@3": 0.8015873015873016,
+   "recall@5": 0.8174603174603174,
+   "recall@10": 0.9126984126984127,
+   "mrr@10": 0.7734536407155455
+  },
+  {
+   "method": "router (rules)",
+   "qtype": "semantic",
+   "recall@1": 0.4523809523809524,
+   "recall@3": 0.5476190476190477,
+   "recall@5": 0.6190476190476191,
+   "recall@10": 0.6904761904761905,
+   "mrr@10": 0.5200680272108843
+  },
+  {
+   "method": "router (rules)",
+   "qtype": "keyword",
+   "recall@1": 1.0,
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr@10": 1.0
+  },
+  {
+   "method": "router (rules)",
+   "qtype": "abbrev",
+   "recall@1": 0.6666666666666666,
+   "recall@3": 0.6904761904761905,
+   "recall@5": 0.7142857142857143,
+   "recall@10": 0.8809523809523809,
+   "mrr@10": 0.7019463340891912
+  },
+  {
+   "method": "router (rules)",
+   "qtype": "all",
+   "recall@1": 0.7063492063492064,
+   "recall@3": 0.746031746031746,
+   "recall@5": 0.7777777777777778,
+   "recall@10": 0.8571428571428571,
+   "mrr@10": 0.7406714537666919
+  }
+ ],
+ "llm": "mock"
+}

@@ -825,6 +825,35 @@
     "RAG",
     "Clinical notes"
    ]
+  },
+  {
+   "day": 48,
+   "folder": "day48",
+   "title": "Query transformation for retrieval: abbreviation rewriting, multi-query with Reciprocal Rank Fusion, HyDE and a query router, recall@k and MRR by query type, Snowflake Cortex COMPLETE",
+   "tags": [
+    "Query transformation",
+    "Query rewriting",
+    "Normalization",
+    "Clinical abbreviations",
+    "Multi-query",
+    "Query expansion",
+    "Reciprocal Rank Fusion",
+    "HyDE",
+    "Query routing",
+    "Hybrid search",
+    "BM25",
+    "MiniLM",
+    "Mock LLM",
+    "LLM cost",
+    "Latency",
+    "Recall@k",
+    "MRR",
+    "Snowflake Cortex",
+    "CORTEX.COMPLETE",
+    "Cortex Search",
+    "RAG",
+    "Clinical notes"
+   ]
   }
  ]
 }
