@@ -1,0 +1,88 @@
+{
+ "configs": {
+  "full-router": {
+   "name": "full-router",
+   "chunking": {
+    "strategy": "section",
+    "max_chars": 800,
+    "overlap": 0,
+    "header_prefix": true
+   },
+   "filter": {
+    "enabled": true,
+    "fields": [
+     "dx"
+    ]
+   },
+   "retrieval": {
+    "bm25": true,
+    "dense": true,
+    "dense_model": "minilm",
+    "rrf_k": 60
+   },
+   "transform": {
+    "mode": "router",
+    "n_variants": 3
+   },
+   "rerank": {
+    "mode": "cross-encoder",
+    "candidates": 20,
+    "query": "original"
+   },
+   "top_k": 10
+  },
+  "ci-numpy": {
+   "name": "ci-numpy",
+   "chunking": {
+    "strategy": "section",
+    "max_chars": 800,
+    "overlap": 0,
+    "header_prefix": true
+   },
+   "filter": {
+    "enabled": true,
+    "fields": [
+     "dx"
+    ]
+   },
+   "retrieval": {
+    "bm25": true,
+    "dense": true,
+    "dense_model": "lsa",
+    "rrf_k": 60
+   },
+   "transform": {
+    "mode": "multi",
+    "n_variants": 3
+   },
+   "rerank": {
+    "mode": "lexical",
+    "candidates": 20,
+    "query": "original"
+   },
+   "top_k": 10
+  }
+ },
+ "thresholds": [
+  {
+   "config": "full-router",
+   "min_recall_at_5": 0.76,
+   "min_mrr_at_10": 0.74,
+   "min_ndcg_at_10": 0.75,
+   "max_llm_calls_per_query": 1.65,
+   "max_p95_ms": 653.0,
+   "frozen_on": "2026-12-04",
+   "margin": 0.03
+  },
+  {
+   "config": "ci-numpy",
+   "min_recall_at_5": 0.72,
+   "min_mrr_at_10": 0.69,
+   "min_ndcg_at_10": 0.71,
+   "max_llm_calls_per_query": 2.0,
+   "max_p95_ms": 53.0,
+   "frozen_on": "2026-12-04",
+   "margin": 0.03
+  }
+ ]
+}

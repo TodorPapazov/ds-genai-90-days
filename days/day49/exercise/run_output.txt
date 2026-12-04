@@ -1,0 +1,141 @@
+(system Python 3.13: numpy, pandas, pydantic; no sentence-transformers; no LLM key: MOCK LLM)
+$ python3 queries_gen.py
+80 notes; 126 queries 42 semantic, 42 keyword, 42 abbrev
+
+$ python3 day49_pipeline_eval.py --dense lsa --reranker lexical
+== 4. Build-up ladder: add one component at a time (all 126 queries) ==
+                                         label  recall@1  recall@5  recall@10  mrr@10  ndcg@10 p50_ms p95_ms  llm_calls usd_per_1k
+    1 dense only, fixed 500 chars (Days 44-45)      0.33      0.39       0.45    0.35     0.38    0.1    0.2       0.00      0.000
+             2 + section-aware chunks (Day 46)      0.35      0.40       0.41    0.37     0.38    0.2    0.2       0.00      0.000
+                 3 + BM25 hybrid, RRF (Day 47)      0.40      0.46       0.61    0.44     0.48    0.3    0.5       0.00      0.000
+                4 + rerank the top 20 (Day 47)      0.56      0.59       0.63    0.57     0.59    0.8    1.1       0.00      0.000
+                      5 + multi-query (Day 48)      0.69      0.75       0.81    0.72     0.74    1.2    1.9       1.00      0.251
+6 + dx filter, structured output (Days 43, 45)      0.70      0.75       0.81    0.73     0.75    1.1    1.8       2.00      0.463
+  ms = local retrieval per query (embed + BM25 + fusion + filter + rerank), one query at a time; the LLM step is extra
+
+== 5. Ablations: from the full pipeline, turn ONE thing off (or swap it) ==
+                                label  recall@5  mrr@10  ndcg@10 d_ndcg@10 p50_ms p95_ms  llm_calls usd_per_1k
+                        full pipeline      0.75    0.73     0.75     +0.00    1.1    1.8       2.00      0.463
+                          - dx filter      0.75    0.72     0.74     -0.01    1.2    1.9       1.00      0.251
+                             - rerank      0.63    0.57     0.62     -0.13    0.7    1.4       2.00      0.463
+                    - query transform      0.64    0.64     0.66     -0.09    0.8    1.1       1.00      0.213
+                  - BM25 (dense only)      0.60    0.59     0.60     -0.15    0.8    1.1       2.00      0.463
+                  - dense (BM25 only)      0.81    0.79     0.81     +0.06    0.7    1.4       2.00      0.463
+         - section chunks (fixed 500)      0.68    0.65     0.67     -0.07    1.1    1.9       2.00      0.463
+        swap: router instead of multi      0.75    0.72     0.74     -0.01    0.7    1.0       1.64      0.325
+          swap: HyDE instead of multi      0.75    0.73     0.75     +0.00    0.8    1.0       2.00      0.399
+       swap: rewrite instead of multi      0.70    0.67     0.68     -0.06    0.7    1.0       2.00      0.356
+              add: section filter too      0.75    0.73     0.75     +0.00    1.1    1.7       2.00      0.463
+     swap: reranker reads the rewrite      0.76    0.76     0.77     +0.03    1.1    1.7       3.00      0.607
+CI config: numpy LSA + lexical rerank      0.75    0.73     0.75     +0.00    1.1    1.8       2.00      0.463
+  d_ndcg@10 = change vs the full pipeline (negative = that component was helping). One query = 0.008 of recall.
+
+(separate venv: + sentence-transformers 6.3.0, torch 2.15.0 CPU, all-MiniLM-L6-v2 + cross-encoder/ms-marco-MiniLM-L6-v2; MOCK LLM)
+$ python day49_pipeline_eval.py --freeze-thresholds
+== 1. Data: 80 SIMULATED discharge summaries; 126 labeled queries (42 semantic, 42 keyword, 42 abbrev) ==
+  section-aware chunks (<= 800 chars, [SECTION] prefix): 1144;  fixed 500-char chunks: 757
+  dense = MiniLM; reranker = cross-encoder (top 20); LLM = MOCK, offline, deterministic
+  index build: embedding 1144 chunks took 5.8 s (once, shared by every config)
+
+== 2. Pipeline config = a Pydantic model: a bad config fails LOUDLY when it is loaded ==
+  full pipeline config: {"name":"full","chunking":{"strategy":"section","max_chars":800,"overlap":0,"header_prefix":true},"filter":{"enabled":true,"fields":["dx"]},"retrieval ...
+  typo in a key                    -> ValidationError  rerank.candiates: Extra inputs are not permitted
+  rerank pool smaller than top_k   -> ValidationError  config: Value error, rerank.candidates (5) must be >= top_k (10)
+  no retrieval leg                 -> ValidationError  retrieval: Value error, turn on at least one retrieval leg (bm25 or dense)
+  unknown transform                -> ValidationError  transform.mode: Input should be 'none', 'rewrite', 'multi', 'hyde' or 'router'
+
+== 3. Metadata filter from a STRUCTURED LLM answer: {"dx": ..., "section": ...} validated by QueryFilter ==
+  LLM said '{"dx": "Heart Failure", "section": null}'    -> {'dx': 'heart_failure', 'section': None} valid
+  LLM said '{"dx": "cardiac", "section": null}'          -> {'dx': None, 'section': None} INVALID -> fail open (no filter)
+  LLM said 'Sure! The diagnosis is stroke.'              -> {'dx': None, 'section': None} INVALID -> fail open (no filter)
+  mock filter on 126 queries: dx given for 55 (0.44); correct when given 0.98 (1 wrong); section given for 5
+  share of queries with a dx filter by type: semantic 0.52, keyword 0.07, abbrev 0.71
+    wrong filter: q34 'wearable monitor to search for an irregular heartbeat as a stroke cause' -> afib (note is stroke)
+
+== 4. Build-up ladder: add one component at a time (all 126 queries) ==
+                                         label  recall@1  recall@5  recall@10  mrr@10  ndcg@10 p50_ms p95_ms  llm_calls usd_per_1k
+    1 dense only, fixed 500 chars (Days 44-45)      0.36      0.48       0.53    0.41     0.44    4.0    8.4       0.00      0.000
+             2 + section-aware chunks (Day 46)      0.47      0.52       0.54    0.49     0.50    3.8    8.0       0.00      0.000
+                 3 + BM25 hybrid, RRF (Day 47)      0.57      0.67       0.77    0.62     0.65    3.9    6.2       0.00      0.000
+                4 + rerank the top 20 (Day 47)      0.74      0.77       0.79    0.75     0.76  108.4  197.7       0.00      0.000
+                      5 + multi-query (Day 48)      0.77      0.79       0.83    0.78     0.80  234.0  344.1       1.00      0.251
+6 + dx filter, structured output (Days 43, 45)      0.77      0.78       0.83    0.78     0.79  227.8  358.0       2.00      0.463
+  ms = local retrieval per query (embed + BM25 + fusion + filter + rerank), one query at a time; the LLM step is extra
+
+== 5. Ablations: from the full pipeline, turn ONE thing off (or swap it) ==
+                                label  recall@5  mrr@10  ndcg@10 d_ndcg@10 p50_ms p95_ms  llm_calls usd_per_1k
+                        full pipeline      0.78    0.78     0.79     +0.00  227.8  358.0       2.00      0.463
+                          - dx filter      0.79    0.78     0.80     +0.00  233.0  346.4       1.00      0.251
+                             - rerank      0.83    0.77     0.80     +0.01  129.9  229.5       2.00      0.463
+                    - query transform      0.78    0.77     0.78     -0.02  124.6  239.2       1.00      0.213
+                  - BM25 (dense only)      0.73    0.73     0.74     -0.06  234.7  336.0       2.00      0.463
+                  - dense (BM25 only)      0.81    0.79     0.80     +0.00  113.9  203.0       2.00      0.463
+         - section chunks (fixed 500)      0.76    0.71     0.73     -0.06  223.0  311.3       2.00      0.463
+        swap: router instead of multi      0.79    0.78     0.79     -0.00  122.1  217.6       1.64      0.325
+          swap: HyDE instead of multi      0.78    0.77     0.78     -0.01  137.7  328.3       2.00      0.399
+       swap: rewrite instead of multi      0.79    0.78     0.79     -0.00  116.2  206.0       2.00      0.356
+              add: section filter too      0.79    0.79     0.80     +0.01  228.8  331.7       2.00      0.463
+     swap: reranker reads the rewrite      0.84    0.84     0.84     +0.05  237.7  369.0       3.00      0.607
+CI config: numpy LSA + lexical rerank      0.75    0.73     0.75     -0.05    1.4    2.6       2.00      0.463
+  d_ndcg@10 = change vs the full pipeline (negative = that component was helping). One query = 0.008 of recall.
+
+== 6. By query type: ladder step 3 (Day 47 hybrid) vs the full pipeline ==
+                     R@5 semantic  R@5 keyword  R@5 abbrev  R@5 all  nDCG semantic  nDCG keyword  nDCG abbrev
+config                                                                                                       
+ladder1-dense-fixed          0.38         0.69        0.38     0.48           0.36          0.60         0.34
+ladder3-hybrid               0.50         0.93        0.57     0.67           0.46          0.93         0.57
+full                         0.60         0.98        0.76     0.78           0.60          0.98         0.79
+full-router                  0.60         1.00        0.79     0.79           0.59          0.99         0.80
+ci-numpy                     0.43         0.98        0.86     0.75           0.45          0.98         0.82
+
+== 7. Latency and LLM cost (MOCK token counts are estimates; real LLM latency NOT measured) ==
+        config  p50_ms  p95_ms  rerank_ms_mean  llm_calls  tokens_per_query usd_per_1k sf_credits_per_1k
+ladder3-hybrid    3.89    6.17            0.00       0.00              0.00      0.000            0.0000
+ladder4-rerank  108.41  197.69          106.88       0.00              0.00      0.000            0.0000
+full-no-rerank  129.89  229.52            0.00       2.00            324.60      0.463            0.0428
+          full  227.83  358.04          224.80       2.00            324.60      0.463            0.0428
+   full-router  122.06  217.61          121.78       1.64            242.31      0.325            0.0320
+     full-hyde  137.70  328.29          153.31       2.00            297.72      0.399            0.0393
+      ci-numpy    1.39    2.59            0.55       2.00            324.60      0.463            0.0428
+  USD at $1.25/$2.5 per 1M in/out tokens (grok-4.3 list price in llm_client.py); every query priced as a cache miss
+  a real LLM adds one network round trip per call on top of these ms: run --llm real to measure it
+
+== 8. Failure analysis: the worst queries of the full pipeline (rank 0 = not in the top 10) ==
+ qid    qtype                                                                                          query  rank  pre_rerank_rank       true_dx     filter_dx  top1_note  note_id top1_section                               reason
+   8 semantic                   long acting insulin dose at night for the patient admitted with ketoacidosis     0                0           dka           dka          5        5          HPI right note, wrong chunk ranked first
+  10 semantic                                               stroke patient who had trouble getting words out     0                2        stroke        stroke         70        6          HPI              reranker pushed it down
+  11 semantic                     When can the stroke patient move from thickened drinks to regular liquids?     0                3        stroke        stroke         54        6          HPI              reranker pushed it down
+  12 semantic Which atrial fibrillation patient had aspirin discontinued when the blood thinner was started?     0                3          afib          afib         55        7          HPI              reranker pushed it down
+  16 semantic                                            steroid burst length for the emphysema exacerbation     0                0          copd          copd         10       10   ASSESSMENT right note, wrong chunk ranked first
+  18 semantic                                                pneumonia with fluid around the lung on imaging     0               20     pneumonia     pneumonia         51       11          HPI other patients' chunks ranked higher
+  25 semantic                                                    bone thinning treated with a bisphosphonate     0                2  hip_fracture           NaN         18       16       COURSE              reranker pushed it down
+  26 semantic                                                           fall prevention changes to the house     0               19  hip_fracture           NaN         33       16       COURSE other patients' chunks ranked higher
+  28 semantic                                            noninvasive ventilation for CO2 retention, how long     0                1          copd           NaN          1       18    FOLLOW_UP              reranker pushed it down
+  33 semantic                                      dual antiplatelet therapy duration after the minor stroke     0                0        stroke        stroke         14       22       COURSE other patients' chunks ranked higher
+  34 semantic                        wearable monitor to search for an irregular heartbeat as a stroke cause     0                0        stroke          afib         15       22       COURSE   filter picked afib, note is stroke
+  37 semantic                                          salt restriction target for the heart failure patient     0               13 heart_failure heart_failure          1       25          HPI other patients' chunks ranked higher
+  28 queries ranked worse than 5 (or missed); reasons: reranker pushed it down: 15; other patients' chunks ranked higher: 10; right note, wrong chunk ranked first: 2; filter picked afib, note is stroke: 1
+  one query through the ladder (rank per step):
+    q8 (semantic) 'long acting insulin dose at night for the patient admitted w': 0 0 0 0 0 0
+    q10 (semantic) 'stroke patient who had trouble getting words out': 0 0 4 0 0 0
+    q85 (abbrev) 'CHF pt w/ SOB, lasix incr to 40 BID': 0 0 0 1 1 1
+    q97 (abbrev) 'hip fx s/p hemiarthroplasty HD2': 1 0 1 1 1 1
+
+== 9. Ship one config: eligible = p95 <= 250 ms and <= 2 LLM calls; then the CHEAPEST within 0.01 nDCG of the best ==
+  best eligible nDCG@10 0.798; within 0.01 (about one query): full-no-rerank 0.798 (2.00 calls, p95 230 ms), full-no-dense 0.797 (2.00 calls, p95 203 ms), full-router 0.790 (1.64 calls, p95 218 ms), full-rewrite 0.791 (2.00 calls, p95 206 ms)
+  picked: full-router (swap: router instead of multi): R@5 0.79, MRR 0.78, nDCG@10 0.79, p95 218 ms, 1.64 LLM calls, $0.325 per 1,000 queries
+  wrote pipeline_card.json (validated by PipelineCard on write and on read back)
+  regression floors (measured - 0.03): full-router: R@5 >= 0.76, MRR >= 0.74, nDCG >= 0.75, calls <= 1.65, p95 <= 653 ms
+                                  ci-numpy: R@5 >= 0.72, MRR >= 0.69, nDCG >= 0.71, calls <= 2.0, p95 <= 53 ms
+  FROZE regression_thresholds.json (commit it; pytest reads it). Do not refreeze just to make a red test green.
+
+== 10. Snowflake Cortex Search estimate (NOT run; SQL in snowflake_cortex_search_eval_note.md) ==
+  index 1144 chunks, about 88,743 tokens: embedding about 0.0027 AI credits (arctic-embed-m-v1.5, 0.03 per 1M)
+  serving about 3.9 MB (text + 768-dim vectors): about 0.024 AI credits per month while RESUMED (6.3 per GB-month)
+  LLM steps with COMPLETE('llama3.1-8b') for 126 queries: about 30,531 tokens -> about 0.0040 AI credits
+  plus X-Small warehouse time (AUTO_SUSPEND = 60, billed per second, 60 s minimum per resume). Suspend, then drop the service.
+
+wrote eval_card.json, pipeline_card.json, failure_analysis.csv, results_ablation.csv, results_per_query.csv
+
+$ pytest -q
+15 passed in 26.52s

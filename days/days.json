@@ -854,6 +854,39 @@
     "RAG",
     "Clinical notes"
    ]
+  },
+  {
+   "day": 49,
+   "folder": "day49",
+   "title": "End-to-end retrieval pipeline and eval harness: Pydantic-validated config, recall@k, MRR, nDCG@10, latency and LLM cost, ablations, failure analysis, pipeline card, pytest regression thresholds",
+   "tags": [
+    "Retrieval pipeline",
+    "Eval harness",
+    "Ablations",
+    "nDCG",
+    "MRR",
+    "Recall@k",
+    "Latency",
+    "LLM cost",
+    "Failure analysis",
+    "Pydantic",
+    "Structured output",
+    "Metadata filter",
+    "Chunking",
+    "Hybrid search",
+    "BM25",
+    "MiniLM",
+    "Reciprocal Rank Fusion",
+    "Reranking",
+    "Cross-encoder",
+    "Query transformation",
+    "Regression testing",
+    "pytest",
+    "Pipeline card",
+    "Snowflake Cortex Search",
+    "RAG",
+    "Clinical notes"
+   ]
   }
  ]
 }

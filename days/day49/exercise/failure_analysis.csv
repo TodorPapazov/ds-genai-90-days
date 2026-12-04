@@ -1,0 +1,13 @@
+qid,qtype,query,rank,pre_rerank_rank,true_dx,filter_dx,top1_note,note_id,top1_section,reason
+8,semantic,long acting insulin dose at night for the patient admitted with ketoacidosis,0,0,dka,dka,5,5,HPI,"right note, wrong chunk ranked first"
+10,semantic,stroke patient who had trouble getting words out,0,2,stroke,stroke,70,6,HPI,reranker pushed it down
+11,semantic,When can the stroke patient move from thickened drinks to regular liquids?,0,3,stroke,stroke,54,6,HPI,reranker pushed it down
+12,semantic,Which atrial fibrillation patient had aspirin discontinued when the blood thinner was started?,0,3,afib,afib,55,7,HPI,reranker pushed it down
+16,semantic,steroid burst length for the emphysema exacerbation,0,0,copd,copd,10,10,ASSESSMENT,"right note, wrong chunk ranked first"
+18,semantic,pneumonia with fluid around the lung on imaging,0,20,pneumonia,pneumonia,51,11,HPI,other patients' chunks ranked higher
+25,semantic,bone thinning treated with a bisphosphonate,0,2,hip_fracture,,18,16,COURSE,reranker pushed it down
+26,semantic,fall prevention changes to the house,0,19,hip_fracture,,33,16,COURSE,other patients' chunks ranked higher
+28,semantic,"noninvasive ventilation for CO2 retention, how long",0,1,copd,,1,18,FOLLOW_UP,reranker pushed it down
+33,semantic,dual antiplatelet therapy duration after the minor stroke,0,0,stroke,stroke,14,22,COURSE,other patients' chunks ranked higher
+34,semantic,wearable monitor to search for an irregular heartbeat as a stroke cause,0,0,stroke,afib,15,22,COURSE,"filter picked afib, note is stroke"
+37,semantic,salt restriction target for the heart failure patient,0,13,heart_failure,heart_failure,1,25,HPI,other patients' chunks ranked higher
