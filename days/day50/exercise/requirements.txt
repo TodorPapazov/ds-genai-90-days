@@ -1,0 +1,10 @@
+numpy>=1.26
+pandas>=2.0
+pydantic>=2.6
+matplotlib>=3.8
+pytest>=8
+# optional:
+# sentence-transformers>=3.0  local all-MiniLM-L6-v2 dense model, cross-encoder/ms-marco-MiniLM-L6-v2 reranker and
+#                             cross-encoder/nli-deberta-v3-xsmall support check; without it the script uses the numpy LSA
+#                             dense fallback, a lexical MOCK reranker and the token-overlap support check only
+# a real LLM (--llm real) needs no extra package: llm_client.py uses the standard library and a key in LLM_API_KEY / XAI_API_KEY

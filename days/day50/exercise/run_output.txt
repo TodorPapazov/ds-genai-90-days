@@ -1,0 +1,174 @@
+(system Python 3.13: numpy, pandas, pydantic; no sentence-transformers; no LLM key: MOCK LLM)
+$ python3 queries50.py
+80 notes; 162 questions: 126 answerable (one planted fact each, Day 46 generator), 36 unanswerable (absence checked in all notes)
+
+$ python3 day50_grounded_eval.py --fast   (sections 5 and 8 only)
+== 5. Main run: k=5, abstain rule ON, one repair retry, support filter ON (overlap), tau=0.50 ==
+  correct_rate                           0.619
+  precision_when_answered                1.000
+  false_abstain_rate                     0.381
+  correct_not_found_rate                 1.000
+  hallucinated_rate                      0.000
+  abstain_accuracy                       0.704
+  first_try_valid                        0.901
+  raw_citation_validity                  0.963
+  raw_sentence_citation_coverage         0.964
+  citation_precision                     0.886
+  sentence_support_rate_before_filter    0.886
+  cited_gold_rate                        0.619
+  final_citation_validity (after schema) 1.000  (78 citations shown)
+  unsupported sentences shown to the user: 0; wall time 0.1 s for 162 questions
+
+== 8. Ablations: change ONE thing from the main run ==
+                            label  correct_rate  false_abstain_rate  correct_not_found_rate  hallucinated_rate  citation_precision  unsupported_kept  prompt_tokens_mean  usd_per_1k_questions  failed_closed
+                   main run (k=5)         0.619               0.381                   1.000              0.000               0.886                 0             863.556                 1.147              0
+         - abstain rule in prompt         0.690               0.048                   0.056              0.944               0.906                 0             831.685                 1.138              0
+                   - repair retry         0.516               0.484                   1.000              0.000               0.867                 0             780.667                 1.036             16
+                 - support filter         0.659               0.341                   1.000              0.000               0.886                10             863.556                 1.147              0
+                       k=3 chunks         0.611               0.389                   1.000              0.000               0.885                 0             629.802                 0.854              0
+                       k=8 chunks         0.643               0.357                   1.000              0.000               0.890                 0            1261.407                 1.647              0
+oracle context (gold chunk first)         0.738               0.246                   1.000              0.000               0.864                 0             887.877                 1.189              0
+       numpy retrieval (ci-numpy)         0.619               0.381                   1.000              0.000               0.886                 0             863.556                 1.147              0
+
+(separate venv: + sentence-transformers 6.3.0, torch 2.15.0 CPU, all-MiniLM-L6-v2, cross-encoder/ms-marco-MiniLM-L6-v2, cross-encoder/nli-deberta-v3-xsmall; MOCK LLM)
+$ python day50_grounded_eval.py --freeze-thresholds
+== 1. Data: 80 SIMULATED discharge summaries -> 1144 section chunks; 162 questions (126 answerable, one planted fact each; 36 UNANSWERABLE, absence checked in all notes) ==
+  retrieval = Day 49 full-router: MiniLM + BM25, RRF, cross-encoder rerank (dx filter + router, MOCK retrieval LLM); context = top k chunks, ids c<index>
+  generator = MOCK grounded LLM (deterministic, extractive, NOT a language model)
+  support check = both (token overlap >= 0.75 AND cross-encoder/nli-deberta-v3-xsmall entailment >= 0.5)
+  gold chunk in the context (answerable): k=3: 0.770, k=5: 0.794, k=8: 0.833, k=10: 0.833
+  retrieval latency per question: p50 107 ms, p95 188 ms (local CPU)
+
+== 2. The grounding prompt (system + user; chunk texts cut here for printing) ==
+  SYSTEM: You answer questions about SIMULATED hospital discharge summaries for a clinical data team. Use ONLY the context chunks in the user message. Do not use outside medical knowledge, and do not guess.
+  TASK: GROUNDED_ANSWER
+  <context>
+  <chunk id="c11" note="N001" section="MEDICATIONS">
+  <chunk id="c910" note="N064" section="MEDICATIONS">
+  <chunk id="c767" note="N054" section="MEDICATIONS">
+  <chunk id="c551" note="N039" section="MEDICATIONS">
+  <chunk id="c1" note="N001" section="CC">
+  </context>
+  RULES:
+  1. Answer in at most 3 short sentences. Every sentence must be supported by the chunks.
+  2. Every sentence gets a "citations" list with the id(s) of the chunk(s) it comes from, for example ["c12"].
+  3. Cite only ids that appear in the context. Never invent an id.
+  4. Copy numbers, doses, units and drug names exactly as written in the chunk.
+  5. ABSTAIN RULE: if the chunks do not contain the answer, return {"status": "not_found", "sentences": []}. A chunk about the same topic that does not 
+  Return JSON only, no prose: {"status": "answered" or "not_found", "sentences": [{"text": "...", "citations": ["c12"]}]}
+  <question>Which patient had the water pill dose raised to twice a day for leg swelling that would not go down?</question>
+  prompt size: about 615 tokens for 5 chunks
+
+== 3. The answer schema rejects bad output (Pydantic, allowed ids = the context ids) ==
+  valid answer                   -> ACCEPTED
+  valid not_found                -> ACCEPTED
+  sentence without a citation    -> REJECTED: sentences.0.citations: List should have at least 1 item after validation, not 0
+  cited id not in the context    -> REJECTED: sentences.0.citations: Value error, cited ids not in the context: ['c99']
+  id in the wrong format         -> REJECTED: sentences.0.citations.0: String should match pattern '^c\d+$'
+  answered with no sentences     -> REJECTED: answer: Value error, status 'answered' needs at least one sentence
+  not_found but has sentences    -> REJECTED: answer: Value error, status 'not_found' must have no sentences
+  unknown key                    -> REJECTED: confidence: Extra inputs are not permitted
+  prose instead of JSON          -> REJECTED: no JSON object in the reply
+
+== 4. Abstention threshold tau (mock: abstain when the best sentence covers < tau of the question) ==
+  2-fold: pick tau on ODD qids by balanced score = (correct answers + correct not_found) / 2, check on EVEN qids
+ tau  correct_rate  false_abstain_rate  correct_not_found_rate  balanced
+0.20         0.722               0.167                   0.611     0.667
+0.25         0.714               0.206                   0.694     0.704
+0.30         0.714               0.230                   0.778     0.746
+0.35         0.690               0.278                   0.917     0.804
+0.40         0.675               0.310                   0.944     0.810
+0.45         0.675               0.325                   0.972     0.823
+0.50         0.627               0.373                   0.972     0.800
+0.55         0.595               0.405                   1.000     0.798
+0.60         0.556               0.444                   1.000     0.778
+0.65         0.492               0.508                   1.000     0.746
+0.70         0.476               0.524                   1.000     0.738
+0.75         0.437               0.563                   1.000     0.718
+0.80         0.389               0.611                   1.000     0.694
+  picked on odd qids: tau = 0.40 (balanced 0.853); on even qids: correct 0.587, false abstain 0.381, correct not_found 0.944
+
+== 5. Main run: k=5, abstain rule ON, one repair retry, support filter ON (both), tau=0.40 ==
+  correct_rate                           0.675
+  precision_when_answered                0.977
+  false_abstain_rate                     0.310
+  correct_not_found_rate                 0.944
+  hallucinated_rate                      0.056
+  abstain_accuracy                       0.747
+  first_try_valid                        0.901
+  raw_citation_validity                  0.967
+  raw_sentence_citation_coverage         0.968
+  citation_precision                     0.900
+  sentence_support_rate_before_filter    0.900
+  cited_gold_rate                        0.675
+  final_citation_validity (after schema) 1.000  (90 citations shown)
+  unsupported sentences shown to the user: 0; wall time 4.7 s for 162 questions
+
+== 6. Validation and repair (the mock injects 5 kinds of faults on purpose, chosen by a hash of the question) ==
+            fault  n  first_invalid  repaired  failed_closed
+           bad_id  3              3         3              0
+      no_citation  6              3         3              0
+         not_json 10             10        10              0
+unsupported_extra  8              0         0              0
+      wrong_chunk 12              0         0              0
+  first replies that failed validation: 16 of 162; repaired by one retry: 16; failed closed: 0
+  error examples: no JSON object in the reply | sentences.0.citations: Value error, cited ids not in the context: ['c9 | sentences.1.citations: List should have at least 1 item after validati
+  repair cost: 16 second calls; tokens of those questions 30,611 of 157,104 total
+
+== 7. Support check per sentence: token overlap vs NLI cross-encoder (before the filter) ==
+  sentences checked: 100 (10 injected unsupported: wrong chunk cited or an invented extra sentence; 90 copied from the chunk)
+  token overlap >= 0.75          caught 10/10 injected; flagged 0/90 clean sentences
+  NLI, whole chunk as premise    caught 10/10 injected; flagged 50/90 clean sentences
+  NLI, best premise sentence     caught 10/10 injected; flagged 0/90 clean sentences
+  shipped rule (both)            caught 10/10 injected; flagged 0/90 clean sentences
+  NLI latency per answered question: p50 24 ms, p95 76 ms (CPU, batch per question)
+  injected sentences by fault: unsupported_extra 4, wrong_chunk 6
+
+== 8. Ablations: change ONE thing from the main run ==
+                            label  correct_rate  false_abstain_rate  correct_not_found_rate  hallucinated_rate  citation_precision  unsupported_kept  prompt_tokens_mean  usd_per_1k_questions  failed_closed
+                   main run (k=5)         0.675               0.310                   0.944              0.056               0.900                 0             940.463                 1.249              0
+         - abstain rule in prompt         0.722               0.071                   0.083              0.917               0.895                 0             908.093                 1.237              0
+                   - repair retry         0.563               0.421                   0.944              0.056               0.884                 0             845.556                 1.122             16
+                 - support filter         0.722               0.262                   0.944              0.056               0.900                10             940.463                 1.249              0
+                       k=3 chunks         0.651               0.317                   0.917              0.083               0.902                 0             672.821                 0.914              0
+                       k=8 chunks         0.706               0.286                   0.917              0.083               0.894                 0            1348.938                 1.762              0
+oracle context (gold chunk first)         0.786               0.190                   0.944              0.056               0.875                 0             960.494                 1.284              0
+       numpy retrieval (ci-numpy)         0.659               0.333                   0.861              0.139               0.891                 0             863.556                 1.152              0
+
+== 9. By question type (main run) ==
+        kind     qtype  n  correct  abstained  gold_in_ctx
+  answerable  semantic 42    0.476      0.524        0.595
+  answerable   keyword 42    0.952      0.048        1.000
+  answerable    abbrev 42    0.595      0.357        0.786
+unanswerable     plain 24      NaN      0.917          NaN
+unanswerable shorthand 12      NaN      1.000          NaN
+
+== 10. Failure analysis (main run) ==
+   26  retrieval miss: gold chunk not in the top 5
+    8  had the gold chunk, abstained
+    6  right sentence, wrong chunk cited (injected); support check removed it
+    2  unanswerable, but answered from a topic match
+    1  had the gold chunk, answered with the wrong sentence
+  written: failure_analysis.csv (43 rows)
+  q1 [semantic] Which patient had the water pill dose raised to twice a day  -> Not found in the retrieved notes.
+  q6 [semantic] highest lactic acid level during the septic shock admission -> Not found in the retrieved notes.
+  q8 [semantic] long acting insulin dose at night for the patient admitted w -> Not found in the retrieved notes.
+  q10 [semantic] stroke patient who had trouble getting words out -> Not found in the retrieved notes.
+  q11 [semantic] When can the stroke patient move from thickened drinks to re -> Not found in the retrieved notes.
+  q12 [semantic] Which atrial fibrillation patient had aspirin discontinued w -> Not found in the retrieved notes.
+
+== 11. Tokens, cost and latency per question (main run; MOCK token estimates at 4 chars per token) ==
+  prompt tokens mean 940, completion tokens mean 29
+  USD per 1,000 questions at grok-4.3 list price ($1.25/$2.5 per 1M): answer step $1.249; with the Day 49 retrieval LLM steps $1.582
+  latency ms: retrieval p50 107 / p95 188; mock generation p95 1.21 (a real LLM takes hundreds of ms to seconds: NOT measured); support check p95 62
+  Snowflake estimate (not run): 162 questions x the same prompts = about 157,104 tokens; COMPLETE llama3.1-8b at 0.132 AI credits per 1M tokens = about 0.0207 AI credits, plus X-Small warehouse time (AUTO_SUSPEND = 60)
+
+== 12. Answer card (Pydantic-validated) and regression floors ==
+  answer_card.json validated and written
+  floors ship: correct >= 0.64, correct not_found >= 0.88, false abstain <= 0.34, hallucinated <= 0.12, citation precision >= 0.87, unsupported shown <= 0
+  floors ci-numpy: correct >= 0.62, correct not_found >= 0.8, false abstain <= 0.37, hallucinated <= 0.2, citation precision >= 0.86, unsupported shown <= 0
+  answer_thresholds.json frozen from this run
+  written: eval_card.json, results_per_question.csv, results_ablation.csv
+
+$ pytest -q
+20 passed in 31.54s

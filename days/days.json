@@ -887,6 +887,37 @@
     "RAG",
     "Clinical notes"
    ]
+  },
+  {
+   "day": 50,
+   "folder": "day50",
+   "title": "Grounded answer generation over retrieved chunks: chunk-id citations, Pydantic-validated structured answers with repair, per-sentence support checks (token overlap and NLI), abstention on unanswerable questions, correctness, citation precision, tokens, cost and latency",
+   "tags": [
+    "Grounded generation",
+    "RAG",
+    "Citations",
+    "Abstention",
+    "Structured output",
+    "Pydantic",
+    "Validation context",
+    "Repair retry",
+    "Fail closed",
+    "Support check",
+    "NLI",
+    "Cross-encoder",
+    "Faithfulness",
+    "Hallucination",
+    "Unanswerable questions",
+    "Citation precision",
+    "LLM cost",
+    "Latency",
+    "Mock LLM",
+    "Regression testing",
+    "pytest",
+    "Snowflake Cortex COMPLETE",
+    "Snowflake Cortex Search",
+    "Clinical notes"
+   ]
   }
  ]
 }

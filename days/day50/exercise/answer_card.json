@@ -1,0 +1,73 @@
+{
+ "card_version": "1.0",
+ "created": "2026-12-05",
+ "purpose": "Grounded, cited answers over SIMULATED discharge summaries (learning project)",
+ "retrieval_config": "Day 49 full-router: MiniLM + BM25, RRF, cross-encoder rerank",
+ "generator": "MOCK grounded LLM (deterministic, extractive)",
+ "support_check": "both",
+ "k": 5,
+ "tau": 0.4,
+ "data": "80 simulated notes, 1144 chunks, 126 answerable + 36 unanswerable questions",
+ "metrics": {
+  "n_answerable": 126,
+  "n_unanswerable": 36,
+  "correct_rate": 0.6746031746031746,
+  "precision_when_answered": 0.9770114942528736,
+  "false_abstain_rate": 0.30952380952380953,
+  "correct_not_found_rate": 0.9444444444444444,
+  "hallucinated_rate": 0.05555555555555555,
+  "raw_citation_validity": 0.967391304347826,
+  "raw_sentence_citation_coverage": 0.968421052631579,
+  "citation_precision": 0.9,
+  "sentence_support_rate_before_filter": 0.9,
+  "unsupported_kept": 0,
+  "prompt_tokens_mean": 940.4629629629629,
+  "completion_tokens_mean": 29.314814814814813,
+  "usd_per_1k_questions": 1.2488657407407406
+ },
+ "thresholds": [
+  {
+   "config": "ship",
+   "retrieval": "full-router",
+   "support": "both",
+   "k": 5,
+   "tau": 0.4,
+   "min_correct_rate": 0.64,
+   "min_correct_not_found": 0.88,
+   "max_false_abstain": 0.34,
+   "max_hallucinated": 0.12,
+   "min_citation_precision": 0.87,
+   "max_unsupported_kept": 0
+  },
+  {
+   "config": "ci-numpy",
+   "retrieval": "ci-numpy",
+   "support": "overlap",
+   "k": 5,
+   "tau": 0.4,
+   "min_correct_rate": 0.62,
+   "min_correct_not_found": 0.8,
+   "max_false_abstain": 0.37,
+   "max_hallucinated": 0.2,
+   "min_citation_precision": 0.86,
+   "max_unsupported_kept": 0
+  }
+ ],
+ "known_failures": [
+  "26 x retrieval miss: gold chunk not in the top 5",
+  "8 x had the gold chunk, abstained",
+  "6 x right sentence, wrong chunk cited (injected); support check removed it",
+  "2 x unanswerable, but answered from a topic match",
+  "1 x had the gold chunk, answered with the wrong sentence"
+ ],
+ "caveats": [
+  "The generator is a MOCK: extractive, rule-based, and its glossary was written while looking at the Day 48 queries.",
+  "tau was picked on odd qids; even-qid numbers are reported, but floors use all questions (no separate held-out set).",
+  "Faults are injected on purpose by the mock; a real LLM fails in other ways (paraphrase drift, merged facts).",
+  "Token counts are estimates (4 characters per token); real LLM latency was not measured."
+ ],
+ "not_run": [
+  "real LLM API (no key on the lesson box)",
+  "Snowflake Cortex COMPLETE / Cortex Search (no connection on the lesson box)"
+ ]
+}
