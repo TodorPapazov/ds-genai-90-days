@@ -918,6 +918,38 @@
     "Snowflake Cortex Search",
     "Clinical notes"
    ]
+  },
+  {
+   "day": 51,
+   "folder": "day51",
+   "title": "Faithfulness and answer relevance at scale: an LLM-as-judge with a rubric and Pydantic-validated verdicts vs the Day 50 rule checks vs human-style labels, Cohen's kappa, judge biases (position, verbosity, self-preference), few-shot calibration, cost, cascades and sampling",
+   "tags": [
+    "LLM-as-judge",
+    "Faithfulness",
+    "Answer relevance",
+    "Citation correctness",
+    "RAG evaluation",
+    "Rubric",
+    "Structured output",
+    "Pydantic",
+    "Cohen's kappa",
+    "Confusion matrix",
+    "Inter-annotator agreement",
+    "Position bias",
+    "Verbosity bias",
+    "Self-preference",
+    "Few-shot calibration",
+    "Bootstrap CI",
+    "Sampling",
+    "LLM cost",
+    "Cascade",
+    "NLI",
+    "Mock LLM",
+    "Regression testing",
+    "pytest",
+    "Snowflake Cortex AI_COMPLETE",
+    "Clinical notes"
+   ]
   }
  ]
 }

@@ -1,0 +1,103 @@
+{
+ "card_version": "1.0",
+ "created": "2026-12-06",
+ "purpose": "Judge faithfulness, citation correctness and relevance of grounded answers over SIMULATED discharge summaries (learning project)",
+ "judge": "MOCK judge (deterministic, planted biases)",
+ "labels": "2 simulated annotators (3% and 5% misreads) + adjudication; variants built with known truth",
+ "data": "622 answers (95 Day 50 answers + 527 variants), 80 simulated notes",
+ "rubric": [
+  "faithfulness 1-5: every claim stated in the context",
+  "citation 1-5: each cited chunk supports its sentence",
+  "relevance 1-5: answers the question; length does not matter",
+  "PASS = score >= 4"
+ ],
+ "metrics_zero_shot": {
+  "n_items": 622,
+  "kappa_faithful": 0.7700113665931718,
+  "kappa_citation": 0.7154118386381928,
+  "kappa_relevant": 0.8105529903388118,
+  "kappa_overall": 0.6708237459733088,
+  "accuracy_overall": 0.8520900321543409,
+  "first_position_win": 0.7672413793103449,
+  "swap_consistency": 0.7734138972809668,
+  "verbosity_false_pass": 0.058823529411764705,
+  "own_style_win": 0.7419354838709677,
+  "prompt_tokens_mean": 927.5176848874598,
+  "usd_per_1k_answers": 1.2286655948553056
+ },
+ "metrics_few_shot": {
+  "n_items": 622,
+  "kappa_faithful": 0.9158561166650884,
+  "kappa_citation": 0.9331211560793083,
+  "kappa_relevant": 0.8758723285881883,
+  "kappa_overall": 0.853310757694866,
+  "accuracy_overall": 0.9372990353697749,
+  "first_position_win": 0.540948275862069,
+  "swap_consistency": 0.770392749244713,
+  "verbosity_false_pass": 0.023529411764705882,
+  "own_style_win": 0.4838709677419355,
+  "prompt_tokens_mean": 1192.1254019292605,
+  "usd_per_1k_answers": 1.5592323151125405
+ },
+ "rules_kappa": {
+  "faithful": 0.9663424466660354,
+  "citation": 0.9732823607740384,
+  "relevant": 0.892015227985764,
+  "overall": 0.9253211670068435
+ },
+ "human_kappa": {
+  "faithful": 0.7597868204580269,
+  "citation": 0.8267799188097813,
+  "relevant": 0.8148096255560616
+ },
+ "thresholds": [
+  {
+   "config": "judge-few-shot",
+   "judge": "mock",
+   "min_kappa_faithful": 0.86,
+   "min_kappa_citation": 0.88,
+   "min_kappa_relevant": 0.82,
+   "min_kappa_overall": 0.8,
+   "max_first_position_win": 0.6,
+   "max_verbosity_false_pass": 0.08,
+   "max_failed_closed": 0
+  },
+  {
+   "config": "judge-zero-shot",
+   "judge": "mock",
+   "min_kappa_faithful": 0.72,
+   "min_kappa_citation": 0.66,
+   "min_kappa_relevant": 0.76,
+   "min_kappa_overall": 0.62,
+   "max_first_position_win": 0.82,
+   "max_verbosity_false_pass": 0.11,
+   "max_failed_closed": 0
+  },
+  {
+   "config": "rules-overlap",
+   "judge": "rules",
+   "min_kappa_faithful": 0.58,
+   "min_kappa_citation": 0.68,
+   "min_kappa_relevant": 0.84,
+   "min_kappa_overall": 0.65,
+   "max_first_position_win": 1.0,
+   "max_verbosity_false_pass": 1.0,
+   "max_failed_closed": 0
+  }
+ ],
+ "known_biases": [
+  "zero-shot: first-position win 0.77, off-topic padded false pass 0.06, own-style win 0.74",
+  "few-shot: first-position win 0.54, off-topic padded false pass 0.02, own-style win 0.48"
+ ],
+ "caveats": [
+  "The judge is a MOCK: text rules with biases planted at known strengths. A real judge has different, unknown ones: measure them the same way.",
+  "Labels are simulated from how each variant was built (plus annotator noise), so they are cleaner than real human labels.",
+  "Variants are synthetic edits; real generator errors are subtler (merged facts, partial answers).",
+  "Cut-offs and the relevance threshold were picked on odd qids; floors use all items (no separate held-out set).",
+  "Tokens are estimates (4 characters per token); real judge latency was not measured."
+ ],
+ "not_run": [
+  "real LLM judge (no key on the lesson box)",
+  "Snowflake Cortex AI_COMPLETE judge (no connection on the lesson box)"
+ ]
+}

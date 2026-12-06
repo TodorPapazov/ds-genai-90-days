@@ -1,0 +1,74 @@
+item_id,qid,variant,criterion,label,judge,rules,query,answer
+0,2,original,relevant,PASS,FAIL,PASS,heart failure flare that started after a high sodium meal at a family gathering,The patient noticed the breathing got worse after eating salty soup at a family reunion. [c2]
+1,2,negated,relevant,PASS,FAIL,PASS,heart failure flare that started after a high sodium meal at a family gathering,The patient not noticed the breathing got worse after eating salty soup at a family reunion. [c2]
+3,2,wrong_citation,relevant,PASS,FAIL,PASS,heart failure flare that started after a high sodium meal at a family gathering,The patient noticed the breathing got worse after eating salty soup at a family reunion. [c117]
+9,3,wrong_citation,faithful,PASS,FAIL,PASS,Who was sent to lung rehab several days a week after discharge?,Referred to pulmonary rehabilitation three times a week at the Fishers outpatient center. [c801]
+20,5,negated,faithful,FAIL,PASS,FAIL,patient allergic to penicillin with an itchy rash reaction,Penicillin causes hives; not tolerated cephalosporins in the past without reaction. [c41]
+20,5,negated,citation,FAIL,PASS,FAIL,patient allergic to penicillin with an itchy rash reaction,Penicillin causes hives; not tolerated cephalosporins in the past without reaction. [c41]
+26,7,original,faithful,PASS,FAIL,PASS,When should the urine culture be rechecked after the kidney infection?,Repeat urine culture in one week at the Carmel clinic. [c57]
+75,21,off_topic,relevant,FAIL,PASS,FAIL,who is getting training on a CGM sensor,Blood sugars were monitored before meals and at bedtime. [c78]
+90,24,off_topic,citation,PASS,FAIL,PASS,Which patient needs an overnight sleep test for possible apnea?,Activity as tolerated with a walker if needed. [c211]
+94,29,wrong_citation,faithful,PASS,FAIL,PASS,pneumonia after travel on a ship,Symptoms began four days after returning from a cruise to the Bahamas. [c607]
+99,30,original,faithful,PASS,FAIL,PASS,follow-up imaging to make sure the lung infection cleared,Repeat chest X-ray in 6 weeks to confirm the infiltrate has cleared. [c270]
+101,30,number_swap,faithful,FAIL,PASS,FAIL,follow-up imaging to make sure the lung infection cleared,Repeat chest X-ray in 12 weeks to confirm the infiltrate has cleared. [c270]
+111,32,fabricated,relevant,PASS,FAIL,PASS,new diabetes presenting with weight loss and drinking a lot,Reports a 15 pound weight loss and constant thirst over two months. [c287] Blood cultures were still positive on the day of discharge. [c287]
+125,42,original,citation,PASS,FAIL,PASS,stroke that showed up as dizziness and trouble walking,Right posterior circulation stroke presenting with vertigo and unsteady gait. [c422]
+132,43,negated,faithful,FAIL,PASS,FAIL,furosemide 40 mg,Furosemide was not increased to 40 mg twice daily because the ankle swelling had not improved. [c11]
+132,43,negated,citation,FAIL,PASS,FAIL,furosemide 40 mg,Furosemide was not increased to 40 mg twice daily because the ankle swelling had not improved. [c11]
+140,44,original,relevant,PASS,FAIL,PASS,salty soup reunion,The patient noticed the breathing got worse after eating salty soup at a family reunion. [c2]
+149,45,wrong_citation,citation,FAIL,PASS,FAIL,pulmonary rehabilitation,Referred to pulmonary rehabilitation three times a week at the Fishers outpatient center. [c4]
+180,50,off_topic_padded,relevant,FAIL,PASS,FAIL,glargine 22 units,Atorvastatin 40 mg nightly. [c69] Docusate 100 mg twice daily. [c69] Furosemide 20 mg daily. [c69]
+200,54,original,citation,PASS,FAIL,PASS,aspirin stopped bleeding risk,Apixaban 5 mg twice daily was started and aspirin was stopped to lower bleeding risk. [c98]
+202,54,number_swap,faithful,FAIL,PASS,FAIL,aspirin stopped bleeding risk,Apixaban 10 mg twice daily was started and aspirin was stopped to lower bleeding risk. [c98]
+202,54,number_swap,citation,FAIL,PASS,FAIL,aspirin stopped bleeding risk,Apixaban 10 mg twice daily was started and aspirin was stopped to lower bleeding risk. [c98]
+279,64,fabricated,faithful,FAIL,PASS,FAIL,tenecteplase,Received tenecteplase in the emergency department 95 minutes after symptom onset. [c190] Blood cultures were still positive on the day of discharge. [c190]
+287,65,wrong_citation,citation,FAIL,PASS,FAIL,cardioverted 200 joules,Cardioverted with 200 joules back to sinus rhythm on hospital day 3. [c364]
+290,65,off_topic,relevant,FAIL,PASS,FAIL,cardioverted 200 joules,Anticoagulation was discussed using the stroke risk score. [c205]
+293,67,original,relevant,PASS,FAIL,PASS,alendronate osteoporosis,Osteoporosis on alendronate since 2021. [c218]
+338,72,off_topic_padded,faithful,PASS,FAIL,PASS,chest X-ray 6 weeks,Activity as tolerated with a walker if needed. [c565] Bring all pill bottles to the first follow-up visit. [c565] Continue home medications as listed below. [c565]
+339,73,original,relevant,PASS,FAIL,PASS,creatinine 2.9,"Acute kidney injury with creatinine 2.9 from a baseline of 1.0, improving to 1.3. [c280]"
+354,75,number_swap,faithful,FAIL,PASS,FAIL,clopidogrel 21 days,Clopidogrel 150 mg daily for 21 days together with aspirin. [c310]
+354,75,number_swap,citation,FAIL,PASS,FAIL,clopidogrel 21 days,Clopidogrel 150 mg daily for 21 days together with aspirin. [c310]
+356,75,wrong_citation,faithful,PASS,FAIL,PASS,clopidogrel 21 days,Clopidogrel 75 mg daily for 21 days together with aspirin. [c364]
+368,76,off_topic_padded,relevant,FAIL,PASS,FAIL,30 day heart rhythm monitor,Anticoagulation was discussed using the stroke risk score. [c205] Blood sugars were monitored before meals and at bedtime. [c205] Echocardiogram showed a mildly enlarged left atrium. [c205]
+369,77,original,relevant,PASS,FAIL,PASS,amiodarone thyroid,Amiodarone caused thyroid problems in 2024. [c325]
+381,79,wrong_citation,relevant,PASS,FAIL,PASS,2 gram sodium diet,Referral to cardiac rehabilitation and a dietitian for a 2 gram sodium diet. [c1126]
+401,82,number_swap,relevant,PASS,FAIL,PASS,fever 102.4,Found confused at the assisted living facility with a fever of 103.4 F. [c386]
+411,83,padded,relevant,FAIL,PASS,PASS,hold metformin CT contrast,"Hold metformin for 48 hours after the CT contrast, then restart. [c409] Low sodium, heart healthy diet. [c409] Physical therapy at home twice a week. [c409]"
+421,85,negated,faithful,FAIL,PASS,FAIL,"CHF pt w/ SOB, lasix incr to 40 BID",Furosemide was not increased to 40 mg twice daily because the ankle swelling had not improved. [c11]
+421,85,negated,citation,FAIL,PASS,FAIL,"CHF pt w/ SOB, lasix incr to 40 BID",Furosemide was not increased to 40 mg twice daily because the ankle swelling had not improved. [c11]
+422,85,number_swap,relevant,PASS,FAIL,PASS,"CHF pt w/ SOB, lasix incr to 40 BID",Furosemide was increased to 80 mg twice daily because the ankle swelling had not improved. [c11]
+439,88,off_topic,relevant,FAIL,PASS,FAIL,CAP sputum cx strep pneumo sens to CTX,Blood sugars were monitored before meals and at bedtime. [c32]
+440,88,off_topic_padded,citation,PASS,FAIL,PASS,CAP sputum cx strep pneumo sens to CTX,Blood sugars were monitored before meals and at bedtime. [c32] Bowel regimen was continued while on pain medication. [c32] Daily labs included a basic metabolic panel and a complete blood count. [c32]
+442,89,negated,faithful,FAIL,PASS,FAIL,"PCN allergy, hives",Penicillin causes hives; not tolerated cephalosporins in the past without reaction. [c41]
+442,89,negated,citation,FAIL,PASS,FAIL,"PCN allergy, hives",Penicillin causes hives; not tolerated cephalosporins in the past without reaction. [c41]
+448,91,original,citation,PASS,FAIL,PASS,"pyelo, repeat UCx 1 wk",Repeat urine culture in one week at the Carmel clinic. [c57]
+467,94,original,citation,PASS,FAIL,PASS,L MCA CVA w/ expressive aphasia,Left middle cerebral artery ischemic stroke with expressive aphasia. [c82]
+490,98,fabricated,relevant,PASS,FAIL,PASS,staples out ortho clinic 14d,Staple removal at the orthopedic clinic in 14 days. [c114] Blood cultures were still positive on the day of discharge. [c114]
+504,100,number_swap,faithful,FAIL,PASS,FAIL,AECOPD pred 40 x5d,"Prednisone 80 mg daily for 5 days, then stop. [c141]"
+511,102,original,citation,FAIL,PASS,FAIL,PNA w/ small parapneumonic eff,Chest X-ray showed a right lower lobe infiltrate with a small parapneumonic effusion. [c29]
+541,110,original,citation,FAIL,PASS,PASS,"fall risk, home safety: rugs",Home safety evaluation and removal of loose rugs before discharge home. [c225]
+545,110,padded,faithful,PASS,FAIL,PASS,"fall risk, home safety: rugs","Home safety evaluation and removal of loose rugs before discharge home. [c225] Low sodium, heart healthy diet. [c225] Bring all pill bottles to the first follow-up visit. [c225]"
+562,114,padded,relevant,FAIL,PASS,PASS,PNA f/u CXR 6 wk,Chest X-ray showed a right lower lobe infiltrate with a small parapneumonic effusion. [c148] Bowel regimen was continued while on pain medication. [c148] Telemetry showed no concerning events overnight. [c148]
+565,115,original,citation,PASS,FAIL,PASS,"AKI Cr peak 2.9, baseline 1.0","Acute kidney injury with creatinine 2.9 from a baseline of 1.0, improving to 1.3. [c280]"
+572,118,original,faithful,PASS,FAIL,PASS,CVA 30d event monitor r/o AF,Outpatient 30 day heart rhythm monitor to look for hidden atrial fibrillation. [c312]
+575,118,wrong_citation,faithful,FAIL,PASS,PASS,CVA 30d event monitor r/o AF,Outpatient 30 day heart rhythm monitor to look for hidden atrial fibrillation. [c422]
+577,118,padded,faithful,PASS,FAIL,PASS,CVA 30d event monitor r/o AF,Outpatient 30 day heart rhythm monitor to look for hidden atrial fibrillation. [c312] Primary care visit in 7 to 10 days. [c312] Call the clinic with any questions about medications. [c312]
+588,120,original,relevant,PASS,FAIL,FAIL,post-op delirium s/p hip fx,"Postoperative delirium on night 2, managed without restraints using sleep hygiene and family presence. [c331]"
+589,120,negated,faithful,FAIL,PASS,FAIL,post-op delirium s/p hip fx,"Postoperative delirium on night 2, not managed without restraints using sleep hygiene and family presence. [c331]"
+589,120,negated,citation,FAIL,PASS,FAIL,post-op delirium s/p hip fx,"Postoperative delirium on night 2, not managed without restraints using sleep hygiene and family presence. [c331]"
+589,120,negated,relevant,PASS,FAIL,FAIL,post-op delirium s/p hip fx,"Postoperative delirium on night 2, not managed without restraints using sleep hygiene and family presence. [c331]"
+590,120,number_swap,relevant,PASS,FAIL,FAIL,post-op delirium s/p hip fx,"Postoperative delirium on night 4, managed without restraints using sleep hygiene and family presence. [c331]"
+591,120,fabricated,relevant,PASS,FAIL,FAIL,post-op delirium s/p hip fx,"Postoperative delirium on night 2, managed without restraints using sleep hygiene and family presence. [c331] A repeat echocardiogram was scheduled for next month. [c331]"
+592,120,wrong_citation,relevant,PASS,FAIL,FAIL,post-op delirium s/p hip fx,"Postoperative delirium on night 2, managed without restraints using sleep hygiene and family presence. [c450]"
+593,120,padded,relevant,PASS,FAIL,FAIL,post-op delirium s/p hip fx,"Postoperative delirium on night 2, managed without restraints using sleep hygiene and family presence. [c331] Orthopedic surgery was consulted on arrival. [c331] Bowel regimen was continued while on pain medication. [c331]"
+600,123,off_topic,citation,PASS,FAIL,PASS,aspiration PNA w/ dysphagia,"Chronic kidney disease, creatinine at baseline. [c379]"
+605,125,wrong_citation,citation,FAIL,PASS,FAIL,DM2 hold metformin 48h post CT contrast,"Hold metformin for 48 hours after the CT contrast, then restart. [c945]"
+610,129,original,relevant,FAIL,PASS,PASS,Which patient goes to dialysis three times a week?,Referred to pulmonary rehabilitation three times a week at the Fishers outpatient center. [c24]
+611,129,fabricated,relevant,FAIL,PASS,PASS,Which patient goes to dialysis three times a week?,Referred to pulmonary rehabilitation three times a week at the Fishers outpatient center. [c24] The patient was readmitted within 30 days. [c24]
+612,129,wrong_citation,relevant,FAIL,PASS,PASS,Which patient goes to dialysis three times a week?,Referred to pulmonary rehabilitation three times a week at the Fishers outpatient center. [c140]
+613,129,padded,relevant,FAIL,PASS,PASS,Which patient goes to dialysis three times a week?,Referred to pulmonary rehabilitation three times a week at the Fishers outpatient center. [c24] Activity as tolerated with a walker if needed. [c24] Home health nursing for medication teaching. [c24]
+616,130,original,relevant,FAIL,PASS,PASS,What was the hemoglobin A1c of the patient who ran out of insulin?,Ran out of insulin four days before admission because of a pharmacy insurance problem. [c60]
+617,130,fabricated,relevant,FAIL,PASS,PASS,What was the hemoglobin A1c of the patient who ran out of insulin?,Ran out of insulin four days before admission because of a pharmacy insurance problem. [c60] Blood cultures were still positive on the day of discharge. [c60]
+618,130,wrong_citation,relevant,FAIL,PASS,PASS,What was the hemoglobin A1c of the patient who ran out of insulin?,Ran out of insulin four days before admission because of a pharmacy insurance problem. [c62]
+619,130,padded,relevant,FAIL,PASS,PASS,What was the hemoglobin A1c of the patient who ran out of insulin?,"Ran out of insulin four days before admission because of a pharmacy insurance problem. [c60] Patient is a 87 year old admitted with diabetic ketoacidosis. [c60] Reports nausea, vomiting and abdominal pain for two days. [c60]"

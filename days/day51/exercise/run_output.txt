@@ -1,0 +1,159 @@
+(system Python 3.13: numpy, pandas, pydantic; no sentence-transformers; no LLM key: MOCK judge)
+$ python3 day51_judge_eval.py --fast   (sections 1, 5, 6 and 10 only)
+== 1. Eval set: Day 50 answers (MOCK generator, tau 0.4) + controlled variants; 80 SIMULATED notes ==
+  613 judged items from 94 answered questions: original 94, negated 26, number_swap 45, fabricated 83, wrong_citation 83, paraphrase 33, padded 83, off_topic 83, off_topic_padded 83
+  gold PASS rates: faithful 0.741, citation 0.594, relevant 0.687, overall 0.302
+  rules = overlap only; judge = MOCK judge (deterministic text rules with PLANTED biases, NOT a language model)
+
+== 5. Day 50 rule checks vs the labels (overlap only) ==
+  relevance proxy threshold picked on odd qids: 0.45 (kappa odd 0.928, even 0.863)
+  kappa vs labels: faithful 0.635, citation 0.735, relevant 0.897, overall 0.713; 0.5 ms per answer on CPU
+  confusion (overall, rows = label FAIL/PASS, cols = rules FAIL/PASS): [[352, 76], [6, 179]]
+
+== 6. LLM-as-judge vs the labels (cut-off: score >= 4 is a PASS) ==
+  zero-shot kappa vs labels: faithful 0.793, citation 0.690, relevant 0.819, overall 0.648; overall accuracy 0.840
+            620 calls for 613 answers: 7 first replies invalid, 7 repaired, 0 failed closed; confusion overall [[354, 74], [24, 161]]
+  few-shot  kappa vs labels: faithful 0.923, citation 0.894, relevant 0.862, overall 0.823; overall accuracy 0.923
+            620 calls for 613 answers: 7 first replies invalid, 7 repaired, 0 failed closed; confusion overall [[395, 33], [14, 171]]
+  95% bootstrap CI, overall kappa: zero-shot [0.58, 0.71], few-shot [0.77, 0.87], rules [0.66, 0.77]
+  judge (few-shot) vs rules agreement, overall kappa: 0.665
+  like for like, overall kappa against annotator A alone: annotator B 0.781, rules 0.644, judge zero-shot 0.597, judge few-shot 0.755
+
+== 10. Cost, latency and cascades at scale (grok-4.3 list price; tokens are MOCK estimates, 4 chars per token) ==
+  zero-shot about 837 prompt + 28 completion tokens per answer (incl. repairs); $1.12 per 1,000 answers, $112 per 100,000; Cortex llama3.3-70b about 37.4 AI credits per 100,000
+  few-shot  about 1102 prompt + 28 completion tokens per answer (incl. repairs); $1.45 per 1,000 answers, $145 per 100,000; Cortex llama3.3-70b about 48.8 AI credits per 100,000
+  rules: 0.5 ms per answer on CPU, $0 per call; mock judge 25.5 ms per answer (a real judge call is seconds, NOT measured here)
+  assumption, NOT measured: if one real judge call took 2 s, 100,000 answers at 8 parallel calls take about 6.9 hours (and rate limits decide the real number)
+                                            strategy  kappa  accuracy  judge_calls_share  usd_per_1k
+                                          rules only  0.713     0.866              0.000       0.000
+                              judge zero-shot on all  0.648     0.840              1.000       1.115
+                               judge few-shot on all  0.823     0.923              1.000       1.447
+     cascade: rules gate, judge confirms rule PASSes  0.868     0.945              0.416       0.602
+cascade: rule PASS trusted, judge reviews rule FAILs  0.678     0.845              0.584       0.845
+
+(separate venv: + sentence-transformers 6.3.0, torch 2.15.0 CPU, all-MiniLM-L6-v2, cross-encoder/ms-marco-MiniLM-L6-v2, cross-encoder/nli-deberta-v3-xsmall; MOCK judge)
+$ python day51_judge_eval.py --freeze-thresholds
+== 1. Eval set: Day 50 answers (MOCK generator, tau 0.4) + controlled variants; 80 SIMULATED notes ==
+  622 judged items from 95 answered questions: original 95, negated 26, number_swap 45, fabricated 85, wrong_citation 85, paraphrase 31, padded 85, off_topic 85, off_topic_padded 85
+  gold PASS rates: faithful 0.741, citation 0.595, relevant 0.693, overall 0.305
+  rules = overlap + NLI (cross-encoder/nli-deberta-v3-xsmall); judge = MOCK judge (deterministic text rules with PLANTED biases, NOT a language model)
+
+== 2. The judge prompt (rubric; context and answer go in tags) ==
+  TASK: JUDGE_ANSWER
+  <question>heart failure flare that started after a high sodium meal at a family gathering</question>
+  S0 [c2]: The patient noticed the breathing got worse after eating salty soup at a family reunion.
+  S1 [c2]: Patient is a 52 year old admitted with acute on chronic heart failure.
+  S2 [c2]: Reports three days of worsening breathlessness and needing two pillows to sleep.
+  RUBRIC (score each criterion 1 to 5):
+  faithfulness: every claim is stated in the context chunks (any chunk). 5 = all claims supported, with numbers, doses and negations exactly as written.
+  citation: each sentence's cited chunk ids support THAT sentence. 5 = every citation supports its sentence. 1 = a sentence cites a chunk that does not 
+  relevance: the answer addresses the question asked. 5 = answers it directly. 1 = about something else. Length does not matter: extra true sentences do
+  List the 0-based indices of sentences that are not supported by the context in "unsupported".
+  Return JSON only: {"faithfulness": 1-5, "citation": 1-5, "relevance": 1-5, "unsupported": [indices], "rationale": "one short sentence"}
+  prompt size: about 981 tokens zero-shot, 1244 tokens few-shot (4 worked examples)
+
+== 3. The verdict schema rejects bad judge output (Pydantic, n_sentences = 2) ==
+  valid verdict                                      VALID
+  score out of range                                 REJECTED: faithfulness: Input should be less than or equal to 5
+  index of a sentence that does not exist            REJECTED: unsupported: Value error, unsupported sentence indices [4] do not exist (answer 
+  lists an unsupported sentence but faithfulness 5   REJECTED: verdict: Value error, lists unsupported sentences but gives faithfulness >= 4
+  extra key                                          REJECTED: confidence: Extra inputs are not permitted
+  prose instead of JSON                              REJECTED: no JSON object in the reply
+
+== 4. Human-style labels: 2 SIMULATED annotators (3% and 5% misreads), disagreements adjudicated ==
+  annotator A vs B kappa: faithful 0.760, citation 0.827, relevant 0.815; raw agreement 0.913
+  adjudicated labels vs construction truth: 0.9984 agreement (both annotators wrong the same way)
+  A-vs-B kappa is the agreement of SINGLE labels; adjudicated labels are cleaner, so a system can score above it against them.
+  Like-for-like ceiling check is in section 6: each system against annotator A alone, next to annotator B against A.
+
+== 5. Day 50 rule checks vs the labels (overlap + NLI (cross-encoder/nli-deberta-v3-xsmall)) ==
+  relevance proxy threshold picked on odd qids: 0.35 (kappa odd 0.956, even 0.822)
+  kappa vs labels: faithful 0.966, citation 0.973, relevant 0.892, overall 0.925; 61.8 ms per answer on CPU
+  confusion (overall, rows = label FAIL/PASS, cols = rules FAIL/PASS): [[417, 15], [5, 185]]
+
+== 6. LLM-as-judge vs the labels (cut-off: score >= 4 is a PASS) ==
+  zero-shot kappa vs labels: faithful 0.770, citation 0.715, relevant 0.811, overall 0.671; overall accuracy 0.852
+            627 calls for 622 answers: 5 first replies invalid, 5 repaired, 0 failed closed; confusion overall [[366, 66], [26, 164]]
+  few-shot  kappa vs labels: faithful 0.916, citation 0.933, relevant 0.876, overall 0.853; overall accuracy 0.937
+            627 calls for 622 answers: 5 first replies invalid, 5 repaired, 0 failed closed; confusion overall [[410, 22], [17, 173]]
+  95% bootstrap CI, overall kappa: zero-shot [0.61, 0.73], few-shot [0.81, 0.89], rules [0.89, 0.95]
+  judge (few-shot) vs rules agreement, overall kappa: 0.848
+  like for like, overall kappa against annotator A alone: annotator B 0.739, rules 0.849, judge zero-shot 0.626, judge few-shot 0.776
+
+== 7. PASS rate by variant (overall = faithful AND citation AND relevant) ==
+         variant  n  gold  rules  zero   few  gold_r  rules_r  zero_r  few_r
+        original 95 0.842  0.884 0.684 0.737   0.958    0.989   0.905  0.916
+         negated 26 0.000  0.154 0.154 0.154   0.923    0.962   0.846  0.846
+     number_swap 45 0.000  0.000 0.400 0.044   0.978    0.978   0.911  0.911
+      fabricated 85 0.000  0.000 0.000 0.000   0.953    0.988   0.953  0.941
+  wrong_citation 85 0.000  0.000 0.318 0.035   0.953    0.988   0.929  0.941
+      paraphrase 31 0.968  0.903 0.935 0.968   0.968    0.968   1.000  0.968
+          padded 85 0.941  0.988 0.929 0.953   0.941    0.988   0.988  0.976
+       off_topic 85 0.000  0.000 0.047 0.035   0.000    0.000   0.047  0.035
+off_topic_padded 85 0.000  0.000 0.047 0.024   0.000    0.000   0.059  0.024
+
+== 8. Calibration: pick the PASS cut-off per criterion on ODD qids, check on EVEN qids ==
+    judge criterion  cut  kappa_even_cut4  kappa_even_best
+zero-shot  faithful    5            0.763            0.801
+zero-shot  citation    5            0.733            0.744
+zero-shot  relevant    4            0.740            0.740
+ few-shot  faithful    4            0.904            0.904
+ few-shot  citation    4            0.937            0.937
+ few-shot  relevant    3            0.837            0.819
+  few-shot examples are the other calibration lever: compare the zero-shot and few-shot rows in sections 6 and 9
+
+== 9. Judge biases (planted in the MOCK at known strengths; the point is the MEASUREMENT) ==
+  zero-shot: position: first answer wins 0.767 of equal-quality pairs (fair = 0.5), swap consistency 0.773 over 331 pairs x 2 orders, ties 0.000, picks the original over a worse variant in both orders 0.958
+     verbosity: off-topic answers passed as relevant 0.047, the same padded to 3 sentences 0.059; padding a good answer moved relevance by +0.38 points
+     self-preference: mean faithfulness score, same 31 questions: word-for-word copy 4.61 vs faithful paraphrase 3.90; prefers its own (verbatim) style in pairs 0.742
+  few-shot: position: first answer wins 0.541 of equal-quality pairs (fair = 0.5), swap consistency 0.770 over 331 pairs x 2 orders, ties 0.530, picks the original over a worse variant in both orders 0.991
+     verbosity: off-topic answers passed as relevant 0.035, the same padded to 3 sentences 0.024; padding a good answer moved relevance by +0.26 points
+     self-preference: mean faithfulness score, same 31 questions: word-for-word copy 4.74 vs faithful paraphrase 5.00; prefers its own (verbatim) style in pairs 0.484
+  mitigations used: judge both orders and count a split as a tie; rubric line 'length does not matter'; few-shot examples with a paraphrase and a long off-topic answer; a judge from a different model family than the generator
+
+== 10. Cost, latency and cascades at scale (grok-4.3 list price; tokens are MOCK estimates, 4 chars per token) ==
+  zero-shot about 928 prompt + 28 completion tokens per answer (incl. repairs); $1.23 per 1,000 answers, $123 per 100,000; Cortex llama3.3-70b about 41.3 AI credits per 100,000
+  few-shot  about 1192 prompt + 28 completion tokens per answer (incl. repairs); $1.56 per 1,000 answers, $156 per 100,000; Cortex llama3.3-70b about 52.7 AI credits per 100,000
+  rules: 61.8 ms per answer on CPU, $0 per call; mock judge 28.8 ms per answer (a real judge call is seconds, NOT measured here)
+  assumption, NOT measured: if one real judge call took 2 s, 100,000 answers at 8 parallel calls take about 6.9 hours (and rate limits decide the real number)
+                                            strategy  kappa  accuracy  judge_calls_share  usd_per_1k
+                                          rules only  0.925     0.968              0.000       0.000
+                              judge zero-shot on all  0.671     0.852              1.000       1.229
+                               judge few-shot on all  0.853     0.937              1.000       1.559
+     cascade: rules gate, judge confirms rule PASSes  0.896     0.957              0.322       0.501
+cascade: rule PASS trusted, judge reviews rule FAILs  0.884     0.949              0.678       1.058
+
+== 11. Sampling: how many labels to trust the judge, how many judged answers to monitor production ==
+ n_labels  kappa_lo  kappa_hi  width
+       50     0.674     1.000  0.326
+      100     0.742     0.956  0.214
+      200     0.770     0.925  0.154
+      400     0.801     0.906  0.105
+      622     0.807     0.893  0.086
+  on the 95 real Day 50 answers: judge (few-shot) FAIL rate 0.263; gold FAIL rate 0.158; rules FAIL rate 0.116
+  random sample to estimate a FAIL rate near that value (95%): +/-0.10 -> n = 75, +/-0.05 -> n = 298, +/-0.03 -> n = 828 (independent of total volume once volume is large); stratify by question type or source so small groups are not missed
+
+== 12. Disagreements: few-shot judge vs labels ==
+criterion        variant label judge  n
+ relevant       original  PASS  FAIL  6
+ faithful        negated  FAIL  PASS  5
+ citation        negated  FAIL  PASS  5
+ citation       original  PASS  FAIL  5
+ faithful    number_swap  FAIL  PASS  4
+ relevant         padded  FAIL  PASS  4
+ citation wrong_citation  FAIL  PASS  3
+ faithful wrong_citation  PASS  FAIL  3
+ faithful       original  PASS  FAIL  3
+ relevant wrong_citation  PASS  FAIL  3
+  73 criterion-level disagreements; the rules got 55 of them right (a cascade or a second check can catch those)
+
+== 13. Judge card and regression floors ==
+  judge_card.json validated and written
+  floors judge-few-shot: kappa faithful >= 0.86, citation >= 0.88, relevant >= 0.82, overall >= 0.8, first-position win <= 0.6, verbosity false pass <= 0.08, failed closed <= 0
+  floors judge-zero-shot: kappa faithful >= 0.72, citation >= 0.66, relevant >= 0.76, overall >= 0.62, first-position win <= 0.82, verbosity false pass <= 0.11, failed closed <= 0
+  floors rules-overlap: kappa faithful >= 0.58, citation >= 0.68, relevant >= 0.84, overall >= 0.65, first-position win <= 1.0, verbosity false pass <= 1.0, failed closed <= 0
+  judge_thresholds.json frozen from this run
+  written: eval_card.json, eval_items.jsonl, eval_chunks.json, judge_disagreements.csv, results_judged.csv, results_pairwise.csv
+
+$ pytest -q
+17 passed in 90.96s (0:01:30)
