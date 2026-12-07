@@ -1,0 +1,198 @@
+{
+ "date": "2026-12-07",
+ "data": "SIMULATED discharge summaries and SIMULATED request log; not real patients",
+ "llm": "deterministic MOCK small and big models (no real LLM call); latency is an assumed model",
+ "prices_checked": "xAI list prices, docs.grok.com/developers/pricing, Dec 7, 2026",
+ "models": [
+  {
+   "name": "grok-4.7 (role: big)",
+   "role": "big",
+   "usd_in_per_m": 2.0,
+   "usd_cached_in_per_m": 0.5,
+   "usd_out_per_m": 6.0,
+   "base_s": 0.6,
+   "prefill_ms_per_tok": 0.15,
+   "decode_ms_per_tok": 25.0
+  },
+  {
+   "name": "grok-4.3 (role: small)",
+   "role": "small",
+   "usd_in_per_m": 1.25,
+   "usd_cached_in_per_m": 0.2,
+   "usd_out_per_m": 2.5,
+   "base_s": 0.3,
+   "prefill_ms_per_tok": 0.06,
+   "decode_ms_per_tok": 10.0
+  },
+  {
+   "name": "grok-4.7 (role: judge)",
+   "role": "judge",
+   "usd_in_per_m": 2.0,
+   "usd_cached_in_per_m": 0.5,
+   "usd_out_per_m": 6.0,
+   "base_s": 0.6,
+   "prefill_ms_per_tok": 0.15,
+   "decode_ms_per_tok": 25.0
+  }
+ ],
+ "ship": {
+  "name": "ship",
+  "exact_cache": true,
+  "versioned_keys": true,
+  "semantic_cache": true,
+  "sem_threshold": 0.8,
+  "entity_guard": true,
+  "context": "trim",
+  "budget_tokens": 80,
+  "max_output_tokens": 48,
+  "route": "rules",
+  "accept_small_abstain": false,
+  "static_prefix_first": true
+ },
+ "ladder": [
+  {
+   "config": "0 baseline: big, top 5, no cache",
+   "requests": 1000,
+   "usd_per_1k": 2.1319850000000002,
+   "llm_calls_per_request": 1.154,
+   "prompt_tokens_per_request": 1028.461,
+   "mean_s": 1.8964404906313583,
+   "p50_s": 1.5230529190002642,
+   "p95_s": 4.475480598324657,
+   "hit_rate": 0.0,
+   "wrong_hit_rate": 0.0,
+   "stale_hits": 0,
+   "quality": 0.7536407766990292,
+   "escalated_share": 0.0
+  },
+  {
+   "config": "1 + exact cache (normalized, versioned)",
+   "requests": 1000,
+   "usd_per_1k": 0.7786314999999999,
+   "llm_calls_per_request": 0.465,
+   "prompt_tokens_per_request": 380.945,
+   "mean_s": 0.7073337181015711,
+   "p50_s": 8.717999889995554e-06,
+   "p95_s": 2.5863262871592942,
+   "hit_rate": 0.57,
+   "wrong_hit_rate": 0.0,
+   "stale_hits": 0,
+   "quality": 0.7706310679611651,
+   "escalated_share": 0.0
+  },
+  {
+   "config": "2 + semantic cache (guarded, 0.8)",
+   "requests": 1000,
+   "usd_per_1k": 0.5791124999999999,
+   "llm_calls_per_request": 0.351,
+   "prompt_tokens_per_request": 283.035,
+   "mean_s": 0.533565494755653,
+   "p50_s": 0.0033287935000316793,
+   "p95_s": 2.257032369157941,
+   "hit_rate": 0.674,
+   "wrong_hit_rate": 0.003,
+   "stale_hits": 0,
+   "quality": 0.7657766990291263,
+   "escalated_share": 0.0
+  },
+  {
+   "config": "3 + token budget (80 ctx, cap 48)",
+   "requests": 1000,
+   "usd_per_1k": 0.2864015,
+   "llm_calls_per_request": 0.361,
+   "prompt_tokens_per_request": 137.815,
+   "mean_s": 0.5094615872534464,
+   "p50_s": 0.0033056299998861505,
+   "p95_s": 2.209921016920614,
+   "hit_rate": 0.675,
+   "wrong_hit_rate": 0.003,
+   "stale_hits": 0,
+   "quality": 0.7597087378640777,
+   "escalated_share": 0.0
+  },
+  {
+   "config": "4 + routing: rule router",
+   "requests": 1000,
+   "usd_per_1k": 0.24185840000000003,
+   "llm_calls_per_request": 0.373,
+   "prompt_tokens_per_request": 143.218,
+   "mean_s": 0.4022932972059623,
+   "p50_s": 0.0033046674998331582,
+   "p95_s": 1.89018453102241,
+   "hit_rate": 0.675,
+   "wrong_hit_rate": 0.003,
+   "stale_hits": 0,
+   "quality": 0.7281553398058253,
+   "escalated_share": 0.186
+  },
+  {
+   "config": "5 + static prefix first (prompt cache)",
+   "requests": 1000,
+   "usd_per_1k": 0.16290934999999998,
+   "llm_calls_per_request": 0.373,
+   "prompt_tokens_per_request": 143.218,
+   "mean_s": 0.402288895168929,
+   "p50_s": 0.0033063309997487522,
+   "p95_s": 1.8901838281225445,
+   "hit_rate": 0.675,
+   "wrong_hit_rate": 0.003,
+   "stale_hits": 0,
+   "quality": 0.7281553398058253,
+   "escalated_share": 0.186
+  }
+ ],
+ "thresholds": [
+  {
+   "config": "ci-numpy",
+   "max_usd_per_1k": 0.2252,
+   "min_quality": 0.682,
+   "max_wrong_hit_rate": 0.005,
+   "min_hit_rate": 0.571,
+   "max_p95_s": 2.16,
+   "max_stale_hits": 0,
+   "serving": {
+    "name": "ship",
+    "exact_cache": true,
+    "versioned_keys": true,
+    "semantic_cache": true,
+    "sem_threshold": 0.88,
+    "entity_guard": true,
+    "context": "trim",
+    "budget_tokens": 80,
+    "max_output_tokens": 48,
+    "route": "rules",
+    "accept_small_abstain": false,
+    "static_prefix_first": true
+   }
+  },
+  {
+   "config": "ship-minilm",
+   "max_usd_per_1k": 0.1792,
+   "min_quality": 0.698,
+   "max_wrong_hit_rate": 0.008,
+   "min_hit_rate": 0.645,
+   "max_p95_s": 2.17,
+   "max_stale_hits": 0,
+   "serving": {
+    "name": "ship",
+    "exact_cache": true,
+    "versioned_keys": true,
+    "semantic_cache": true,
+    "sem_threshold": 0.8,
+    "entity_guard": true,
+    "context": "trim",
+    "budget_tokens": 80,
+    "max_output_tokens": 48,
+    "route": "rules",
+    "accept_small_abstain": false,
+    "static_prefix_first": true
+   }
+  }
+ ],
+ "caveats": [
+  "mock models: quality gaps between small and big are planted",
+  "latency is simulated from an assumed formula; cache, embedding, retrieval and checks are measured",
+  "tokens are estimated as characters / 4",
+  "prompt-cache savings assume every repeated prefix is cached; providers may need a minimum prefix length"
+ ]
+}

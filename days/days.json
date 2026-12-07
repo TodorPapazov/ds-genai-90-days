@@ -950,6 +950,38 @@
     "Snowflake Cortex AI_COMPLETE",
     "Clinical notes"
    ]
+  },
+  {
+   "day": 52,
+   "folder": "day52",
+   "title": "Cost and latency habits for LLM apps: exact and semantic caching with an entity guard and versioned keys, token budgets and output caps, model routing (rule router, cascade, judge only when needed), static-prefix prompt caching and batching, measured as tokens, list-price cost, p50/p95 latency, hit rate and quality",
+   "tags": [
+    "LLM cost",
+    "Latency",
+    "p50/p95",
+    "Response caching",
+    "Exact cache",
+    "Semantic cache",
+    "Embeddings",
+    "Cosine similarity",
+    "Cache invalidation",
+    "Token budget",
+    "Prompt trimming",
+    "Output cap",
+    "Model routing",
+    "Cascade",
+    "LLM-as-judge",
+    "Prompt caching",
+    "Batching",
+    "Batch API",
+    "Concurrency",
+    "Pydantic",
+    "Mock LLM",
+    "Regression testing",
+    "pytest",
+    "Snowflake Cortex AI_COMPLETE",
+    "Clinical notes"
+   ]
   }
  ]
 }

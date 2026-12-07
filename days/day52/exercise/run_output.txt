@@ -1,0 +1,180 @@
+(system Python 3.13: numpy, pandas, pydantic; no sentence-transformers; no LLM key: MOCK small and big models)
+$ python3 day52_cost_eval.py --fast --freeze-thresholds   (sections 1, 5 and 9 only)
+== 1. Data: 162 questions over 80 SIMULATED discharge summaries (126 answerable, 36 unanswerable); 1000 SIMULATED requests ==
+  retrieval = Day 49 full-router (LSA + BM25, RRF, lexical rerank (numpy)); semantic cache embedder = char 3-5 gram TF-IDF (numpy)
+  request forms: verbatim 346, surface 157, reworded 321, near_miss 176; unique texts 463, unique intents 211
+  popularity (Zipf): the 10 most asked questions are 50% of requests; notes [3, 6, 19, 29] get an addendum at request 600
+  surface   q69: 'lisinopril 36 hour washout' -> 'lisinopril 36 hour washout?'
+  reworded  q127: 'Which patient was started on warfarin for a mechanic' -> 'quick question: Which person was started on warfarin for a m'
+  near_miss q128: 'Who had a kidney transplant and needed tacrolimus le' -> 'Who did not have a kidney transplant and needed tacrolimus l'
+
+== 5. Semantic cache on top of the exact cache: threshold sweep on fold A (even qids), embedder = char 3-5 gram TF-IDF (numpy) ==
+ guard  threshold  sem_hit  wrong_hit  wrong_near_miss  reworded_hit  guard_blocked  quality
+ False      0.700    0.442      0.204               29         0.565              0    0.664
+ False      0.750    0.366      0.201               26         0.513              0    0.664
+ False      0.800    0.284      0.134               24         0.443              0    0.668
+ False      0.850    0.229      0.128               18         0.374              0    0.668
+ False      0.880    0.189      0.116               19         0.330              0    0.661
+ False      0.900    0.119      0.104               17         0.304              0    0.653
+ False      0.920    0.073      0.061               13         0.304              0    0.653
+ False      0.940    0.034      0.030                6         0.287              0    0.653
+ False      0.960    0.006      0.006                0         0.278              0    0.653
+ False      0.980    0.000      0.000                0         0.278              0    0.653
+  True      0.700    0.232      0.012                0         0.565             36    0.664
+  True      0.750    0.198      0.015                0         0.504             31    0.664
+  True      0.800    0.149      0.015                0         0.443             25    0.668
+  True      0.850    0.113      0.012                0         0.374             20    0.668
+  True      0.880    0.079      0.006                0         0.330             19    0.661
+  True      0.900    0.015      0.000                0         0.304             18    0.653
+  True      0.920    0.012      0.000                0         0.304             14    0.653
+  True      0.940    0.003      0.000                0         0.287              6    0.653
+  True      0.960    0.000      0.000                0         0.278              1    0.653
+  True      0.980    0.000      0.000                0         0.278              0    0.653
+  chosen on fold A: guarded threshold 0.88 (most semantic hits with wrong hits <= 1%); without the guard the same rule picks 0.96
+  fold B check at 0.88: semantic hit 0.049, wrong hit 0.000 with guard; without guard: semantic hit 0.140, wrong hit 0.091
+  cosine to the original question: reworded median 0.761 (10th pct 0.634); near misses median 0.896 (90th pct 0.956): they overlap, so a threshold alone cannot separate them
+    0.966 [negation] 'kidney function wors' vs 'no kidney function worse'
+    0.965 [negation] 'patient allergic to ' vs 'no patient allergic to p'
+    0.962 [negation] 'new diabetes presenti' vs 'no new diabetes presentin'
+
+== 9. The habits ladder on the full SIMULATED traffic (each row adds one habit) ==
+  0 baseline: big, top 5, no cache             $2.049/1k req, 1.15 calls/req, 992 prompt tok/req, mean 1.78 s, p50 1.411 s, p95 4.36 s, hit 0.00, wrong hit 0.000, quality 0.731
+  1 + exact cache (normalized, versioned)      $0.733/1k req, 0.46 calls/req, 360 prompt tok/req, mean 0.65 s, p50 0.000 s, p95 2.36 s, hit 0.57, wrong hit 0.000, quality 0.742
+  2 + semantic cache (guarded, 0.88)           $0.688/1k req, 0.43 calls/req, 337 prompt tok/req, mean 0.62 s, p50 0.000 s, p95 2.31 s, hit 0.60, wrong hit 0.000, quality 0.751
+  3 + token budget (80 ctx, cap 48)            $0.354/1k req, 0.45 calls/req, 172 prompt tok/req, mean 0.60 s, p50 0.000 s, p95 2.44 s, hit 0.60, wrong hit 0.000, quality 0.749
+  4 + routing: rule router                     $0.300/1k req, 0.47 calls/req, 181 prompt tok/req, mean 0.46 s, p50 0.000 s, p95 1.88 s, hit 0.60, wrong hit 0.000, quality 0.712
+  5 + static prefix first (prompt cache)       $0.205/1k req, 0.47 calls/req, 181 prompt tok/req, mean 0.46 s, p50 0.000 s, p95 1.88 s, hit 0.60, wrong hit 0.000, quality 0.712
+  risk check: semantic cache WITHOUT the guard       wrong hit 0.088, stale served 0, quality 0.714, $0.186/1k
+  risk check: cache keys WITHOUT note versions       wrong hit 0.002, stale served 145, quality 0.706, $0.179/1k
+  risk check: semantic threshold 0.78, no guard (loose) wrong hit 0.151, stale served 0, quality 0.711, $0.155/1k
+  baseline -> ship: cost 2.049 -> 0.205 USD per 1k requests (90% less), mean 1.78 -> 0.46 s, p50 1.41 -> 0.000 s, p95 4.36 -> 1.88 s, quality 0.731 -> 0.712
+
+(separate venv: + sentence-transformers 6.3.0, torch 2.15.0 CPU, all-MiniLM-L6-v2, cross-encoder/ms-marco-MiniLM-L6-v2; MOCK models)
+$ python day52_cost_eval.py --freeze-thresholds
+== 1. Data: 162 questions over 80 SIMULATED discharge summaries (126 answerable, 36 unanswerable); 1000 SIMULATED requests ==
+  retrieval = Day 49 full-router (MiniLM + BM25, RRF, cross-encoder rerank); semantic cache embedder = all-MiniLM-L6-v2 (sentence-transformers, CPU)
+  request forms: verbatim 346, surface 157, reworded 321, near_miss 176; unique texts 463, unique intents 211
+  popularity (Zipf): the 10 most asked questions are 50% of requests; notes [3, 6, 19, 29] get an addendum at request 600
+  surface   q69: 'lisinopril 36 hour washout' -> 'lisinopril 36 hour washout?'
+  reworded  q127: 'Which patient was started on warfarin for a mechanic' -> 'quick question: Which person was started on warfarin for a m'
+  near_miss q128: 'Who had a kidney transplant and needed tacrolimus le' -> 'Who did not have a kidney transplant and needed tacrolimus l'
+
+== 2. Price cards (list prices, USD per 1M tokens), ASSUMED latency, prompt anatomy ==
+  big   grok-4.7 (role: big)     in $2.00  cached in $0.50  out $6.00   latency = 0.60 s + 0.15 ms/in tok + 25 ms/out tok (x jitter, 3% slow tail)
+  small grok-4.3 (role: small)   in $1.25  cached in $0.20  out $2.50   latency = 0.30 s + 0.06 ms/in tok + 10 ms/out tok (x jitter, 3% slow tail)
+  judge grok-4.7 (role: judge)   in $2.00  cached in $0.50  out $6.00   latency = 0.60 s + 0.15 ms/in tok + 25 ms/out tok (x jitter, 3% slow tail)
+  Batch API: 20% off, results typically within 24 h. Tokens = characters / 4 (estimate).
+  grounding prompt, average tokens: system 49, rules + abstain + format 163, context (5 chunks) 599, question 9
+  shared prefix between two different requests: default layout 71 tokens, static parts first 234 tokens (cacheable at the cached-input price if the provider caches a prefix this short; many need about 1,024 tokens, check yours)
+  few-shot judge prompt: 512 static tokens (system, rubric, 4 examples); default layout shares 62
+
+== 3. Baseline: every request -> big model, top 5 full chunks, no cache, one call at a time ==
+  $2.132/1k req, 1.15 calls/req, 1028 prompt tok/req, mean 1.90 s, p50 1.523 s, p95 4.48 s, hit 0.00, wrong hit 0.000, quality 0.754
+  total for 1000 requests: 1154 calls, 1,028,461 prompt + 32,994 completion tokens, $2.132; repairs (2nd call) 154
+
+== 4. Exact cache: key = prompt version + scope + question ==
+  raw text key                   hit 0.488 (verbatim 0.69, surface 0.30, reworded 0.35, near miss 0.52), $0.936/1k, stale served 0, invalidated 49, quality 0.754
+  normalized key                 hit 0.570 (verbatim 0.74, surface 0.70, reworded 0.35, near miss 0.52), $0.779/1k, stale served 0, invalidated 45, quality 0.771
+  normalized, no note versions   hit 0.615 (verbatim 0.77, surface 0.75, reworded 0.41, near miss 0.57), $0.692/1k, stale served 175, invalidated 0, quality 0.771
+  normalizing case, spacing and punctuation is free; versioned keys turn stale answers into misses
+
+== 5. Semantic cache on top of the exact cache: threshold sweep on fold A (even qids), embedder = all-MiniLM-L6-v2 (sentence-transformers, CPU) ==
+ guard  threshold  sem_hit  wrong_hit  wrong_near_miss  reworded_hit  guard_blocked  quality
+ False      0.700    0.607      0.244               42         0.757              0    0.616
+ False      0.750    0.585      0.241               41         0.722              0    0.653
+ False      0.800    0.540      0.259               36         0.713              0    0.686
+ False      0.850    0.488      0.241               36         0.643              0    0.701
+ False      0.880    0.470      0.226               36         0.600              0    0.701
+ False      0.900    0.415      0.207               33         0.539              0    0.705
+ False      0.920    0.381      0.192               30         0.496              0    0.694
+ False      0.940    0.305      0.140               25         0.443              0    0.701
+ False      0.960    0.223      0.104               18         0.409              0    0.690
+ False      0.980    0.131      0.049                4         0.357              0    0.694
+  True      0.700    0.238      0.012                0         0.591             60    0.690
+  True      0.750    0.235      0.009                0         0.600             56    0.705
+  True      0.800    0.235      0.009                0         0.600             51    0.705
+  True      0.850    0.223      0.009                0         0.583             45    0.712
+  True      0.880    0.216      0.006                0         0.574             41    0.712
+  True      0.900    0.183      0.006                0         0.530             33    0.712
+  True      0.920    0.159      0.000                0         0.487             30    0.701
+  True      0.940    0.137      0.000                0         0.452             24    0.705
+  True      0.960    0.116      0.000                0         0.409             17    0.694
+  True      0.980    0.082      0.000                0         0.357              5    0.690
+  chosen on fold A: guarded threshold 0.8 (most semantic hits with wrong hits <= 1%); without the guard NO threshold keeps wrong hits <= 1%
+  fold B check at 0.8: semantic hit 0.211, wrong hit 0.003 with guard; without guard: semantic hit 0.586, wrong hit 0.238
+  cosine to the original question: reworded median 0.901 (10th pct 0.799); near misses median 0.965 (90th pct 0.989): they overlap, so a threshold alone cannot separate them
+    0.996 [number] '...t on coumadin, INR goal 2-3' vs '...t on coumadin, INR goal 3-3'
+    0.995 [opposite] '...ntibiotics de-escalated after the blood cult' vs '...ntibiotics de-escalated before the blood culture'
+    0.994 [opposite] '...ent stop taking insulin before coming in?' vs '...ent stop taking insulin after coming in?'
+
+== 6. Token budgets on the base questions (big model, no cache): context size and output cap ==
+           context  prompt_tokens  usd_per_1k  p50_s  quality  quality_A  quality_answerable
+ top 5 full chunks        940.463       1.940  1.588    0.735      0.667               0.675
+ top 3 full chunks        672.821       1.404  1.517    0.710      0.654               0.651
+ trim to 80 tokens        413.907       0.883  1.480    0.735      0.704               0.667
+trim to 120 tokens        461.920       0.981  1.486    0.741      0.679               0.675
+trim to 160 tokens        503.815       1.064  1.492    0.747      0.691               0.683
+trim to 240 tokens        584.191       1.224  1.502    0.741      0.679               0.675
+trim to 320 tokens        660.593       1.377  1.513    0.741      0.679               0.675
+ max_tokens  repairs     ct  usd_per_1k  quality
+         32       86 38.988       2.729    0.302
+         48       21 30.074       1.996    0.735
+         64       16 29.315       1.940    0.735
+         96       16 29.315       1.940    0.735
+        160       16 29.315       1.940    0.735
+        400       16 29.315       1.940    0.735
+  chosen on fold A: trim budget 80 tokens (smallest within 1 point of top 5 quality), output cap 48 (smallest that loses nothing). Too tight a cap cuts the JSON, costs a repair call and can fail closed.
+
+== 7. Model routing on the base questions (trimmed context, no cache) ==
+                           strategy  quality  usd_per_1k  p50_s  p95_s  big_share  judge_share  route_acc  route_precision  route_recall
+                            all big    0.735       0.913  1.480  3.871      1.000        0.000      0.506            0.506         1.000
+                          all small    0.494       0.502  0.642  1.500      0.000        0.000      0.494            0.000         0.000
+   rule router (reads the question)    0.722       0.774  1.061  3.262      0.568        0.000      0.864            0.826         0.927
+cascade: small, escalate on signals    0.747       1.123  1.562  3.613      0.710        0.000      0.772            0.696         0.976
+       cascade, trust small abstain    0.519       0.528  0.642  1.765      0.031        0.000      0.525            1.000         0.061
+    cascade + judge on small passes    0.747       1.558  2.015  4.009      0.728        0.290      0.753            0.678         0.976
+        oracle router (upper bound)    0.747       0.748    NaN    NaN      0.506        0.000      1.000            1.000         1.000
+  correct rate by question type (small vs big): abbrev 0.14 vs 0.60; keyword 0.90 vs 0.95; semantic 0.02 vs 0.45; plain 0.96 vs 0.96; shorthand 1.00 vs 1.00
+  chosen on fold A: 'rule router (reads the question)' (cheapest within 2 points of all-big quality)
+
+== 8. Batching: concurrency for live traffic, packing and the Batch API for offline jobs ==
+  1 in flight: 243 s wall, 0.7 req/s; 4 in flight: 61 s wall, 2.6 req/s; 8 in flight: 31 s wall, 5.2 req/s; 16 in flight: 16 s wall, 9.9 req/s  (162 big-model calls; simulated latencies, real thread pool; each request still takes its own latency)
+  embeddings (all-MiniLM-L6-v2 (sentence-transformers, CPU)), measured: 4.87 ms per text one at a time vs 0.63 ms per text in one batch of 463
+  judging answers offline (few-shot judge, big-model price, about 45 output tokens per verdict):
+ items_per_call  prompt_tokens_per_answer  usd_per_1k_realtime  usd_per_1k_batch_api
+              1                   678.609                1.627                 1.302
+              5                   282.115                0.834                 0.667
+             10                   230.391                0.731                 0.585
+             20                   207.529                0.685                 0.548
+  packing shares the rubric and examples; risk: one broken reply loses the whole pack, and items can leak into each other
+
+== 9. The habits ladder on the full SIMULATED traffic (each row adds one habit) ==
+  0 baseline: big, top 5, no cache             $2.132/1k req, 1.15 calls/req, 1028 prompt tok/req, mean 1.90 s, p50 1.523 s, p95 4.48 s, hit 0.00, wrong hit 0.000, quality 0.754
+  1 + exact cache (normalized, versioned)      $0.779/1k req, 0.47 calls/req, 381 prompt tok/req, mean 0.71 s, p50 0.000 s, p95 2.59 s, hit 0.57, wrong hit 0.000, quality 0.771
+  2 + semantic cache (guarded, 0.8)            $0.579/1k req, 0.35 calls/req, 283 prompt tok/req, mean 0.53 s, p50 0.003 s, p95 2.26 s, hit 0.67, wrong hit 0.003, quality 0.766
+  3 + token budget (80 ctx, cap 48)            $0.286/1k req, 0.36 calls/req, 138 prompt tok/req, mean 0.51 s, p50 0.003 s, p95 2.21 s, hit 0.68, wrong hit 0.003, quality 0.760
+  4 + routing: rule router                     $0.242/1k req, 0.37 calls/req, 143 prompt tok/req, mean 0.40 s, p50 0.003 s, p95 1.89 s, hit 0.68, wrong hit 0.003, quality 0.728
+  5 + static prefix first (prompt cache)       $0.163/1k req, 0.37 calls/req, 143 prompt tok/req, mean 0.40 s, p50 0.003 s, p95 1.89 s, hit 0.68, wrong hit 0.003, quality 0.728
+  risk check: semantic cache WITHOUT the guard       wrong hit 0.218, stale served 0, quality 0.708, $0.107/1k
+  risk check: cache keys WITHOUT note versions       wrong hit 0.005, stale served 196, quality 0.718, $0.132/1k
+  risk check: semantic threshold 0.70, no guard (loose) wrong hit 0.217, stale served 0, quality 0.697, $0.094/1k
+  baseline -> ship: cost 2.132 -> 0.163 USD per 1k requests (92% less), mean 1.90 -> 0.40 s, p50 1.52 -> 0.003 s, p95 4.48 -> 1.89 s, quality 0.754 -> 0.728
+
+== 10. Ship config by request form ==
+     form   n   hit  wrong_hit  usd_per_1k  p50_s quality
+near_miss 176 0.523      0.000       0.227  0.000     NaN
+ reworded 321 0.617      0.006       0.185  0.005   0.660
+  surface 157 0.752      0.006       0.123  0.000   0.764
+ verbatim 346 0.772      0.000       0.128  0.000   0.775
+  a cache hit answers in 0.01 ms median (measured: lookup + embedding); a miss takes 1.05 s median (simulated LLM)
+
+== 11. Snowflake estimate (NOT run), card and regression floors ==
+  same token counts on AI_COMPLETE (llama3.1-8b small 0.132, llama3.3-70b big 0.432 AI credits per 1M tokens): baseline 0.459 AI credits, ship 0.045 AI credits for 1000 requests, plus X-Small warehouse time (AUTO_SUSPEND = 60)
+  cost_card.json validated and written
+  floors ci-numpy: usd/1k <= 0.2252, quality >= 0.682, wrong hit <= 0.005, hit >= 0.571, p95 <= 2.16 s, stale served <= 0
+  floors ship-minilm: usd/1k <= 0.1792, quality >= 0.698, wrong hit <= 0.008, hit >= 0.645, p95 <= 2.17 s, stale served <= 0
+  cost_thresholds.json: ship-minilm frozen from this run
+  written: day52_traffic.csv, results_ship.csv, results_baseline.csv
+
+$ pytest -q
+14 passed in 8.47s

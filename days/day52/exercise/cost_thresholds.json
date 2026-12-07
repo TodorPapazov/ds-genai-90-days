@@ -1,0 +1,51 @@
+{
+ "frozen": "2026-12-07",
+ "thresholds": [
+  {
+   "config": "ci-numpy",
+   "max_usd_per_1k": 0.2252,
+   "min_quality": 0.682,
+   "max_wrong_hit_rate": 0.005,
+   "min_hit_rate": 0.571,
+   "max_p95_s": 2.16,
+   "max_stale_hits": 0,
+   "serving": {
+    "name": "ship",
+    "exact_cache": true,
+    "versioned_keys": true,
+    "semantic_cache": true,
+    "sem_threshold": 0.88,
+    "entity_guard": true,
+    "context": "trim",
+    "budget_tokens": 80,
+    "max_output_tokens": 48,
+    "route": "rules",
+    "accept_small_abstain": false,
+    "static_prefix_first": true
+   }
+  },
+  {
+   "config": "ship-minilm",
+   "max_usd_per_1k": 0.1792,
+   "min_quality": 0.698,
+   "max_wrong_hit_rate": 0.008,
+   "min_hit_rate": 0.645,
+   "max_p95_s": 2.17,
+   "max_stale_hits": 0,
+   "serving": {
+    "name": "ship",
+    "exact_cache": true,
+    "versioned_keys": true,
+    "semantic_cache": true,
+    "sem_threshold": 0.8,
+    "entity_guard": true,
+    "context": "trim",
+    "budget_tokens": 80,
+    "max_output_tokens": 48,
+    "route": "rules",
+    "accept_small_abstain": false,
+    "static_prefix_first": true
+   }
+  }
+ ]
+}

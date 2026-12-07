@@ -1,0 +1,10 @@
+numpy>=1.26
+pandas>=2.0
+pydantic>=2.6
+matplotlib>=3.8
+pytest>=8
+# optional:
+# sentence-transformers>=3.0  all-MiniLM-L6-v2 for the semantic cache and the Day 49 dense retrieval, plus the
+#                             cross-encoder reranker; without it the script uses a numpy char n-gram embedder,
+#                             LSA retrieval and a lexical reranker
+# real LLM calls need no extra package (llm_client.py uses the standard library); this lesson runs on MOCK models

@@ -1,0 +1,163 @@
+qid,fact_id,qtype,note_id,section,key,query,kind
+1,1,semantic,1,MEDICATIONS,Furosemide was increased to 40 mg twice daily,Which patient had the water pill dose raised to twice a day for leg swelling that would not go down?,answerable
+2,2,semantic,1,HPI,salty soup at a family reunion,heart failure flare that started after a high sodium meal at a family gathering,answerable
+3,3,semantic,2,PLAN,pulmonary rehabilitation three times a week,Who was sent to lung rehab several days a week after discharge?,answerable
+4,4,semantic,3,COURSE,grew Streptococcus pneumoniae sensitive to ceftriaxone,What organism grew in the sputum and which antibiotic was it susceptible to?,answerable
+5,5,semantic,3,ALLERGIES,Penicillin causes hives,patient allergic to penicillin with an itchy rash reaction,answerable
+6,6,semantic,4,COURSE,Lactate peaked at 4.8,highest lactic acid level during the septic shock admission,answerable
+7,7,semantic,4,FOLLOW_UP,Repeat urine culture in one week,When should the urine culture be rechecked after the kidney infection?,answerable
+8,8,semantic,5,MEDICATIONS,Insulin glargine 22 units at bedtime,long acting insulin dose at night for the patient admitted with ketoacidosis,answerable
+9,9,semantic,5,HPI,Ran out of insulin four days before admission,Why did the diabetic patient stop taking insulin before coming in?,answerable
+10,10,semantic,6,ASSESSMENT,with expressive aphasia,stroke patient who had trouble getting words out,answerable
+11,11,semantic,6,PLAN,swallow re-evaluation before advancing to thin liquids,When can the stroke patient move from thickened drinks to regular liquids?,answerable
+12,12,semantic,7,MEDICATIONS,aspirin was stopped to lower bleeding risk,Which atrial fibrillation patient had aspirin discontinued when the blood thinner was started?,answerable
+13,13,semantic,8,COURSE,right hip hemiarthroplasty on hospital day 2,What surgery was done for the broken hip and on which day?,answerable
+14,14,semantic,8,FOLLOW_UP,Staple removal at the orthopedic clinic in 14 days,When are the surgical staples coming out?,answerable
+15,15,semantic,9,PLAN,gain of more than 3 pounds in a day,weight gain threshold that should trigger a call to the heart clinic,answerable
+16,16,semantic,10,MEDICATIONS,Prednisone 40 mg daily for 5 days,steroid burst length for the emphysema exacerbation,answerable
+17,17,semantic,10,PMH,quit in March 2026,When did the COPD patient stop smoking cigarettes?,answerable
+18,18,semantic,11,COURSE,small parapneumonic effusion,pneumonia with fluid around the lung on imaging,answerable
+19,19,semantic,12,COURSE,narrowed from piperacillin-tazobactam to ceftriaxone,Which septic patient had broad antibiotics de-escalated after the blood culture result?,answerable
+20,20,semantic,13,ASSESSMENT,anion gap closed at 11,"When did the ketoacidosis resolve, and what was the gap?",answerable
+21,21,semantic,13,FOLLOW_UP,continuous glucose monitor training,who is getting training on a CGM sensor,answerable
+22,22,semantic,14,COURSE,tenecteplase in the emergency department 95 minutes,clot busting drug given how long after the stroke symptoms started,answerable
+23,23,semantic,15,COURSE,Cardioverted with 200 joules,electrical shock to restore a normal heart rhythm,answerable
+24,24,semantic,15,PLAN,suspected obstructive sleep apnea,Which patient needs an overnight sleep test for possible apnea?,answerable
+25,25,semantic,16,PMH,Osteoporosis on alendronate since 2021,bone thinning treated with a bisphosphonate,answerable
+26,26,semantic,16,PLAN,removal of loose rugs,fall prevention changes to the house,answerable
+27,27,semantic,17,MEDICATIONS,replaced lisinopril after a 36 hour washout,switch from the ACE inhibitor to Entresto and the waiting period,answerable
+28,28,semantic,18,COURSE,Required BiPAP for 18 hours,"noninvasive ventilation for CO2 retention, how long",answerable
+29,29,semantic,19,HPI,returning from a cruise to the Bahamas,pneumonia after travel on a ship,answerable
+30,30,semantic,19,FOLLOW_UP,Repeat chest X-ray in 6 weeks,follow-up imaging to make sure the lung infection cleared,answerable
+31,31,semantic,20,ASSESSMENT,creatinine 2.9 from a baseline of 1.0,"kidney function worsened during sepsis, creatinine peak and baseline",answerable
+32,32,semantic,21,HPI,15 pound weight loss and constant thirst,new diabetes presenting with weight loss and drinking a lot,answerable
+33,33,semantic,22,MEDICATIONS,Clopidogrel 75 mg daily for 21 days,dual antiplatelet therapy duration after the minor stroke,answerable
+34,34,semantic,22,FOLLOW_UP,30 day heart rhythm monitor,wearable monitor to search for an irregular heartbeat as a stroke cause,answerable
+35,35,semantic,23,ALLERGIES,Amiodarone caused thyroid problems,rhythm drug that hurt the thyroid,answerable
+36,36,semantic,24,COURSE,Postoperative delirium on night 2,confusion after hip surgery,answerable
+37,37,semantic,25,PLAN,2 gram sodium diet,salt restriction target for the heart failure patient,answerable
+38,38,semantic,26,MEDICATIONS,Tiotropium inhaler once daily added,new long acting maintenance inhaler for COPD,answerable
+39,39,semantic,27,ASSESSMENT,Aspiration pneumonia in the setting of dysphagia,lung infection from food going down the wrong way,answerable
+40,40,semantic,28,HPI,fever of 102.4 F,nursing home resident found confused with a high temperature,answerable
+41,41,semantic,29,PLAN,Hold metformin for 48 hours after the CT contrast,pause the diabetes pill because of imaging dye,answerable
+42,42,semantic,30,ASSESSMENT,presenting with vertigo and unsteady gait,stroke that showed up as dizziness and trouble walking,answerable
+43,1,keyword,1,MEDICATIONS,Furosemide was increased to 40 mg twice daily,furosemide 40 mg,answerable
+44,2,keyword,1,HPI,salty soup at a family reunion,salty soup reunion,answerable
+45,3,keyword,2,PLAN,pulmonary rehabilitation three times a week,pulmonary rehabilitation,answerable
+46,4,keyword,3,COURSE,grew Streptococcus pneumoniae sensitive to ceftriaxone,streptococcus pneumoniae ceftriaxone,answerable
+47,5,keyword,3,ALLERGIES,Penicillin causes hives,penicillin hives,answerable
+48,6,keyword,4,COURSE,Lactate peaked at 4.8,lactate 4.8,answerable
+49,7,keyword,4,FOLLOW_UP,Repeat urine culture in one week,repeat urine culture,answerable
+50,8,keyword,5,MEDICATIONS,Insulin glargine 22 units at bedtime,glargine 22 units,answerable
+51,9,keyword,5,HPI,Ran out of insulin four days before admission,ran out of insulin,answerable
+52,10,keyword,6,ASSESSMENT,with expressive aphasia,expressive aphasia,answerable
+53,11,keyword,6,PLAN,swallow re-evaluation before advancing to thin liquids,swallow re-evaluation thin liquids,answerable
+54,12,keyword,7,MEDICATIONS,aspirin was stopped to lower bleeding risk,aspirin stopped bleeding risk,answerable
+55,13,keyword,8,COURSE,right hip hemiarthroplasty on hospital day 2,hemiarthroplasty,answerable
+56,14,keyword,8,FOLLOW_UP,Staple removal at the orthopedic clinic in 14 days,staple removal 14 days,answerable
+57,15,keyword,9,PLAN,gain of more than 3 pounds in a day,weight gain 3 pounds,answerable
+58,16,keyword,10,MEDICATIONS,Prednisone 40 mg daily for 5 days,prednisone 40 mg 5 days,answerable
+59,17,keyword,10,PMH,quit in March 2026,quit smoking March 2026,answerable
+60,18,keyword,11,COURSE,small parapneumonic effusion,parapneumonic effusion,answerable
+61,19,keyword,12,COURSE,narrowed from piperacillin-tazobactam to ceftriaxone,piperacillin-tazobactam,answerable
+62,20,keyword,13,ASSESSMENT,anion gap closed at 11,anion gap 11,answerable
+63,21,keyword,13,FOLLOW_UP,continuous glucose monitor training,continuous glucose monitor,answerable
+64,22,keyword,14,COURSE,tenecteplase in the emergency department 95 minutes,tenecteplase,answerable
+65,23,keyword,15,COURSE,Cardioverted with 200 joules,cardioverted 200 joules,answerable
+66,24,keyword,15,PLAN,suspected obstructive sleep apnea,obstructive sleep apnea,answerable
+67,25,keyword,16,PMH,Osteoporosis on alendronate since 2021,alendronate osteoporosis,answerable
+68,26,keyword,16,PLAN,removal of loose rugs,loose rugs,answerable
+69,27,keyword,17,MEDICATIONS,replaced lisinopril after a 36 hour washout,lisinopril 36 hour washout,answerable
+70,28,keyword,18,COURSE,Required BiPAP for 18 hours,BiPAP 18 hours,answerable
+71,29,keyword,19,HPI,returning from a cruise to the Bahamas,cruise Bahamas,answerable
+72,30,keyword,19,FOLLOW_UP,Repeat chest X-ray in 6 weeks,chest X-ray 6 weeks,answerable
+73,31,keyword,20,ASSESSMENT,creatinine 2.9 from a baseline of 1.0,creatinine 2.9,answerable
+74,32,keyword,21,HPI,15 pound weight loss and constant thirst,15 pound weight loss thirst,answerable
+75,33,keyword,22,MEDICATIONS,Clopidogrel 75 mg daily for 21 days,clopidogrel 21 days,answerable
+76,34,keyword,22,FOLLOW_UP,30 day heart rhythm monitor,30 day heart rhythm monitor,answerable
+77,35,keyword,23,ALLERGIES,Amiodarone caused thyroid problems,amiodarone thyroid,answerable
+78,36,keyword,24,COURSE,Postoperative delirium on night 2,postoperative delirium,answerable
+79,37,keyword,25,PLAN,2 gram sodium diet,2 gram sodium diet,answerable
+80,38,keyword,26,MEDICATIONS,Tiotropium inhaler once daily added,tiotropium,answerable
+81,39,keyword,27,ASSESSMENT,Aspiration pneumonia in the setting of dysphagia,aspiration pneumonia dysphagia,answerable
+82,40,keyword,28,HPI,fever of 102.4 F,fever 102.4,answerable
+83,41,keyword,29,PLAN,Hold metformin for 48 hours after the CT contrast,hold metformin CT contrast,answerable
+84,42,keyword,30,ASSESSMENT,presenting with vertigo and unsteady gait,vertigo unsteady gait,answerable
+85,1,abbrev,1,MEDICATIONS,Furosemide was increased to 40 mg twice daily,"CHF pt w/ SOB, lasix incr to 40 BID",answerable
+86,2,abbrev,1,HPI,salty soup at a family reunion,CHF exac after high Na meal,answerable
+87,3,abbrev,2,PLAN,pulmonary rehabilitation three times a week,COPD pt referred to pulm rehab 3x/wk,answerable
+88,4,abbrev,3,COURSE,grew Streptococcus pneumoniae sensitive to ceftriaxone,CAP sputum cx strep pneumo sens to CTX,answerable
+89,5,abbrev,3,ALLERGIES,Penicillin causes hives,"PCN allergy, hives",answerable
+90,6,abbrev,4,COURSE,Lactate peaked at 4.8,septic shock peak lactate,answerable
+91,7,abbrev,4,FOLLOW_UP,Repeat urine culture in one week,"pyelo, repeat UCx 1 wk",answerable
+92,8,abbrev,5,MEDICATIONS,Insulin glargine 22 units at bedtime,DKA pt lantus 22u qHS,answerable
+93,9,abbrev,5,HPI,Ran out of insulin four days before admission,DM1 ran out of insulin PTA,answerable
+94,10,abbrev,6,ASSESSMENT,with expressive aphasia,L MCA CVA w/ expressive aphasia,answerable
+95,11,abbrev,6,PLAN,swallow re-evaluation before advancing to thin liquids,CVA SLP swallow re-eval before thin liq,answerable
+96,12,abbrev,7,MEDICATIONS,aspirin was stopped to lower bleeding risk,"AFib pt ASA d/c'd, bleeding risk on DOAC",answerable
+97,13,abbrev,8,COURSE,right hip hemiarthroplasty on hospital day 2,hip fx s/p hemiarthroplasty HD2,answerable
+98,14,abbrev,8,FOLLOW_UP,Staple removal at the orthopedic clinic in 14 days,staples out ortho clinic 14d,answerable
+99,15,abbrev,9,PLAN,gain of more than 3 pounds in a day,HF call clinic if wt gain >3 lb/day,answerable
+100,16,abbrev,10,MEDICATIONS,Prednisone 40 mg daily for 5 days,AECOPD pred 40 x5d,answerable
+101,17,abbrev,10,PMH,quit in March 2026,"COPD hx tob, quit date",answerable
+102,18,abbrev,11,COURSE,small parapneumonic effusion,PNA w/ small parapneumonic eff,answerable
+103,19,abbrev,12,COURSE,narrowed from piperacillin-tazobactam to ceftriaxone,sepsis pip-tazo narrowed to CTX after BCx,answerable
+104,20,abbrev,13,ASSESSMENT,anion gap closed at 11,DKA AG closed,answerable
+105,21,abbrev,13,FOLLOW_UP,continuous glucose monitor training,CGM training f/u,answerable
+106,22,abbrev,14,COURSE,tenecteplase in the emergency department 95 minutes,"CVA TNK in ED, time from sx onset",answerable
+107,23,abbrev,15,COURSE,Cardioverted with 200 joules,AF DCCV 200J,answerable
+108,24,abbrev,15,PLAN,suspected obstructive sleep apnea,"r/o OSA, needs PSG",answerable
+109,25,abbrev,16,PMH,Osteoporosis on alendronate since 2021,OP on fosamax since 2021,answerable
+110,26,abbrev,16,PLAN,removal of loose rugs,"fall risk, home safety: rugs",answerable
+111,27,abbrev,17,MEDICATIONS,replaced lisinopril after a 36 hour washout,HFrEF ACEi to ARNI 36h washout,answerable
+112,28,abbrev,18,COURSE,Required BiPAP for 18 hours,AECOPD hypercapnia BiPAP hrs,answerable
+113,29,abbrev,19,HPI,returning from a cruise to the Bahamas,PNA hx cruise travel,answerable
+114,30,abbrev,19,FOLLOW_UP,Repeat chest X-ray in 6 weeks,PNA f/u CXR 6 wk,answerable
+115,31,abbrev,20,ASSESSMENT,creatinine 2.9 from a baseline of 1.0,"AKI Cr peak 2.9, baseline 1.0",answerable
+116,32,abbrev,21,HPI,15 pound weight loss and constant thirst,"new DM wt loss, polydipsia",answerable
+117,33,abbrev,22,MEDICATIONS,Clopidogrel 75 mg daily for 21 days,minor CVA DAPT plavix 21d,answerable
+118,34,abbrev,22,FOLLOW_UP,30 day heart rhythm monitor,CVA 30d event monitor r/o AF,answerable
+119,35,abbrev,23,ALLERGIES,Amiodarone caused thyroid problems,amio thyroid tox,answerable
+120,36,abbrev,24,COURSE,Postoperative delirium on night 2,post-op delirium s/p hip fx,answerable
+121,37,abbrev,25,PLAN,2 gram sodium diet,CHF 2g Na diet,answerable
+122,38,abbrev,26,MEDICATIONS,Tiotropium inhaler once daily added,COPD started LAMA spiriva,answerable
+123,39,abbrev,27,ASSESSMENT,Aspiration pneumonia in the setting of dysphagia,aspiration PNA w/ dysphagia,answerable
+124,40,abbrev,28,HPI,fever of 102.4 F,"NH resident AMS, fever",answerable
+125,41,abbrev,29,PLAN,Hold metformin for 48 hours after the CT contrast,DM2 hold metformin 48h post CT contrast,answerable
+126,42,abbrev,30,ASSESSMENT,presenting with vertigo and unsteady gait,"CVA w/ vertigo, unsteady gait",answerable
+127,0,plain,0,,,Which patient was started on warfarin for a mechanical heart valve?,unanswerable
+128,0,plain,0,,,Who had a kidney transplant and needed tacrolimus levels checked?,unanswerable
+129,0,plain,0,,,Which patient goes to dialysis three times a week?,unanswerable
+130,0,plain,0,,,What was the hemoglobin A1c of the patient who ran out of insulin?,unanswerable
+131,0,plain,0,,,Which heart failure patient had a pacemaker placed?,unanswerable
+132,0,plain,0,,,Who received a blood transfusion for low hemoglobin?,unanswerable
+133,0,plain,0,,,Which stroke patient had a seizure and was started on levetiracetam?,unanswerable
+134,0,plain,0,,,What chemotherapy was the patient receiving for cancer?,unanswerable
+135,0,plain,0,,,Which patient was pregnant at the time of admission?,unanswerable
+136,0,plain,0,,,Who was discharged to a skilled nursing facility instead of home?,unanswerable
+137,0,plain,0,,,Which patient was intubated in the ICU?,unanswerable
+138,0,plain,0,,,"What was the code status, DNR or full code?",unanswerable
+139,0,plain,0,,,Which patient was referred to hospice care?,unanswerable
+140,0,plain,0,,,Who had a colonoscopy during the hospital stay?,unanswerable
+141,0,plain,0,,,Which COPD patient was set up with home oxygen?,unanswerable
+142,0,plain,0,,,Which patient has a shellfish allergy?,unanswerable
+143,0,plain,0,,,Which patient needed a Spanish interpreter?,unanswerable
+144,0,plain,0,,,Who had a cardiac catheterization with a stent?,unanswerable
+145,0,plain,0,,,Which atrial fibrillation patient had a catheter ablation?,unanswerable
+146,0,plain,0,,,Does the patient with sleep apnea use CPAP at night?,unanswerable
+147,0,plain,0,,,What was the patient's body mass index?,unanswerable
+148,0,plain,0,,,Which patient tested positive for COVID?,unanswerable
+149,0,plain,0,,,Who was started on a heparin drip for a blood clot?,unanswerable
+150,0,plain,0,,,Which patient had a feeding tube placed?,unanswerable
+151,0,shorthand,0,,,"pt on coumadin, INR goal 2-3",unanswerable
+152,0,shorthand,0,,,ESRD on HD MWF,unanswerable
+153,0,shorthand,0,,,HbA1c for DKA pt,unanswerable
+154,0,shorthand,0,,,"EtOH w/d, CIWA protocol",unanswerable
+155,0,shorthand,0,,,DNR/DNI status,unanswerable
+156,0,shorthand,0,,,s/p PPM placement,unanswerable
+157,0,shorthand,0,,,PRBC transfusion for low Hgb,unanswerable
+158,0,shorthand,0,,,flu shot given prior to d/c,unanswerable
+159,0,shorthand,0,,,lithium level for bipolar pt,unanswerable
+160,0,shorthand,0,,,home O2 2L NC for COPD,unanswerable
+161,0,shorthand,0,,,MRSA nares swab result,unanswerable
+162,0,shorthand,0,,,PICC line placed for IV abx,unanswerable

@@ -1,0 +1,39 @@
+{
+ "frozen": "2026-12-06",
+ "rel_threshold": 0.35,
+ "thresholds": [
+  {
+   "config": "judge-few-shot",
+   "judge": "mock",
+   "min_kappa_faithful": 0.86,
+   "min_kappa_citation": 0.88,
+   "min_kappa_relevant": 0.82,
+   "min_kappa_overall": 0.8,
+   "max_first_position_win": 0.6,
+   "max_verbosity_false_pass": 0.08,
+   "max_failed_closed": 0
+  },
+  {
+   "config": "judge-zero-shot",
+   "judge": "mock",
+   "min_kappa_faithful": 0.72,
+   "min_kappa_citation": 0.66,
+   "min_kappa_relevant": 0.76,
+   "min_kappa_overall": 0.62,
+   "max_first_position_win": 0.82,
+   "max_verbosity_false_pass": 0.11,
+   "max_failed_closed": 0
+  },
+  {
+   "config": "rules-overlap",
+   "judge": "rules",
+   "min_kappa_faithful": 0.58,
+   "min_kappa_citation": 0.68,
+   "min_kappa_relevant": 0.84,
+   "min_kappa_overall": 0.65,
+   "max_first_position_win": 1.0,
+   "max_verbosity_false_pass": 1.0,
+   "max_failed_closed": 0
+  }
+ ]
+}

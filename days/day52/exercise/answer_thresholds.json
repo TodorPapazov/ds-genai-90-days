@@ -1,0 +1,31 @@
+{
+ "frozen": "2026-12-05",
+ "thresholds": [
+  {
+   "config": "ship",
+   "retrieval": "full-router",
+   "support": "both",
+   "k": 5,
+   "tau": 0.4,
+   "min_correct_rate": 0.64,
+   "min_correct_not_found": 0.88,
+   "max_false_abstain": 0.34,
+   "max_hallucinated": 0.12,
+   "min_citation_precision": 0.87,
+   "max_unsupported_kept": 0
+  },
+  {
+   "config": "ci-numpy",
+   "retrieval": "ci-numpy",
+   "support": "overlap",
+   "k": 5,
+   "tau": 0.4,
+   "min_correct_rate": 0.62,
+   "min_correct_not_found": 0.8,
+   "max_false_abstain": 0.37,
+   "max_hallucinated": 0.2,
+   "min_citation_precision": 0.86,
+   "max_unsupported_kept": 0
+  }
+ ]
+}

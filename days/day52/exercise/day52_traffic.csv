@@ -1,0 +1,1001 @@
+rid,qid,intent,form,near_miss,kind,qtype,text,fold
+0,55,55,reworded,,answerable,keyword,"in the discharge notes, hemiarthroplasty please",B
+1,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+2,5,5,reworded,,answerable,semantic,can you check patient allergic to penicillin with an itchy rash reaction,B
+3,107,107,surface,,answerable,abbrev,  AF  DCCV  200J ,B
+4,94,94~negation,near_miss,negation,answerable,abbrev,no L MCA CVA w/ expressive aphasia,A
+5,134,134,verbatim,,unanswerable,plain,What chemotherapy was the patient receiving for cancer?,A
+6,58,58,verbatim,,answerable,keyword,prednisone 40 mg 5 days,A
+7,132,132,reworded,,unanswerable,plain,looking for: which patient received a blood transfusion for low hemoglobin please,A
+8,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+9,21,21,verbatim,,answerable,semantic,who is getting training on a CGM sensor,B
+10,63,63,surface,,answerable,keyword,continuous glucose monitor,B
+11,58,58~number,near_miss,number,answerable,keyword,prednisone 80 mg 5 days,A
+12,95,95,surface,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+13,68,68,verbatim,,answerable,keyword,loose rugs,A
+14,69,69,surface,,answerable,keyword,lisinopril 36 hour washout?,B
+15,108,108~negation,near_miss,negation,answerable,abbrev,"no r/o OSA, needs PSG",A
+16,127,127,reworded,,unanswerable,plain,quick question: Which person was started on warfarin for a mechanical heart valve,B
+17,99,99,verbatim,,answerable,abbrev,HF call clinic if wt gain >3 lb/day,B
+18,44,44,verbatim,,answerable,keyword,salty soup reunion,A
+19,23,23,verbatim,,answerable,semantic,electrical shock to restore a normal heart rhythm,B
+20,75,75,verbatim,,answerable,keyword,clopidogrel 21 days,B
+21,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+22,127,127,verbatim,,unanswerable,plain,Which patient was started on warfarin for a mechanical heart valve?,B
+23,63,63,verbatim,,answerable,keyword,continuous glucose monitor,B
+24,95,95,reworded,,answerable,abbrev,"in the discharge notes, CVA SLP swallow re-eval before thin liq please",B
+25,16,16,reworded,,answerable,semantic,quick question: steroid burst length for the emphysema exacerbation,A
+26,149,149,surface,,unanswerable,plain,who was started on a heparin drip for a blood clot?,B
+27,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+28,5,5,verbatim,,answerable,semantic,patient allergic to penicillin with an itchy rash reaction,B
+29,128,128,reworded,,unanswerable,plain,quick question: Who got a kidney transplant and needed tacrolimus levels checked,A
+30,147,147,verbatim,,unanswerable,plain,What was the patient's body mass index?,B
+31,43,43,reworded,,answerable,keyword,quick question: furosemide 40 mg,B
+32,118,118,reworded,,answerable,abbrev,"in the discharge notes, CVA 30d event monitor r/o AF please",A
+33,128,128~negation,near_miss,negation,unanswerable,plain,Who did not have a kidney transplant and needed tacrolimus levels checked?,A
+34,137,137,reworded,,unanswerable,plain,looking for: Which patient was intubated in the ICU please,B
+35,16,16,reworded,,answerable,semantic,can you check steroid burst length for the emphysema exacerbation,A
+36,118,118,verbatim,,answerable,abbrev,CVA 30d event monitor r/o AF,A
+37,95,95,reworded,,answerable,abbrev,"in the discharge notes, CVA SLP swallow re-eval before thin liq please",B
+38,5,5,surface,,answerable,semantic,patient allergic to penicillin with an itchy rash reaction.,B
+39,5,5,verbatim,,answerable,semantic,patient allergic to penicillin with an itchy rash reaction,B
+40,137,137,reworded,,unanswerable,plain,can you check which pt was intubated in the ICU,B
+41,140,140,verbatim,,unanswerable,plain,Who had a colonoscopy during the hospital stay?,A
+42,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+43,1,1,verbatim,,answerable,semantic,Which patient had the water pill dose raised to twice a day for leg swelling that would not go down?,B
+44,84,84~negation,near_miss,negation,answerable,keyword,no vertigo unsteady gait,A
+45,58,58,surface,,answerable,keyword,  prednisone  40  mg  5  days ,A
+46,161,161,verbatim,,unanswerable,shorthand,MRSA nares swab result,B
+47,18,18,reworded,,answerable,semantic,quick question: pneumonia with fluid around the lung on imaging,A
+48,5,5,surface,,answerable,semantic,patient allergic to penicillin with an itchy rash reaction.,B
+49,127,127,reworded,,unanswerable,plain,"in the discharge notes, Which person was started on warfarin for a mechanical heart valve please",B
+50,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+51,9,9,verbatim,,answerable,semantic,Why did the diabetic patient stop taking insulin before coming in?,B
+52,9,9~opposite,near_miss,opposite,answerable,semantic,Why did the diabetic patient stop taking insulin after coming in?,B
+53,127,127,verbatim,,unanswerable,plain,Which patient was started on warfarin for a mechanical heart valve?,B
+54,71,71,surface,,answerable,keyword,CRUISE BAHAMAS,B
+55,154,154~negation,near_miss,negation,unanswerable,shorthand,"no EtOH w/d, CIWA protocol",A
+56,85,85~number,near_miss,number,answerable,abbrev,"CHF pt w/ SOB, lasix incr to 80 BID",B
+57,161,161~negation,near_miss,negation,unanswerable,shorthand,no MRSA nares swab result,B
+58,7,7,verbatim,,answerable,semantic,When should the urine culture be rechecked after the kidney infection?,B
+59,137,137,reworded,,unanswerable,plain,quick question: Which person was intubated in the ICU,B
+60,105,105,surface,,answerable,abbrev,  CGM  training  f/u ,B
+61,136,136,reworded,,unanswerable,plain,"in the discharge notes, Who was discharged to a skilled nursing facility instead of home please",A
+62,96,96,surface,,answerable,abbrev,"afib pt asa d/c'd, bleeding risk on doac",A
+63,16,16,verbatim,,answerable,semantic,steroid burst length for the emphysema exacerbation,A
+64,56,56,surface,,answerable,keyword,staple removal 14 days,A
+65,9,9,verbatim,,answerable,semantic,Why did the diabetic patient stop taking insulin before coming in?,B
+66,94,94,reworded,,answerable,abbrev,"in the discharge notes, L MCA CVA w/ expressive aphasia please",A
+67,32,32~negation,near_miss,negation,answerable,semantic,no new diabetes presenting with weight loss and drinking a lot,A
+68,143,143~negation,near_miss,negation,unanswerable,plain,no Which patient needed a Spanish interpreter?,B
+69,5,5,reworded,,answerable,semantic,looking for: patient allergic to penicillin with an itchy rash reaction please,B
+70,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+71,71,71,surface,,answerable,keyword,  cruise  Bahamas ,B
+72,41,41~negation,near_miss,negation,answerable,semantic,no pause the diabetes pill because of imaging dye,B
+73,84,84,surface,,answerable,keyword,vertigo unsteady gait?,A
+74,142,142~negation,near_miss,negation,unanswerable,plain,Which patient does not have a shellfish allergy?,A
+75,73,73,surface,,answerable,keyword,creatinine 2.9?,B
+76,154,154,reworded,,unanswerable,shorthand,"in the discharge notes, EtOH w/d, CIWA protocol please",A
+77,130,130,verbatim,,unanswerable,plain,What was the hemoglobin A1c of the patient who ran out of insulin?,A
+78,95,95,reworded,,answerable,abbrev,"in the discharge notes, CVA SLP swallow re-eval before thin liq please",B
+79,72,72,reworded,,answerable,keyword,"in the discharge notes, chest X-ray 6 weeks please",A
+80,127,127,verbatim,,unanswerable,plain,Which patient was started on warfarin for a mechanical heart valve?,B
+81,140,140,reworded,,unanswerable,plain,"in the discharge notes, Who got a colonoscopy during the hospital stay please",A
+82,41,41,surface,,answerable,semantic,  pause  the  diabetes  pill  because  of  imaging  dye ,B
+83,137,137,surface,,unanswerable,plain,which patient was intubated in the icu?,B
+84,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+85,28,28,surface,,answerable,semantic,"noninvasive ventilation for CO2 retention, how long?",A
+86,134,134,reworded,,unanswerable,plain,looking for: What chemotherapy was the patient receiving for cancer please,A
+87,41,41,verbatim,,answerable,semantic,pause the diabetes pill because of imaging dye,B
+88,101,101,verbatim,,answerable,abbrev,"COPD hx tob, quit date",B
+89,137,137~negation,near_miss,negation,unanswerable,plain,Which patient was not intubated in the ICU?,B
+90,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+91,5,5~negation,near_miss,negation,answerable,semantic,no patient allergic to penicillin with an itchy rash reaction,B
+92,110,110,reworded,,answerable,abbrev,"quick question: fall risk, home safety: rugs",A
+93,41,41,verbatim,,answerable,semantic,pause the diabetes pill because of imaging dye,B
+94,127,127,verbatim,,unanswerable,plain,Which patient was started on warfarin for a mechanical heart valve?,B
+95,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+96,21,21,reworded,,answerable,semantic,"in the discharge notes, who is getting training on a CGM sensor please",B
+97,153,153,verbatim,,unanswerable,shorthand,HbA1c for DKA pt,B
+98,113,113,verbatim,,answerable,abbrev,PNA hx cruise travel,B
+99,2,2,verbatim,,answerable,semantic,heart failure flare that started after a high sodium meal at a family gathering,A
+100,19,19,verbatim,,answerable,semantic,Which septic patient had broad antibiotics de-escalated after the blood culture result?,B
+101,131,131,reworded,,unanswerable,plain,looking for: Which heart failure patient got a pacemaker placed,B
+102,35,35~negation,near_miss,negation,answerable,semantic,no rhythm drug that hurt the thyroid,B
+103,137,137,reworded,,unanswerable,plain,looking for: which pt was intubated in the ICU please,B
+104,34,34,reworded,,answerable,semantic,quick question: wearable monitor to search for an irregular heartbeat as a stroke cause,A
+105,5,5,reworded,,answerable,semantic,can you check patient allergic to penicillin with an itchy rash reaction,B
+106,21,21,reworded,,answerable,semantic,quick question: who is getting training on a CGM sensor,B
+107,99,99,reworded,,answerable,abbrev,can you check HF call clinic if wt gain >3 lb/day,B
+108,95,95,reworded,,answerable,abbrev,can you check CVA SLP swallow re-eval before thin liq,B
+109,38,38,surface,,answerable,semantic,new long acting maintenance inhaler for COPD?,A
+110,5,5,reworded,,answerable,semantic,can you check patient allergic to penicillin with an itchy rash reaction,B
+111,71,71,verbatim,,answerable,keyword,cruise Bahamas,B
+112,118,118,verbatim,,answerable,abbrev,CVA 30d event monitor r/o AF,A
+113,5,5,reworded,,answerable,semantic,looking for: person allergic to penicillin with an itchy rash reaction please,B
+114,137,137,reworded,,unanswerable,plain,quick question: Which person was intubated in the ICU,B
+115,84,84,reworded,,answerable,keyword,quick question: vertigo unsteady gait,A
+116,62,62~number,near_miss,number,answerable,keyword,anion gap 22,A
+117,30,30,surface,,answerable,semantic,Follow-up imaging to make sure the lung infection cleared,A
+118,43,43,surface,,answerable,keyword,  furosemide  40  mg ,B
+119,46,46,reworded,,answerable,keyword,"in the discharge notes, streptococcus pneumoniae ceftriaxone please",A
+120,137,137,reworded,,unanswerable,plain,quick question: which pt was intubated in the ICU,B
+121,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+122,117,117~number,near_miss,number,answerable,abbrev,minor CVA DAPT plavix 42d,B
+123,9,9,verbatim,,answerable,semantic,Why did the diabetic patient stop taking insulin before coming in?,B
+124,158,158,reworded,,unanswerable,shorthand,can you check flu shot given prior to d/c,A
+125,36,36,verbatim,,answerable,semantic,confusion after hip surgery,A
+126,5,5~negation,near_miss,negation,answerable,semantic,no patient allergic to penicillin with an itchy rash reaction,B
+127,137,137~negation,near_miss,negation,unanswerable,plain,Which patient was not intubated in the ICU?,B
+128,7,7,verbatim,,answerable,semantic,When should the urine culture be rechecked after the kidney infection?,B
+129,134,134~negation,near_miss,negation,unanswerable,plain,What chemotherapy was not the patient receiving for cancer?,A
+130,95,95,reworded,,answerable,abbrev,looking for: CVA SLP swallow re-eval before thin liq please,B
+131,72,72~number,near_miss,number,answerable,keyword,chest X-ray 7 weeks,A
+132,42,42,surface,,answerable,semantic,stroke that showed up as dizziness and trouble walking?,A
+133,124,124,reworded,,answerable,abbrev,"can you check NH resident AMS, fever",A
+134,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+135,2,2,surface,,answerable,semantic,  heart  failure  flare  that  started  after  a  high  sodium  meal  at  a  family  gathering ,A
+136,47,47,verbatim,,answerable,keyword,penicillin hives,B
+137,106,106,reworded,,answerable,abbrev,"quick question: CVA TNK in ED, time from sx onset",A
+138,65,65,reworded,,answerable,keyword,can you check cardioverted 200 joules,B
+139,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+140,137,137,reworded,,unanswerable,plain,"in the discharge notes, Which patient was intubated in the ICU please",B
+141,84,84,verbatim,,answerable,keyword,vertigo unsteady gait,A
+142,67,67,verbatim,,answerable,keyword,alendronate osteoporosis,B
+143,84,84~negation,near_miss,negation,answerable,keyword,no vertigo unsteady gait,A
+144,5,5,reworded,,answerable,semantic,looking for: patient allergic to penicillin with an itchy rash reaction please,B
+145,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+146,122,122,reworded,,answerable,abbrev,quick question: COPD started LAMA spiriva,A
+147,128,128,reworded,,unanswerable,plain,quick question: which patient had a kidney transplant and needed tacrolimus levels checked,A
+148,82,82,reworded,,answerable,keyword,"in the discharge notes, fever 102.4 please",A
+149,72,72,verbatim,,answerable,keyword,chest X-ray 6 weeks,A
+150,90,90,verbatim,,answerable,abbrev,septic shock peak lactate,A
+151,72,72,verbatim,,answerable,keyword,chest X-ray 6 weeks,A
+152,20,20,reworded,,answerable,semantic,"in the discharge notes, When did the ketoacidosis resolve, and tell me the gap please",A
+153,63,63~negation,near_miss,negation,answerable,keyword,no continuous glucose monitor,B
+154,16,16,surface,,answerable,semantic,  steroid  burst  length  for  the  emphysema  exacerbation ,A
+155,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+156,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+157,156,156,verbatim,,unanswerable,shorthand,s/p PPM placement,A
+158,57,57~number,near_miss,number,answerable,keyword,weight gain 4 pounds,B
+159,95,95,surface,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+160,39,39~negation,near_miss,negation,answerable,semantic,no lung infection from food going down the wrong way,B
+161,48,48,verbatim,,answerable,keyword,lactate 4.8,A
+162,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+163,71,71,verbatim,,answerable,keyword,cruise Bahamas,B
+164,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+165,81,81~negation,near_miss,negation,answerable,keyword,no aspiration pneumonia dysphagia,B
+166,47,47,verbatim,,answerable,keyword,penicillin hives,B
+167,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+168,137,137~negation,near_miss,negation,unanswerable,plain,Which patient was not intubated in the ICU?,B
+169,5,5,verbatim,,answerable,semantic,patient allergic to penicillin with an itchy rash reaction,B
+170,71,71,verbatim,,answerable,keyword,cruise Bahamas,B
+171,61,61,reworded,,answerable,keyword,can you check piperacillin-tazobactam,B
+172,10,10,verbatim,,answerable,semantic,stroke patient who had trouble getting words out,A
+173,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+174,5,5,verbatim,,answerable,semantic,patient allergic to penicillin with an itchy rash reaction,B
+175,41,41,verbatim,,answerable,semantic,pause the diabetes pill because of imaging dye,B
+176,134,134,verbatim,,unanswerable,plain,What chemotherapy was the patient receiving for cancer?,A
+177,140,140,reworded,,unanswerable,plain,"in the discharge notes, Who had a colonoscopy during the hospital stay please",A
+178,69,69,verbatim,,answerable,keyword,lisinopril 36 hour washout,B
+179,128,128,reworded,,unanswerable,plain,can you check Who had a kidney transplant and needed tacrolimus levels checked,A
+180,137,137,reworded,,unanswerable,plain,can you check Which patient was intubated in the ICU,B
+181,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+182,128,128,verbatim,,unanswerable,plain,Who had a kidney transplant and needed tacrolimus levels checked?,A
+183,51,51,reworded,,answerable,keyword,looking for: ran out of insulin please,B
+184,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+185,137,137,surface,,unanswerable,plain,Which patient was intubated in the ICU?,B
+186,95,95,surface,,answerable,abbrev,CVA SLP swallow re-eval before thin liq?,B
+187,63,63,verbatim,,answerable,keyword,continuous glucose monitor,B
+188,41,41,reworded,,answerable,semantic,can you check pause the diabetes pill because of imaging dye,B
+189,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+190,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+191,95,95,surface,,answerable,abbrev,cva slp swallow re-eval before thin liq,B
+192,137,137,surface,,unanswerable,plain,which patient was intubated in the icu?,B
+193,127,127,verbatim,,unanswerable,plain,Which patient was started on warfarin for a mechanical heart valve?,B
+194,95,95,reworded,,answerable,abbrev,quick question: CVA SLP swallow re-eval before thin liq,B
+195,128,128,reworded,,unanswerable,plain,looking for: Who got a kidney transplant and needed tacrolimus levels checked,A
+196,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+197,72,72,verbatim,,answerable,keyword,chest X-ray 6 weeks,A
+198,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+199,127,127,verbatim,,unanswerable,plain,Which patient was started on warfarin for a mechanical heart valve?,B
+200,81,81,surface,,answerable,keyword,aspiration pneumonia dysphagia.,B
+201,128,128,verbatim,,unanswerable,plain,Who had a kidney transplant and needed tacrolimus levels checked?,A
+202,5,5,reworded,,answerable,semantic,can you check patient allergic to penicillin with an itchy rash reaction,B
+203,35,35,reworded,,answerable,semantic,looking for: rhythm drug that hurt the thyroid please,B
+204,135,135~negation,near_miss,negation,unanswerable,plain,Which patient was not pregnant at the time of admission?,B
+205,102,102,verbatim,,answerable,abbrev,PNA w/ small parapneumonic eff,A
+206,20,20,reworded,,answerable,semantic,"in the discharge notes, When did the ketoacidosis resolve, and what was the gap please",A
+207,71,71,verbatim,,answerable,keyword,cruise Bahamas,B
+208,134,134,surface,,unanswerable,plain,What chemotherapy was the patient receiving for cancer?,A
+209,151,151,verbatim,,unanswerable,shorthand,"pt on coumadin, INR goal 2-3",B
+210,58,58,surface,,answerable,keyword,PREDNISONE 40 MG 5 DAYS,A
+211,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+212,99,99~number,near_miss,number,answerable,abbrev,HF call clinic if wt gain >4 lb/day,B
+213,34,34,reworded,,answerable,semantic,quick question: wearable monitor to search for an irregular heartbeat as a stroke cause,A
+214,19,19~opposite,near_miss,opposite,answerable,semantic,Which septic patient had broad antibiotics de-escalated before the blood culture result?,B
+215,95,95,reworded,,answerable,abbrev,looking for: CVA SLP swallow re-eval before thin liq please,B
+216,64,64,reworded,,answerable,keyword,"in the discharge notes, tenecteplase please",A
+217,137,137~negation,near_miss,negation,unanswerable,plain,Which patient was not intubated in the ICU?,B
+218,41,41,reworded,,answerable,semantic,"in the discharge notes, pause the diabetes pill because of imaging dye please",B
+219,5,5,reworded,,answerable,semantic,looking for: person allergic to penicillin with an itchy rash reaction please,B
+220,16,16~negation,near_miss,negation,answerable,semantic,no steroid burst length for the emphysema exacerbation,A
+221,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+222,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+223,95,95,reworded,,answerable,abbrev,"in the discharge notes, CVA SLP swallow re-eval before thin liq please",B
+224,14,14~negation,near_miss,negation,answerable,semantic,no When are the surgical staples coming out?,A
+225,71,71,verbatim,,answerable,keyword,cruise Bahamas,B
+226,95,95,reworded,,answerable,abbrev,"in the discharge notes, CVA SLP swallow re-eval before thin liq please",B
+227,29,29,verbatim,,answerable,semantic,pneumonia after travel on a ship,B
+228,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+229,95,95,surface,,answerable,abbrev,CVA SLP swallow re-eval before thin liq?,B
+230,5,5,reworded,,answerable,semantic,quick question: patient allergic to penicillin with an itchy rash reaction,B
+231,41,41,reworded,,answerable,semantic,looking for: pause the diabetes pill because of imaging dye please,B
+232,113,113,verbatim,,answerable,abbrev,PNA hx cruise travel,B
+233,43,43,verbatim,,answerable,keyword,furosemide 40 mg,B
+234,71,71,verbatim,,answerable,keyword,cruise Bahamas,B
+235,95,95,reworded,,answerable,abbrev,can you check CVA SLP swallow re-eval before thin liq,B
+236,76,76,reworded,,answerable,keyword,quick question: 30 day heart rhythm monitor,A
+237,82,82,reworded,,answerable,keyword,"in the discharge notes, fever 102.4 please",A
+238,72,72,reworded,,answerable,keyword,quick question: chest X-ray 6 weeks,A
+239,5,5~negation,near_miss,negation,answerable,semantic,no patient allergic to penicillin with an itchy rash reaction,B
+240,71,71~negation,near_miss,negation,answerable,keyword,no cruise Bahamas,B
+241,118,118,reworded,,answerable,abbrev,"in the discharge notes, CVA 30d event monitor r/o AF please",A
+242,137,137,reworded,,unanswerable,plain,can you check Which patient was intubated in the ICU,B
+243,33,33,reworded,,answerable,semantic,quick question: dual antiplatelet therapy duration after the minor stroke,B
+244,138,138,verbatim,,unanswerable,plain,"What was the code status, DNR or full code?",A
+245,41,41,verbatim,,answerable,semantic,pause the diabetes pill because of imaging dye,B
+246,16,16,verbatim,,answerable,semantic,steroid burst length for the emphysema exacerbation,A
+247,95,95,reworded,,answerable,abbrev,can you check CVA SLP swallow re-eval before thin liq,B
+248,127,127,surface,,unanswerable,plain,Which patient was started on warfarin for a mechanical heart valve?,B
+249,5,5,verbatim,,answerable,semantic,patient allergic to penicillin with an itchy rash reaction,B
+250,137,137,surface,,unanswerable,plain,Which patient was intubated in the ICU?,B
+251,5,5,surface,,answerable,semantic,  patient  allergic  to  penicillin  with  an  itchy  rash  reaction ,B
+252,72,72,surface,,answerable,keyword,  chest  X-ray  6  weeks ,A
+253,139,139,surface,,unanswerable,plain,Which patient was referred to hospice care?,B
+254,71,71~negation,near_miss,negation,answerable,keyword,no cruise Bahamas,B
+255,145,145,verbatim,,unanswerable,plain,Which atrial fibrillation patient had a catheter ablation?,B
+256,92,92,surface,,answerable,abbrev,DKA PT LANTUS 22U QHS,A
+257,137,137,surface,,unanswerable,plain,Which patient was intubated in the ICU?,B
+258,101,101,verbatim,,answerable,abbrev,"COPD hx tob, quit date",B
+259,84,84,verbatim,,answerable,keyword,vertigo unsteady gait,A
+260,95,95,surface,,answerable,abbrev,CVA SLP swallow re-eval before thin liq?,B
+261,84,84,verbatim,,answerable,keyword,vertigo unsteady gait,A
+262,127,127~opposite,near_miss,opposite,unanswerable,plain,Which patient was stopped on warfarin for a mechanical heart valve?,B
+263,28,28~number,near_miss,number,answerable,semantic,"noninvasive ventilation for CO3 retention, how long",A
+264,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+265,63,63,surface,,answerable,keyword,continuous glucose monitor.,B
+266,12,12~opposite,near_miss,opposite,answerable,semantic,Which atrial fibrillation patient had aspirin discontinued when the blood thinner was stopped?,A
+267,35,35,reworded,,answerable,semantic,can you check rhythm drug that hurt the thyroid,B
+268,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+269,72,72,verbatim,,answerable,keyword,chest X-ray 6 weeks,A
+270,41,41,reworded,,answerable,semantic,"in the discharge notes, pause the diabetes pill because of imaging dye please",B
+271,71,71,verbatim,,answerable,keyword,cruise Bahamas,B
+272,118,118,reworded,,answerable,abbrev,quick question: CVA 30d event monitor r/o AF,A
+273,118,118,verbatim,,answerable,abbrev,CVA 30d event monitor r/o AF,A
+274,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+275,128,128,verbatim,,unanswerable,plain,Who had a kidney transplant and needed tacrolimus levels checked?,A
+276,66,66,verbatim,,answerable,keyword,obstructive sleep apnea,A
+277,135,135,reworded,,unanswerable,plain,quick question: Which patient was pregnant at the time of admission,B
+278,5,5~negation,near_miss,negation,answerable,semantic,no patient allergic to penicillin with an itchy rash reaction,B
+279,58,58,verbatim,,answerable,keyword,prednisone 40 mg 5 days,A
+280,7,7~opposite,near_miss,opposite,answerable,semantic,When should the urine culture be rechecked before the kidney infection?,B
+281,71,71,surface,,answerable,keyword,Cruise Bahamas,B
+282,144,144,reworded,,unanswerable,plain,can you check Who had a cardiac catheterization with a stent,A
+283,39,39,verbatim,,answerable,semantic,lung infection from food going down the wrong way,B
+284,4,4,reworded,,answerable,semantic,quick question: What organism grew in the sputum and which antibiotic was it susceptible to,A
+285,5,5,reworded,,answerable,semantic,"in the discharge notes, person allergic to penicillin with an itchy rash reaction please",B
+286,127,127,surface,,unanswerable,plain,which patient was started on warfarin for a mechanical heart valve?,B
+287,134,134,surface,,unanswerable,plain,what chemotherapy was the patient receiving for cancer?,A
+288,63,63,reworded,,answerable,keyword,looking for: continuous glucose monitor,B
+289,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+290,5,5,reworded,,answerable,semantic,quick question: person allergic to penicillin with an itchy rash reaction,B
+291,95,95,surface,,answerable,abbrev,  CVA  SLP  swallow  re-eval  before  thin  liq ,B
+292,95,95,surface,,answerable,abbrev,CVA SLP SWALLOW RE-EVAL BEFORE THIN LIQ,B
+293,95,95,reworded,,answerable,abbrev,looking for: CVA SLP swallow re-eval before thin liq,B
+294,92,92,surface,,answerable,abbrev,dka pt lantus 22u qhs,A
+295,135,135,reworded,,unanswerable,plain,can you check which pt was pregnant at the time of admission,B
+296,20,20,verbatim,,answerable,semantic,"When did the ketoacidosis resolve, and what was the gap?",A
+297,72,72~number,near_miss,number,answerable,keyword,chest X-ray 7 weeks,A
+298,35,35~negation,near_miss,negation,answerable,semantic,no rhythm drug that hurt the thyroid,B
+299,137,137~negation,near_miss,negation,unanswerable,plain,Which patient was not intubated in the ICU?,B
+300,32,32,surface,,answerable,semantic,NEW DIABETES PRESENTING WITH WEIGHT LOSS AND DRINKING A LOT,A
+301,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+302,69,69~number,near_miss,number,answerable,keyword,lisinopril 72 hour washout,B
+303,35,35,surface,,answerable,semantic,Rhythm drug that hurt the thyroid,B
+304,11,11,reworded,,answerable,semantic,quick question: When can the stroke person move from thickened drinks to regular liquids,B
+305,95,95,surface,,answerable,abbrev,CVA SLP swallow re-eval before thin liq.,B
+306,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+307,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+308,144,144,surface,,unanswerable,plain,Who had a cardiac catheterization with a stent?,A
+309,140,140,verbatim,,unanswerable,plain,Who had a colonoscopy during the hospital stay?,A
+310,140,140,verbatim,,unanswerable,plain,Who had a colonoscopy during the hospital stay?,A
+311,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+312,127,127,verbatim,,unanswerable,plain,Which patient was started on warfarin for a mechanical heart valve?,B
+313,130,130~number,near_miss,number,unanswerable,plain,What was the hemoglobin A2c of the patient who ran out of insulin?,A
+314,84,84,verbatim,,answerable,keyword,vertigo unsteady gait,A
+315,39,39~negation,near_miss,negation,answerable,semantic,no lung infection from food going down the wrong way,B
+316,92,92,surface,,answerable,abbrev,DKA pt lantus 22u qHS?,A
+317,41,41~negation,near_miss,negation,answerable,semantic,no pause the diabetes pill because of imaging dye,B
+318,125,125~number,near_miss,number,answerable,abbrev,DM3 hold metformin 48h post CT contrast,B
+319,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+320,9,9,surface,,answerable,semantic,why did the diabetic patient stop taking insulin before coming in?,B
+321,95,95,reworded,,answerable,abbrev,can you check CVA SLP swallow re-eval before thin liq,B
+322,43,43,verbatim,,answerable,keyword,furosemide 40 mg,B
+323,137,137~negation,near_miss,negation,unanswerable,plain,Which patient was not intubated in the ICU?,B
+324,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+325,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+326,7,7~opposite,near_miss,opposite,answerable,semantic,When should the urine culture be rechecked before the kidney infection?,B
+327,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+328,19,19,verbatim,,answerable,semantic,Which septic patient had broad antibiotics de-escalated after the blood culture result?,B
+329,103,103,surface,,answerable,abbrev,sepsis pip-tazo narrowed to CTX after BCx.,B
+330,71,71,surface,,answerable,keyword,cruise bahamas,B
+331,5,5~negation,near_miss,negation,answerable,semantic,no patient allergic to penicillin with an itchy rash reaction,B
+332,144,144~negation,near_miss,negation,unanswerable,plain,Who did not have a cardiac catheterization with a stent?,A
+333,9,9,reworded,,answerable,semantic,can you check Why did the diabetic person stop taking insulin before coming in,B
+334,124,124,reworded,,answerable,abbrev,"can you check NH resident AMS, fever",A
+335,72,72,verbatim,,answerable,keyword,chest X-ray 6 weeks,A
+336,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+337,77,77,surface,,answerable,keyword,AMIODARONE THYROID,B
+338,128,128,surface,,unanswerable,plain,  Who  had  a  kidney  transplant  and  needed  tacrolimus  levels  checked? ,A
+339,71,71,reworded,,answerable,keyword,can you check cruise Bahamas,B
+340,9,9,verbatim,,answerable,semantic,Why did the diabetic patient stop taking insulin before coming in?,B
+341,118,118,reworded,,answerable,abbrev,"in the discharge notes, CVA 30d event monitor r/o AF please",A
+342,71,71,verbatim,,answerable,keyword,cruise Bahamas,B
+343,128,128,verbatim,,unanswerable,plain,Who had a kidney transplant and needed tacrolimus levels checked?,A
+344,137,137,reworded,,unanswerable,plain,can you check which pt was intubated in the ICU,B
+345,95,95,reworded,,answerable,abbrev,looking for: CVA SLP swallow re-eval before thin liq,B
+346,95,95,reworded,,answerable,abbrev,can you check CVA SLP swallow re-eval before thin liq,B
+347,8,8,reworded,,answerable,semantic,quick question: long acting insulin dose at night for the person admitted with ketoacidosis,A
+348,81,81,verbatim,,answerable,keyword,aspiration pneumonia dysphagia,B
+349,37,37~negation,near_miss,negation,answerable,semantic,no salt restriction target for the heart failure patient,B
+350,128,128,verbatim,,unanswerable,plain,Who had a kidney transplant and needed tacrolimus levels checked?,A
+351,43,43,verbatim,,answerable,keyword,furosemide 40 mg,B
+352,137,137,reworded,,unanswerable,plain,quick question: which pt was intubated in the ICU,B
+353,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+354,118,118,reworded,,answerable,abbrev,quick question: CVA 30d event monitor r/o AF,A
+355,69,69,reworded,,answerable,keyword,quick question: lisinopril 36 hour washout,B
+356,23,23,verbatim,,answerable,semantic,electrical shock to restore a normal heart rhythm,B
+357,16,16,verbatim,,answerable,semantic,steroid burst length for the emphysema exacerbation,A
+358,72,72,reworded,,answerable,keyword,quick question: chest X-ray 6 weeks,A
+359,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+360,103,103~opposite,near_miss,opposite,answerable,abbrev,sepsis pip-tazo narrowed to CTX before BCx,B
+361,104,104~negation,near_miss,negation,answerable,abbrev,no DKA AG closed,A
+362,137,137,reworded,,unanswerable,plain,looking for: Which person was intubated in the ICU,B
+363,84,84,surface,,answerable,keyword,  vertigo  unsteady  gait ,A
+364,81,81,verbatim,,answerable,keyword,aspiration pneumonia dysphagia,B
+365,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+366,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+367,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+368,124,124,verbatim,,answerable,abbrev,"NH resident AMS, fever",A
+369,72,72,surface,,answerable,keyword,chest x-ray 6 weeks,A
+370,5,5,verbatim,,answerable,semantic,patient allergic to penicillin with an itchy rash reaction,B
+371,137,137,surface,,unanswerable,plain,Which patient was intubated in the ICU.,B
+372,127,127,reworded,,unanswerable,plain,looking for: which pt was started on warfarin for a mechanical heart valve please,B
+373,72,72,verbatim,,answerable,keyword,chest X-ray 6 weeks,A
+374,126,126,surface,,answerable,abbrev,"CVA w/ vertigo, unsteady gait?",A
+375,140,140,reworded,,unanswerable,plain,quick question: which patient had a colonoscopy during the hospital stay,A
+376,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+377,7,7,reworded,,answerable,semantic,"in the discharge notes, When should the urine culture be rechecked after the kidney infection please",B
+378,47,47,verbatim,,answerable,keyword,penicillin hives,B
+379,137,137,reworded,,unanswerable,plain,can you check Which patient was intubated in the ICU,B
+380,137,137~negation,near_miss,negation,unanswerable,plain,Which patient was not intubated in the ICU?,B
+381,5,5,reworded,,answerable,semantic,quick question: person allergic to penicillin with an itchy rash reaction,B
+382,5,5,reworded,,answerable,semantic,can you check patient allergic to penicillin with an itchy rash reaction,B
+383,51,51,reworded,,answerable,keyword,looking for: ran out of insulin please,B
+384,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+385,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+386,5,5,verbatim,,answerable,semantic,patient allergic to penicillin with an itchy rash reaction,B
+387,137,137~negation,near_miss,negation,unanswerable,plain,Which patient was not intubated in the ICU?,B
+388,77,77,verbatim,,answerable,keyword,amiodarone thyroid,B
+389,134,134,verbatim,,unanswerable,plain,What chemotherapy was the patient receiving for cancer?,A
+390,24,24,reworded,,answerable,semantic,"in the discharge notes, Which patient needs an overnight sleep test for possible apnea please",A
+391,149,149,reworded,,unanswerable,plain,can you check Who was started on a heparin drip for a blood clot,B
+392,63,63,surface,,answerable,keyword,Continuous glucose monitor,B
+393,37,37,verbatim,,answerable,semantic,salt restriction target for the heart failure patient,B
+394,95,95,reworded,,answerable,abbrev,looking for: CVA SLP swallow re-eval before thin liq please,B
+395,128,128,reworded,,unanswerable,plain,can you check Who had a kidney transplant and needed tacrolimus levels checked,A
+396,95,95,reworded,,answerable,abbrev,"in the discharge notes, CVA SLP swallow re-eval before thin liq please",B
+397,137,137,surface,,unanswerable,plain,Which patient was intubated in the ICU?,B
+398,63,63,reworded,,answerable,keyword,"in the discharge notes, continuous glucose monitor please",B
+399,8,8,reworded,,answerable,semantic,quick question: long acting insulin dose at night for the person admitted with ketoacidosis,A
+400,96,96,verbatim,,answerable,abbrev,"AFib pt ASA d/c'd, bleeding risk on DOAC",A
+401,19,19,verbatim,,answerable,semantic,Which septic patient had broad antibiotics de-escalated after the blood culture result?,B
+402,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+403,89,89,verbatim,,answerable,abbrev,"PCN allergy, hives",B
+404,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+405,137,137,reworded,,unanswerable,plain,quick question: Which patient was intubated in the ICU,B
+406,137,137,surface,,unanswerable,plain,which patient was intubated in the icu?,B
+407,38,38,reworded,,answerable,semantic,can you check new long acting maintenance inhaler for COPD,A
+408,95,95,surface,,answerable,abbrev,CVA SLP SWALLOW RE-EVAL BEFORE THIN LIQ,B
+409,95,95,reworded,,answerable,abbrev,"in the discharge notes, CVA SLP swallow re-eval before thin liq please",B
+410,61,61~negation,near_miss,negation,answerable,keyword,no piperacillin-tazobactam,B
+411,139,139,reworded,,unanswerable,plain,looking for: Which person was referred to hospice care,B
+412,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+413,94,94,verbatim,,answerable,abbrev,L MCA CVA w/ expressive aphasia,A
+414,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+415,95,95,surface,,answerable,abbrev,cva slp swallow re-eval before thin liq,B
+416,79,79,surface,,answerable,keyword,2 gram sodium diet?,B
+417,95,95,reworded,,answerable,abbrev,looking for: CVA SLP swallow re-eval before thin liq,B
+418,41,41,reworded,,answerable,semantic,can you check pause the diabetes pill because of imaging dye,B
+419,13,13,verbatim,,answerable,semantic,What surgery was done for the broken hip and on which day?,B
+420,6,6,reworded,,answerable,semantic,can you check highest lactic acid level during the septic shock admission,A
+421,71,71,surface,,answerable,keyword,cruise Bahamas?,B
+422,96,96,surface,,answerable,abbrev,"AFib pt ASA d/c'd, bleeding risk on DOAC.",A
+423,127,127,verbatim,,unanswerable,plain,Which patient was started on warfarin for a mechanical heart valve?,B
+424,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+425,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+426,26,26,verbatim,,answerable,semantic,fall prevention changes to the house,A
+427,5,5,verbatim,,answerable,semantic,patient allergic to penicillin with an itchy rash reaction,B
+428,9,9,surface,,answerable,semantic,Why did the diabetic patient stop taking insulin before coming in.,B
+429,8,8,verbatim,,answerable,semantic,long acting insulin dose at night for the patient admitted with ketoacidosis,A
+430,137,137,reworded,,unanswerable,plain,quick question: Which person was intubated in the ICU,B
+431,18,18,reworded,,answerable,semantic,quick question: pneumonia with fluid around the lung on imaging,A
+432,145,145,surface,,unanswerable,plain,WHICH ATRIAL FIBRILLATION PATIENT HAD A CATHETER ABLATION?,B
+433,82,82,reworded,,answerable,keyword,can you check fever 102.4,A
+434,95,95,reworded,,answerable,abbrev,can you check CVA SLP swallow re-eval before thin liq,B
+435,18,18~negation,near_miss,negation,answerable,semantic,no pneumonia with fluid around the lung on imaging,A
+436,127,127,verbatim,,unanswerable,plain,Which patient was started on warfarin for a mechanical heart valve?,B
+437,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+438,95,95,reworded,,answerable,abbrev,"in the discharge notes, CVA SLP swallow re-eval before thin liq please",B
+439,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+440,30,30,reworded,,answerable,semantic,can you check follow-up imaging to make sure the lung infection cleared,A
+441,140,140,reworded,,unanswerable,plain,"in the discharge notes, Who had a colonoscopy during the hospital stay please",A
+442,41,41,verbatim,,answerable,semantic,pause the diabetes pill because of imaging dye,B
+443,81,81~negation,near_miss,negation,answerable,keyword,no aspiration pneumonia dysphagia,B
+444,35,35~negation,near_miss,negation,answerable,semantic,no rhythm drug that hurt the thyroid,B
+445,72,72,reworded,,answerable,keyword,looking for: chest X-ray 6 weeks please,A
+446,105,105,reworded,,answerable,abbrev,"in the discharge notes, CGM training f/u please",B
+447,122,122,verbatim,,answerable,abbrev,COPD started LAMA spiriva,A
+448,95,95,reworded,,answerable,abbrev,"in the discharge notes, CVA SLP swallow re-eval before thin liq please",B
+449,65,65~number,near_miss,number,answerable,keyword,cardioverted 400 joules,B
+450,92,92,reworded,,answerable,abbrev,quick question: DKA pt lantus 22u qHS,A
+451,118,118,surface,,answerable,abbrev,CVA 30d event monitor r/o AF,A
+452,86,86,reworded,,answerable,abbrev,can you check CHF exac after high Na meal,A
+453,5,5~negation,near_miss,negation,answerable,semantic,no patient allergic to penicillin with an itchy rash reaction,B
+454,138,138,surface,,unanswerable,plain,"What was the code status, DNR or full code?",A
+455,94,94,reworded,,answerable,abbrev,"in the discharge notes, L MCA CVA w/ expressive aphasia please",A
+456,126,126,reworded,,answerable,abbrev,"in the discharge notes, CVA w/ vertigo, unsteady gait please",A
+457,95,95,reworded,,answerable,abbrev,quick question: CVA SLP swallow re-eval before thin liq,B
+458,2,2,reworded,,answerable,semantic,quick question: heart failure flare that started after a high sodium meal at a family gathering,A
+459,77,77,reworded,,answerable,keyword,"in the discharge notes, amiodarone thyroid please",B
+460,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+461,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+462,19,19~opposite,near_miss,opposite,answerable,semantic,Which septic patient had broad antibiotics de-escalated before the blood culture result?,B
+463,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+464,82,82,verbatim,,answerable,keyword,fever 102.4,A
+465,10,10~negation,near_miss,negation,answerable,semantic,no stroke patient who had trouble getting words out,A
+466,75,75,reworded,,answerable,keyword,looking for: clopidogrel 21 days please,B
+467,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+468,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+469,35,35,surface,,answerable,semantic,rhythm drug that hurt the thyroid.,B
+470,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+471,105,105~negation,near_miss,negation,answerable,abbrev,no CGM training f/u,B
+472,39,39,verbatim,,answerable,semantic,lung infection from food going down the wrong way,B
+473,26,26,verbatim,,answerable,semantic,fall prevention changes to the house,A
+474,71,71,verbatim,,answerable,keyword,cruise Bahamas,B
+475,158,158,reworded,,unanswerable,shorthand,looking for: flu shot given prior to d/c,A
+476,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+477,71,71,reworded,,answerable,keyword,can you check cruise Bahamas,B
+478,118,118,verbatim,,answerable,abbrev,CVA 30d event monitor r/o AF,A
+479,46,46,reworded,,answerable,keyword,can you check streptococcus pneumoniae ceftriaxone,A
+480,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+481,4,4,surface,,answerable,semantic,what organism grew in the sputum and which antibiotic was it susceptible to?,A
+482,9,9,reworded,,answerable,semantic,"in the discharge notes, Why did the diabetic patient stop taking insulin before coming in please",B
+483,84,84,reworded,,answerable,keyword,can you check vertigo unsteady gait,A
+484,39,39~negation,near_miss,negation,answerable,semantic,no lung infection from food going down the wrong way,B
+485,137,137~negation,near_miss,negation,unanswerable,plain,Which patient was not intubated in the ICU?,B
+486,81,81,verbatim,,answerable,keyword,aspiration pneumonia dysphagia,B
+487,5,5,surface,,answerable,semantic,PATIENT ALLERGIC TO PENICILLIN WITH AN ITCHY RASH REACTION,B
+488,61,61,reworded,,answerable,keyword,quick question: piperacillin-tazobactam,B
+489,127,127,verbatim,,unanswerable,plain,Which patient was started on warfarin for a mechanical heart valve?,B
+490,143,143,verbatim,,unanswerable,plain,Which patient needed a Spanish interpreter?,B
+491,55,55,reworded,,answerable,keyword,looking for: hemiarthroplasty please,B
+492,7,7,reworded,,answerable,semantic,can you check When should the urine culture be rechecked after the kidney infection,B
+493,154,154~negation,near_miss,negation,unanswerable,shorthand,"no EtOH w/d, CIWA protocol",A
+494,28,28~number,near_miss,number,answerable,semantic,"noninvasive ventilation for CO3 retention, how long",A
+495,101,101,surface,,answerable,abbrev,"COPD hx tob, quit date.",B
+496,72,72,surface,,answerable,keyword,  chest  X-ray  6  weeks ,A
+497,95,95,reworded,,answerable,abbrev,"in the discharge notes, CVA SLP swallow re-eval before thin liq please",B
+498,120,120,reworded,,answerable,abbrev,can you check post-op delirium s/p hip fx,A
+499,130,130~number,near_miss,number,unanswerable,plain,What was the hemoglobin A2c of the patient who ran out of insulin?,A
+500,105,105,reworded,,answerable,abbrev,quick question: CGM training f/u,B
+501,43,43,surface,,answerable,keyword,  furosemide  40  mg ,B
+502,95,95,surface,,answerable,abbrev,CVA SLP swallow re-eval before thin liq.,B
+503,81,81,surface,,answerable,keyword,aspiration pneumonia dysphagia,B
+504,55,55,verbatim,,answerable,keyword,hemiarthroplasty,B
+505,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+506,49,49,verbatim,,answerable,keyword,repeat urine culture,B
+507,50,50,verbatim,,answerable,keyword,glargine 22 units,A
+508,147,147,verbatim,,unanswerable,plain,What was the patient's body mass index?,B
+509,30,30,verbatim,,answerable,semantic,follow-up imaging to make sure the lung infection cleared,A
+510,95,95,reworded,,answerable,abbrev,quick question: CVA SLP swallow re-eval before thin liq,B
+511,63,63,reworded,,answerable,keyword,looking for: continuous glucose monitor please,B
+512,90,90,verbatim,,answerable,abbrev,septic shock peak lactate,A
+513,101,101,reworded,,answerable,abbrev,"in the discharge notes, COPD hx tob, quit date please",B
+514,95,95,surface,,answerable,abbrev,CVA SLP swallow re-eval before thin liq?,B
+515,103,103,reworded,,answerable,abbrev,quick question: sepsis pip-tazo narrowed to CTX after BCx,B
+516,137,137~negation,near_miss,negation,unanswerable,plain,Which patient was not intubated in the ICU?,B
+517,71,71,verbatim,,answerable,keyword,cruise Bahamas,B
+518,95,95,reworded,,answerable,abbrev,can you check CVA SLP swallow re-eval before thin liq,B
+519,5,5~negation,near_miss,negation,answerable,semantic,no patient allergic to penicillin with an itchy rash reaction,B
+520,41,41,verbatim,,answerable,semantic,pause the diabetes pill because of imaging dye,B
+521,126,126,reworded,,answerable,abbrev,"looking for: CVA w/ vertigo, unsteady gait please",A
+522,72,72,reworded,,answerable,keyword,can you check chest X-ray 6 weeks,A
+523,112,112,verbatim,,answerable,abbrev,AECOPD hypercapnia BiPAP hrs,A
+524,69,69,reworded,,answerable,keyword,can you check lisinopril 36 hour washout,B
+525,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+526,57,57,reworded,,answerable,keyword,quick question: weight gain 3 pounds,B
+527,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+528,121,121,verbatim,,answerable,abbrev,CHF 2g Na diet,B
+529,69,69,verbatim,,answerable,keyword,lisinopril 36 hour washout,B
+530,118,118,verbatim,,answerable,abbrev,CVA 30d event monitor r/o AF,A
+531,20,20~negation,near_miss,negation,answerable,semantic,"no When did the ketoacidosis resolve, and what was the gap?",A
+532,6,6,surface,,answerable,semantic,highest lactic acid level during the septic shock admission?,A
+533,137,137~negation,near_miss,negation,unanswerable,plain,Which patient was not intubated in the ICU?,B
+534,11,11,verbatim,,answerable,semantic,When can the stroke patient move from thickened drinks to regular liquids?,B
+535,151,151,verbatim,,unanswerable,shorthand,"pt on coumadin, INR goal 2-3",B
+536,159,159,verbatim,,unanswerable,shorthand,lithium level for bipolar pt,B
+537,31,31,verbatim,,answerable,semantic,"kidney function worsened during sepsis, creatinine peak and baseline",B
+538,86,86~opposite,near_miss,opposite,answerable,abbrev,CHF exac before high Na meal,A
+539,79,79,surface,,answerable,keyword,2 gram sodium diet,B
+540,65,65,verbatim,,answerable,keyword,cardioverted 200 joules,B
+541,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+542,16,16,reworded,,answerable,semantic,quick question: steroid burst length for the emphysema exacerbation,A
+543,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+544,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+545,50,50,verbatim,,answerable,keyword,glargine 22 units,A
+546,71,71,verbatim,,answerable,keyword,cruise Bahamas,B
+547,111,111,verbatim,,answerable,abbrev,HFrEF ACEi to ARNI 36h washout,B
+548,5,5,verbatim,,answerable,semantic,patient allergic to penicillin with an itchy rash reaction,B
+549,69,69,reworded,,answerable,keyword,"in the discharge notes, lisinopril 36 hour washout please",B
+550,126,126,reworded,,answerable,abbrev,"looking for: CVA w/ vertigo, unsteady gait please",A
+551,16,16,surface,,answerable,semantic,steroid burst length for the emphysema exacerbation,A
+552,63,63,reworded,,answerable,keyword,"in the discharge notes, continuous glucose monitor please",B
+553,128,128,verbatim,,unanswerable,plain,Who had a kidney transplant and needed tacrolimus levels checked?,A
+554,81,81,verbatim,,answerable,keyword,aspiration pneumonia dysphagia,B
+555,95,95,reworded,,answerable,abbrev,looking for: CVA SLP swallow re-eval before thin liq please,B
+556,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+557,35,35,verbatim,,answerable,semantic,rhythm drug that hurt the thyroid,B
+558,25,25~negation,near_miss,negation,answerable,semantic,no bone thinning treated with a bisphosphonate,B
+559,80,80,verbatim,,answerable,keyword,tiotropium,A
+560,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+561,71,71,verbatim,,answerable,keyword,cruise Bahamas,B
+562,143,143,reworded,,unanswerable,plain,can you check Which patient needed a Spanish interpreter,B
+563,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+564,34,34,reworded,,answerable,semantic,looking for: wearable monitor to search for an irregular heartbeat as a stroke cause please,A
+565,98,98,surface,,answerable,abbrev,STAPLES OUT ORTHO CLINIC 14D,A
+566,71,71,surface,,answerable,keyword,cruise Bahamas?,B
+567,2,2~opposite,near_miss,opposite,answerable,semantic,heart failure flare that stopped after a high sodium meal at a family gathering,A
+568,19,19,reworded,,answerable,semantic,looking for: Which septic patient had broad antibiotics de-escalated after the blood culture result please,B
+569,149,149,surface,,unanswerable,plain,WHO WAS STARTED ON A HEPARIN DRIP FOR A BLOOD CLOT?,B
+570,160,160~number,near_miss,number,unanswerable,shorthand,home O3 2L NC for COPD,A
+571,145,145,reworded,,unanswerable,plain,can you check Which atrial fibrillation patient had a catheter ablation,B
+572,95,95,reworded,,answerable,abbrev,"in the discharge notes, CVA SLP swallow re-eval before thin liq please",B
+573,63,63,verbatim,,answerable,keyword,continuous glucose monitor,B
+574,20,20,reworded,,answerable,semantic,"can you check When did the ketoacidosis resolve, and what was the gap",A
+575,126,126,verbatim,,answerable,abbrev,"CVA w/ vertigo, unsteady gait",A
+576,41,41~negation,near_miss,negation,answerable,semantic,no pause the diabetes pill because of imaging dye,B
+577,18,18~negation,near_miss,negation,answerable,semantic,no pneumonia with fluid around the lung on imaging,A
+578,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+579,5,5,reworded,,answerable,semantic,"in the discharge notes, person allergic to penicillin with an itchy rash reaction please",B
+580,72,72,surface,,answerable,keyword,Chest X-ray 6 weeks,A
+581,5,5,reworded,,answerable,semantic,quick question: person allergic to penicillin with an itchy rash reaction,B
+582,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+583,143,143,surface,,unanswerable,plain,Which patient needed a Spanish interpreter?,B
+584,137,137,reworded,,unanswerable,plain,"in the discharge notes, Which patient was intubated in the ICU please",B
+585,6,6,reworded,,answerable,semantic,can you check highest lactic acid level during the septic shock admission,A
+586,72,72,verbatim,,answerable,keyword,chest X-ray 6 weeks,A
+587,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+588,137,137,reworded,,unanswerable,plain,looking for: Which person was intubated in the ICU,B
+589,128,128,verbatim,,unanswerable,plain,Who had a kidney transplant and needed tacrolimus levels checked?,A
+590,35,35,verbatim,,answerable,semantic,rhythm drug that hurt the thyroid,B
+591,28,28,reworded,,answerable,semantic,"quick question: noninvasive ventilation for CO2 retention, how long",A
+592,154,154,reworded,,unanswerable,shorthand,"looking for: EtOH w/d, CIWA protocol please",A
+593,1,1,verbatim,,answerable,semantic,Which patient had the water pill dose raised to twice a day for leg swelling that would not go down?,B
+594,16,16,verbatim,,answerable,semantic,steroid burst length for the emphysema exacerbation,A
+595,105,105,reworded,,answerable,abbrev,"in the discharge notes, CGM training f/u please",B
+596,63,63,reworded,,answerable,keyword,can you check continuous glucose monitor,B
+597,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+598,128,128,reworded,,unanswerable,plain,looking for: Who got a kidney transplant and needed tacrolimus levels checked,A
+599,2,2~opposite,near_miss,opposite,answerable,semantic,heart failure flare that stopped after a high sodium meal at a family gathering,A
+600,50,50~number,near_miss,number,answerable,keyword,glargine 44 units,A
+601,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+602,156,156,reworded,,unanswerable,shorthand,quick question: s/p PPM placement,A
+603,5,5,reworded,,answerable,semantic,looking for: patient allergic to penicillin with an itchy rash reaction please,B
+604,5,5,verbatim,,answerable,semantic,patient allergic to penicillin with an itchy rash reaction,B
+605,113,113,surface,,answerable,abbrev,pna hx cruise travel,B
+606,5,5,verbatim,,answerable,semantic,patient allergic to penicillin with an itchy rash reaction,B
+607,137,137,surface,,unanswerable,plain,WHICH PATIENT WAS INTUBATED IN THE ICU?,B
+608,66,66,surface,,answerable,keyword,obstructive sleep apnea,A
+609,63,63,surface,,answerable,keyword,Continuous glucose monitor,B
+610,84,84,surface,,answerable,keyword,vertigo unsteady gait,A
+611,43,43,verbatim,,answerable,keyword,furosemide 40 mg,B
+612,22,22,reworded,,answerable,semantic,looking for: clot busting drug given how long after the stroke symptoms started,A
+613,84,84,reworded,,answerable,keyword,"in the discharge notes, vertigo unsteady gait please",A
+614,58,58,reworded,,answerable,keyword,looking for: prednisone 40 mg 5 days,A
+615,118,118,surface,,answerable,abbrev,CVA 30d event monitor r/o AF,A
+616,135,135,reworded,,unanswerable,plain,looking for: which pt was pregnant at the time of admission please,B
+617,2,2,verbatim,,answerable,semantic,heart failure flare that started after a high sodium meal at a family gathering,A
+618,79,79,reworded,,answerable,keyword,looking for: 2 gram sodium diet,B
+619,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+620,43,43,verbatim,,answerable,keyword,furosemide 40 mg,B
+621,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+622,9,9,verbatim,,answerable,semantic,Why did the diabetic patient stop taking insulin before coming in?,B
+623,123,123,verbatim,,answerable,abbrev,aspiration PNA w/ dysphagia,B
+624,95,95,reworded,,answerable,abbrev,"in the discharge notes, CVA SLP swallow re-eval before thin liq please",B
+625,5,5,reworded,,answerable,semantic,can you check patient allergic to penicillin with an itchy rash reaction,B
+626,45,45~negation,near_miss,negation,answerable,keyword,no pulmonary rehabilitation,B
+627,5,5,surface,,answerable,semantic,Patient allergic to penicillin with an itchy rash reaction,B
+628,22,22,verbatim,,answerable,semantic,clot busting drug given how long after the stroke symptoms started,A
+629,18,18,reworded,,answerable,semantic,can you check pneumonia with fluid around the lung on imaging,A
+630,9,9,verbatim,,answerable,semantic,Why did the diabetic patient stop taking insulin before coming in?,B
+631,137,137,reworded,,unanswerable,plain,"in the discharge notes, Which person was intubated in the ICU please",B
+632,94,94~negation,near_miss,negation,answerable,abbrev,no L MCA CVA w/ expressive aphasia,A
+633,81,81,verbatim,,answerable,keyword,aspiration pneumonia dysphagia,B
+634,161,161~negation,near_miss,negation,unanswerable,shorthand,no MRSA nares swab result,B
+635,32,32,verbatim,,answerable,semantic,new diabetes presenting with weight loss and drinking a lot,A
+636,43,43,verbatim,,answerable,keyword,furosemide 40 mg,B
+637,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+638,137,137,reworded,,unanswerable,plain,"in the discharge notes, Which patient was intubated in the ICU please",B
+639,95,95,reworded,,answerable,abbrev,"in the discharge notes, CVA SLP swallow re-eval before thin liq please",B
+640,160,160,verbatim,,unanswerable,shorthand,home O2 2L NC for COPD,A
+641,51,51,reworded,,answerable,keyword,"in the discharge notes, ran out of insulin please",B
+642,1,1~opposite,near_miss,opposite,answerable,semantic,Which patient had the water pill dose lowered to twice a day for leg swelling that would not go down?,B
+643,128,128~negation,near_miss,negation,unanswerable,plain,Who did not have a kidney transplant and needed tacrolimus levels checked?,A
+644,16,16,reworded,,answerable,semantic,can you check steroid burst length for the emphysema exacerbation,A
+645,137,137~negation,near_miss,negation,unanswerable,plain,Which patient was not intubated in the ICU?,B
+646,121,121,reworded,,answerable,abbrev,can you check CHF 2g Na diet,B
+647,72,72,surface,,answerable,keyword,chest x-ray 6 weeks,A
+648,95,95,reworded,,answerable,abbrev,can you check CVA SLP swallow re-eval before thin liq,B
+649,82,82,reworded,,answerable,keyword,"in the discharge notes, fever 102.4 please",A
+650,128,128~negation,near_miss,negation,unanswerable,plain,Who did not have a kidney transplant and needed tacrolimus levels checked?,A
+651,146,146,reworded,,unanswerable,plain,looking for: Does the person with sleep apnea use CPAP at night please,A
+652,110,110,surface,,answerable,abbrev,"fall risk, home safety: rugs",A
+653,43,43,reworded,,answerable,keyword,"in the discharge notes, furosemide 40 mg please",B
+654,43,43,reworded,,answerable,keyword,looking for: furosemide 40 mg please,B
+655,129,129,reworded,,unanswerable,plain,"in the discharge notes, Which person goes to dialysis three times a week please",B
+656,137,137~negation,near_miss,negation,unanswerable,plain,Which patient was not intubated in the ICU?,B
+657,95,95,reworded,,answerable,abbrev,"in the discharge notes, CVA SLP swallow re-eval before thin liq please",B
+658,134,134,verbatim,,unanswerable,plain,What chemotherapy was the patient receiving for cancer?,A
+659,28,28,surface,,answerable,semantic,"noninvasive ventilation for CO2 retention, how long?",A
+660,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+661,134,134,reworded,,unanswerable,plain,"in the discharge notes, What chemotherapy was the patient receiving for cancer please",A
+662,37,37,reworded,,answerable,semantic,can you check salt restriction target for the heart failure patient,B
+663,81,81,verbatim,,answerable,keyword,aspiration pneumonia dysphagia,B
+664,137,137~negation,near_miss,negation,unanswerable,plain,Which patient was not intubated in the ICU?,B
+665,137,137,surface,,unanswerable,plain,Which patient was intubated in the ICU?,B
+666,18,18,reworded,,answerable,semantic,can you check pneumonia with fluid around the lung on imaging,A
+667,1,1,verbatim,,answerable,semantic,Which patient had the water pill dose raised to twice a day for leg swelling that would not go down?,B
+668,95,95,reworded,,answerable,abbrev,looking for: CVA SLP swallow re-eval before thin liq,B
+669,73,73,verbatim,,answerable,keyword,creatinine 2.9,B
+670,41,41,reworded,,answerable,semantic,can you check pause the diabetes pill because of imaging dye,B
+671,92,92,verbatim,,answerable,abbrev,DKA pt lantus 22u qHS,A
+672,2,2,reworded,,answerable,semantic,looking for: heart failure flare that started after a high sodium meal at a family gathering please,A
+673,145,145,verbatim,,unanswerable,plain,Which atrial fibrillation patient had a catheter ablation?,B
+674,41,41,verbatim,,answerable,semantic,pause the diabetes pill because of imaging dye,B
+675,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+676,63,63~negation,near_miss,negation,answerable,keyword,no continuous glucose monitor,B
+677,106,106,verbatim,,answerable,abbrev,"CVA TNK in ED, time from sx onset",A
+678,134,134,verbatim,,unanswerable,plain,What chemotherapy was the patient receiving for cancer?,A
+679,95,95,reworded,,answerable,abbrev,quick question: CVA SLP swallow re-eval before thin liq,B
+680,143,143,reworded,,unanswerable,plain,can you check Which patient needed a Spanish interpreter,B
+681,91,91,surface,,answerable,abbrev,"pyelo, repeat UCx 1 wk.",B
+682,69,69,verbatim,,answerable,keyword,lisinopril 36 hour washout,B
+683,110,110,verbatim,,answerable,abbrev,"fall risk, home safety: rugs",A
+684,101,101,surface,,answerable,abbrev,"copd hx tob, quit date",B
+685,92,92,surface,,answerable,abbrev,DKA pt lantus 22u qHS?,A
+686,9,9,surface,,answerable,semantic,  Why  did  the  diabetic  patient  stop  taking  insulin  before  coming  in? ,B
+687,115,115~number,near_miss,number,answerable,abbrev,"AKI Cr peak 3.9, baseline 1.0",B
+688,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+689,5,5,reworded,,answerable,semantic,quick question: person allergic to penicillin with an itchy rash reaction,B
+690,152,152,verbatim,,unanswerable,shorthand,ESRD on HD MWF,A
+691,95,95,surface,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+692,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+693,140,140,surface,,unanswerable,plain,  Who  had  a  colonoscopy  during  the  hospital  stay? ,A
+694,71,71,surface,,answerable,keyword,Cruise Bahamas,B
+695,2,2,reworded,,answerable,semantic,quick question: heart failure flare that started after a high sodium meal at a family gathering,A
+696,128,128,reworded,,unanswerable,plain,can you check Who had a kidney transplant and needed tacrolimus levels checked,A
+697,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+698,91,91,verbatim,,answerable,abbrev,"pyelo, repeat UCx 1 wk",B
+699,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+700,71,71,reworded,,answerable,keyword,"in the discharge notes, cruise Bahamas please",B
+701,118,118~number,near_miss,number,answerable,abbrev,CVA 60d event monitor r/o AF,A
+702,140,140,verbatim,,unanswerable,plain,Who had a colonoscopy during the hospital stay?,A
+703,69,69,surface,,answerable,keyword,LISINOPRIL 36 HOUR WASHOUT,B
+704,75,75,reworded,,answerable,keyword,can you check clopidogrel 21 days,B
+705,65,65,reworded,,answerable,keyword,looking for: cardioverted 200 joules please,B
+706,71,71,reworded,,answerable,keyword,can you check cruise Bahamas,B
+707,95,95,reworded,,answerable,abbrev,quick question: CVA SLP swallow re-eval before thin liq,B
+708,115,115,surface,,answerable,abbrev,"  AKI  Cr  peak  2.9,  baseline  1.0 ",B
+709,71,71,verbatim,,answerable,keyword,cruise Bahamas,B
+710,16,16,reworded,,answerable,semantic,quick question: steroid burst length for the emphysema exacerbation,A
+711,156,156,verbatim,,unanswerable,shorthand,s/p PPM placement,A
+712,41,41~negation,near_miss,negation,answerable,semantic,no pause the diabetes pill because of imaging dye,B
+713,12,12,verbatim,,answerable,semantic,Which atrial fibrillation patient had aspirin discontinued when the blood thinner was started?,A
+714,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+715,55,55,surface,,answerable,keyword,hemiarthroplasty?,B
+716,95,95,reworded,,answerable,abbrev,"in the discharge notes, CVA SLP swallow re-eval before thin liq please",B
+717,5,5,reworded,,answerable,semantic,quick question: patient allergic to penicillin with an itchy rash reaction,B
+718,43,43~number,near_miss,number,answerable,keyword,furosemide 80 mg,B
+719,39,39,reworded,,answerable,semantic,looking for: lung infection from food going down the wrong way please,B
+720,127,127,reworded,,unanswerable,plain,quick question: Which patient was started on warfarin for a mechanical heart valve,B
+721,108,108,reworded,,answerable,abbrev,"looking for: r/o OSA, needs PSG please",A
+722,133,133~opposite,near_miss,opposite,unanswerable,plain,Which stroke patient had a seizure and was stopped on levetiracetam?,B
+723,5,5,verbatim,,answerable,semantic,patient allergic to penicillin with an itchy rash reaction,B
+724,5,5,verbatim,,answerable,semantic,patient allergic to penicillin with an itchy rash reaction,B
+725,66,66,surface,,answerable,keyword,OBSTRUCTIVE SLEEP APNEA,A
+726,132,132,verbatim,,unanswerable,plain,Who received a blood transfusion for low hemoglobin?,A
+727,5,5,reworded,,answerable,semantic,quick question: patient allergic to penicillin with an itchy rash reaction,B
+728,135,135,surface,,unanswerable,plain,Which patient was pregnant at the time of admission?,B
+729,41,41,reworded,,answerable,semantic,quick question: pause the diabetes pill because of imaging dye,B
+730,137,137,reworded,,unanswerable,plain,can you check which pt was intubated in the ICU,B
+731,16,16~negation,near_miss,negation,answerable,semantic,no steroid burst length for the emphysema exacerbation,A
+732,127,127,verbatim,,unanswerable,plain,Which patient was started on warfarin for a mechanical heart valve?,B
+733,63,63,reworded,,answerable,keyword,quick question: continuous glucose monitor,B
+734,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+735,137,137~negation,near_miss,negation,unanswerable,plain,Which patient was not intubated in the ICU?,B
+736,137,137,reworded,,unanswerable,plain,"in the discharge notes, Which patient was intubated in the ICU please",B
+737,23,23~negation,near_miss,negation,answerable,semantic,no electrical shock to restore a normal heart rhythm,B
+738,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+739,18,18,reworded,,answerable,semantic,quick question: pneumonia with fluid around the lung on imaging,A
+740,132,132,reworded,,unanswerable,plain,"in the discharge notes, which patient received a blood transfusion for low hemoglobin please",A
+741,71,71,reworded,,answerable,keyword,quick question: cruise Bahamas,B
+742,120,120,verbatim,,answerable,abbrev,post-op delirium s/p hip fx,A
+743,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+744,1,1,verbatim,,answerable,semantic,Which patient had the water pill dose raised to twice a day for leg swelling that would not go down?,B
+745,28,28,surface,,answerable,semantic,"noninvasive ventilation for CO2 retention, how long?",A
+746,137,137~negation,near_miss,negation,unanswerable,plain,Which patient was not intubated in the ICU?,B
+747,9,9,reworded,,answerable,semantic,quick question: Why did the diabetic person stop taking insulin before coming in,B
+748,120,120~negation,near_miss,negation,answerable,abbrev,no post-op delirium s/p hip fx,A
+749,126,126~negation,near_miss,negation,answerable,abbrev,"no CVA w/ vertigo, unsteady gait",A
+750,71,71,reworded,,answerable,keyword,quick question: cruise Bahamas,B
+751,5,5,verbatim,,answerable,semantic,patient allergic to penicillin with an itchy rash reaction,B
+752,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+753,35,35,verbatim,,answerable,semantic,rhythm drug that hurt the thyroid,B
+754,138,138,reworded,,unanswerable,plain,"can you check What was the code status, DNR or full code",A
+755,127,127,reworded,,unanswerable,plain,can you check Which patient was started on warfarin for a mechanical heart valve,B
+756,3,3,surface,,answerable,semantic,  Who  was  sent  to  lung  rehab  several  days  a  week  after  discharge? ,B
+757,94,94,reworded,,answerable,abbrev,can you check L MCA CVA w/ expressive aphasia,A
+758,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+759,95,95,surface,,answerable,abbrev,  CVA  SLP  swallow  re-eval  before  thin  liq ,B
+760,128,128,reworded,,unanswerable,plain,"in the discharge notes, Who got a kidney transplant and needed tacrolimus levels checked please",A
+761,113,113,reworded,,answerable,abbrev,looking for: PNA hx cruise travel please,B
+762,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+763,137,137~negation,near_miss,negation,unanswerable,plain,Which patient was not intubated in the ICU?,B
+764,29,29,surface,,answerable,semantic,pneumonia after travel on a ship,B
+765,21,21,surface,,answerable,semantic,who is getting training on a cgm sensor,B
+766,5,5,verbatim,,answerable,semantic,patient allergic to penicillin with an itchy rash reaction,B
+767,41,41,reworded,,answerable,semantic,quick question: pause the diabetes pill because of imaging dye,B
+768,41,41,surface,,answerable,semantic,pause the diabetes pill because of imaging dye,B
+769,37,37,verbatim,,answerable,semantic,salt restriction target for the heart failure patient,B
+770,26,26,surface,,answerable,semantic,  fall  prevention  changes  to  the  house ,A
+771,95,95,surface,,answerable,abbrev,CVA SLP SWALLOW RE-EVAL BEFORE THIN LIQ,B
+772,81,81,verbatim,,answerable,keyword,aspiration pneumonia dysphagia,B
+773,137,137,reworded,,unanswerable,plain,quick question: Which patient was intubated in the ICU,B
+774,9,9,reworded,,answerable,semantic,quick question: Why did the diabetic patient stop taking insulin before coming in,B
+775,71,71,verbatim,,answerable,keyword,cruise Bahamas,B
+776,2,2,verbatim,,answerable,semantic,heart failure flare that started after a high sodium meal at a family gathering,A
+777,95,95,surface,,answerable,abbrev,CVA SLP swallow re-eval before thin liq?,B
+778,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+779,137,137~negation,near_miss,negation,unanswerable,plain,Which patient was not intubated in the ICU?,B
+780,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+781,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+782,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+783,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+784,128,128,verbatim,,unanswerable,plain,Who had a kidney transplant and needed tacrolimus levels checked?,A
+785,126,126,surface,,answerable,abbrev,"CVA w/ vertigo, unsteady gait?",A
+786,35,35,verbatim,,answerable,semantic,rhythm drug that hurt the thyroid,B
+787,118,118,reworded,,answerable,abbrev,quick question: CVA 30d event monitor r/o AF,A
+788,126,126,reworded,,answerable,abbrev,"can you check CVA w/ vertigo, unsteady gait",A
+789,84,84,verbatim,,answerable,keyword,vertigo unsteady gait,A
+790,3,3,reworded,,answerable,semantic,"in the discharge notes, which patient was sent to lung rehab several days a week after discharge please",B
+791,128,128,reworded,,unanswerable,plain,"in the discharge notes, Who had a kidney transplant and needed tacrolimus levels checked please",A
+792,115,115,surface,,answerable,abbrev,"AKI Cr peak 2.9, baseline 1.0.",B
+793,126,126,reworded,,answerable,abbrev,"in the discharge notes, CVA w/ vertigo, unsteady gait please",A
+794,5,5,reworded,,answerable,semantic,can you check person allergic to penicillin with an itchy rash reaction,B
+795,66,66,surface,,answerable,keyword,Obstructive sleep apnea,A
+796,140,140,verbatim,,unanswerable,plain,Who had a colonoscopy during the hospital stay?,A
+797,34,34,surface,,answerable,semantic,  wearable  monitor  to  search  for  an  irregular  heartbeat  as  a  stroke  cause ,A
+798,14,14,surface,,answerable,semantic,WHEN ARE THE SURGICAL STAPLES COMING OUT?,A
+799,119,119,surface,,answerable,abbrev,amio thyroid tox.,B
+800,137,137,surface,,unanswerable,plain,Which patient was intubated in the ICU?,B
+801,95,95,reworded,,answerable,abbrev,looking for: CVA SLP swallow re-eval before thin liq please,B
+802,95,95,surface,,answerable,abbrev,  CVA  SLP  swallow  re-eval  before  thin  liq ,B
+803,63,63,reworded,,answerable,keyword,looking for: continuous glucose monitor,B
+804,84,84,verbatim,,answerable,keyword,vertigo unsteady gait,A
+805,128,128,verbatim,,unanswerable,plain,Who had a kidney transplant and needed tacrolimus levels checked?,A
+806,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+807,43,43,reworded,,answerable,keyword,can you check furosemide 40 mg,B
+808,58,58,reworded,,answerable,keyword,quick question: prednisone 40 mg 5 days,A
+809,35,35,reworded,,answerable,semantic,quick question: rhythm drug that hurt the thyroid,B
+810,71,71,surface,,answerable,keyword,Cruise Bahamas,B
+811,157,157,reworded,,unanswerable,shorthand,quick question: PRBC transfusion for low Hgb,B
+812,23,23,verbatim,,answerable,semantic,electrical shock to restore a normal heart rhythm,B
+813,124,124~negation,near_miss,negation,answerable,abbrev,"no NH resident AMS, fever",A
+814,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+815,5,5,surface,,answerable,semantic,patient allergic to penicillin with an itchy rash reaction?,B
+816,128,128,surface,,unanswerable,plain,WHO HAD A KIDNEY TRANSPLANT AND NEEDED TACROLIMUS LEVELS CHECKED?,A
+817,144,144,verbatim,,unanswerable,plain,Who had a cardiac catheterization with a stent?,A
+818,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+819,41,41,reworded,,answerable,semantic,"in the discharge notes, pause the diabetes pill because of imaging dye please",B
+820,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+821,137,137,reworded,,unanswerable,plain,looking for: Which person was intubated in the ICU,B
+822,72,72~number,near_miss,number,answerable,keyword,chest X-ray 7 weeks,A
+823,143,143,reworded,,unanswerable,plain,"in the discharge notes, Which patient needed a Spanish interpreter please",B
+824,29,29,verbatim,,answerable,semantic,pneumonia after travel on a ship,B
+825,151,151,reworded,,unanswerable,shorthand,"looking for: pt on coumadin, INR goal 2-3 please",B
+826,2,2,reworded,,answerable,semantic,quick question: heart failure flare that started after a high sodium meal at a family gathering,A
+827,84,84,verbatim,,answerable,keyword,vertigo unsteady gait,A
+828,127,127,reworded,,unanswerable,plain,can you check which pt was started on warfarin for a mechanical heart valve,B
+829,18,18,verbatim,,answerable,semantic,pneumonia with fluid around the lung on imaging,A
+830,137,137~negation,near_miss,negation,unanswerable,plain,Which patient was not intubated in the ICU?,B
+831,10,10~negation,near_miss,negation,answerable,semantic,no stroke patient who had trouble getting words out,A
+832,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+833,23,23,verbatim,,answerable,semantic,electrical shock to restore a normal heart rhythm,B
+834,71,71,reworded,,answerable,keyword,"in the discharge notes, cruise Bahamas please",B
+835,158,158,verbatim,,unanswerable,shorthand,flu shot given prior to d/c,A
+836,137,137,reworded,,unanswerable,plain,looking for: Which patient was intubated in the ICU please,B
+837,95,95,reworded,,answerable,abbrev,looking for: CVA SLP swallow re-eval before thin liq,B
+838,95,95,surface,,answerable,abbrev,CVA SLP swallow re-eval before thin liq?,B
+839,72,72~number,near_miss,number,answerable,keyword,chest X-ray 7 weeks,A
+840,35,35,reworded,,answerable,semantic,"in the discharge notes, rhythm drug that hurt the thyroid please",B
+841,95,95,reworded,,answerable,abbrev,looking for: CVA SLP swallow re-eval before thin liq,B
+842,95,95,reworded,,answerable,abbrev,quick question: CVA SLP swallow re-eval before thin liq,B
+843,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+844,23,23,reworded,,answerable,semantic,"in the discharge notes, electrical shock to restore a normal heart rhythm please",B
+845,63,63,surface,,answerable,keyword,continuous glucose monitor?,B
+846,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+847,39,39,verbatim,,answerable,semantic,lung infection from food going down the wrong way,B
+848,154,154,verbatim,,unanswerable,shorthand,"EtOH w/d, CIWA protocol",A
+849,26,26,reworded,,answerable,semantic,"in the discharge notes, fall prevention changes to the house please",A
+850,128,128,surface,,unanswerable,plain,Who had a kidney transplant and needed tacrolimus levels checked.,A
+851,157,157~opposite,near_miss,opposite,unanswerable,shorthand,PRBC transfusion for high Hgb,B
+852,95,95,reworded,,answerable,abbrev,can you check CVA SLP swallow re-eval before thin liq,B
+853,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+854,41,41,surface,,answerable,semantic,Pause the diabetes pill because of imaging dye,B
+855,90,90~negation,near_miss,negation,answerable,abbrev,no septic shock peak lactate,A
+856,26,26,surface,,answerable,semantic,fall prevention changes to the house?,A
+857,105,105,verbatim,,answerable,abbrev,CGM training f/u,B
+858,5,5,reworded,,answerable,semantic,quick question: person allergic to penicillin with an itchy rash reaction,B
+859,84,84~negation,near_miss,negation,answerable,keyword,no vertigo unsteady gait,A
+860,134,134,verbatim,,unanswerable,plain,What chemotherapy was the patient receiving for cancer?,A
+861,2,2,verbatim,,answerable,semantic,heart failure flare that started after a high sodium meal at a family gathering,A
+862,5,5,verbatim,,answerable,semantic,patient allergic to penicillin with an itchy rash reaction,B
+863,128,128,reworded,,unanswerable,plain,quick question: which patient had a kidney transplant and needed tacrolimus levels checked,A
+864,48,48,verbatim,,answerable,keyword,lactate 4.8,A
+865,110,110~negation,near_miss,negation,answerable,abbrev,"no fall risk, home safety: rugs",A
+866,95,95,reworded,,answerable,abbrev,can you check CVA SLP swallow re-eval before thin liq,B
+867,5,5~negation,near_miss,negation,answerable,semantic,no patient allergic to penicillin with an itchy rash reaction,B
+868,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+869,101,101,verbatim,,answerable,abbrev,"COPD hx tob, quit date",B
+870,133,133,verbatim,,unanswerable,plain,Which stroke patient had a seizure and was started on levetiracetam?,B
+871,9,9,reworded,,answerable,semantic,can you check Why did the diabetic patient stop taking insulin before coming in,B
+872,71,71~negation,near_miss,negation,answerable,keyword,no cruise Bahamas,B
+873,26,26~negation,near_miss,negation,answerable,semantic,no fall prevention changes to the house,A
+874,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+875,16,16,reworded,,answerable,semantic,quick question: steroid burst length for the emphysema exacerbation,A
+876,149,149,surface,,unanswerable,plain,Who was started on a heparin drip for a blood clot?,B
+877,5,5,reworded,,answerable,semantic,"in the discharge notes, patient allergic to penicillin with an itchy rash reaction please",B
+878,35,35,reworded,,answerable,semantic,quick question: rhythm drug that hurt the thyroid,B
+879,43,43,verbatim,,answerable,keyword,furosemide 40 mg,B
+880,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+881,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+882,41,41,reworded,,answerable,semantic,looking for: pause the diabetes pill because of imaging dye,B
+883,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+884,72,72~number,near_miss,number,answerable,keyword,chest X-ray 7 weeks,A
+885,82,82~number,near_miss,number,answerable,keyword,fever 103.4,A
+886,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+887,119,119,reworded,,answerable,abbrev,quick question: amio thyroid tox,B
+888,133,133,reworded,,unanswerable,plain,can you check Which stroke patient had a seizure and was started on levetiracetam,B
+889,5,5~negation,near_miss,negation,answerable,semantic,no patient allergic to penicillin with an itchy rash reaction,B
+890,131,131,surface,,unanswerable,plain,  Which  heart  failure  patient  had  a  pacemaker  placed? ,B
+891,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+892,63,63,verbatim,,answerable,keyword,continuous glucose monitor,B
+893,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+894,20,20,verbatim,,answerable,semantic,"When did the ketoacidosis resolve, and what was the gap?",A
+895,30,30,reworded,,answerable,semantic,looking for: follow-up imaging to make sure the lung infection cleared please,A
+896,127,127,verbatim,,unanswerable,plain,Which patient was started on warfarin for a mechanical heart valve?,B
+897,101,101~negation,near_miss,negation,answerable,abbrev,"no COPD hx tob, quit date",B
+898,133,133,reworded,,unanswerable,plain,looking for: Which stroke patient had a seizure and was started on levetiracetam please,B
+899,63,63,reworded,,answerable,keyword,can you check continuous glucose monitor,B
+900,162,162,surface,,unanswerable,shorthand,PICC line placed for IV abx?,A
+901,118,118,reworded,,answerable,abbrev,can you check CVA 30d event monitor r/o AF,A
+902,31,31~negation,near_miss,negation,answerable,semantic,"no kidney function worsened during sepsis, creatinine peak and baseline",B
+903,95,95,surface,,answerable,abbrev,cva slp swallow re-eval before thin liq,B
+904,9,9,verbatim,,answerable,semantic,Why did the diabetic patient stop taking insulin before coming in?,B
+905,95,95,reworded,,answerable,abbrev,looking for: CVA SLP swallow re-eval before thin liq please,B
+906,137,137,surface,,unanswerable,plain,Which patient was intubated in the ICU.,B
+907,127,127,surface,,unanswerable,plain,Which patient was started on warfarin for a mechanical heart valve?,B
+908,126,126,surface,,answerable,abbrev,"CVA w/ vertigo, unsteady gait?",A
+909,9,9,verbatim,,answerable,semantic,Why did the diabetic patient stop taking insulin before coming in?,B
+910,95,95,reworded,,answerable,abbrev,"in the discharge notes, CVA SLP swallow re-eval before thin liq please",B
+911,103,103,verbatim,,answerable,abbrev,sepsis pip-tazo narrowed to CTX after BCx,B
+912,140,140,surface,,unanswerable,plain,  Who  had  a  colonoscopy  during  the  hospital  stay? ,A
+913,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+914,150,150,verbatim,,unanswerable,plain,Which patient had a feeding tube placed?,A
+915,45,45,verbatim,,answerable,keyword,pulmonary rehabilitation,B
+916,22,22~opposite,near_miss,opposite,answerable,semantic,clot busting drug given how long after the stroke symptoms stopped,A
+917,95,95,reworded,,answerable,abbrev,looking for: CVA SLP swallow re-eval before thin liq,B
+918,149,149,verbatim,,unanswerable,plain,Who was started on a heparin drip for a blood clot?,B
+919,95,95,surface,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+920,92,92,verbatim,,answerable,abbrev,DKA pt lantus 22u qHS,A
+921,48,48~number,near_miss,number,answerable,keyword,lactate 5.8,A
+922,35,35~negation,near_miss,negation,answerable,semantic,no rhythm drug that hurt the thyroid,B
+923,43,43,reworded,,answerable,keyword,"in the discharge notes, furosemide 40 mg please",B
+924,158,158,reworded,,unanswerable,shorthand,can you check flu shot given prior to d/c,A
+925,5,5,reworded,,answerable,semantic,quick question: patient allergic to penicillin with an itchy rash reaction,B
+926,150,150,reworded,,unanswerable,plain,can you check Which patient got a feeding tube placed,A
+927,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+928,137,137,surface,,unanswerable,plain,  Which  patient  was  intubated  in  the  ICU? ,B
+929,137,137~negation,near_miss,negation,unanswerable,plain,Which patient was not intubated in the ICU?,B
+930,95,95,reworded,,answerable,abbrev,looking for: CVA SLP swallow re-eval before thin liq please,B
+931,5,5~negation,near_miss,negation,answerable,semantic,no patient allergic to penicillin with an itchy rash reaction,B
+932,122,122~opposite,near_miss,opposite,answerable,abbrev,COPD stopped LAMA spiriva,A
+933,82,82,reworded,,answerable,keyword,quick question: fever 102.4,A
+934,137,137,reworded,,unanswerable,plain,"in the discharge notes, Which person was intubated in the ICU please",B
+935,120,120,verbatim,,answerable,abbrev,post-op delirium s/p hip fx,A
+936,151,151~number,near_miss,number,unanswerable,shorthand,"pt on coumadin, INR goal 3-3",B
+937,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+938,63,63,reworded,,answerable,keyword,"in the discharge notes, continuous glucose monitor please",B
+939,134,134~negation,near_miss,negation,unanswerable,plain,What chemotherapy was not the patient receiving for cancer?,A
+940,118,118,reworded,,answerable,abbrev,can you check CVA 30d event monitor r/o AF,A
+941,71,71~negation,near_miss,negation,answerable,keyword,no cruise Bahamas,B
+942,35,35,reworded,,answerable,semantic,can you check rhythm drug that hurt the thyroid,B
+943,16,16,surface,,answerable,semantic,  steroid  burst  length  for  the  emphysema  exacerbation ,A
+944,63,63,verbatim,,answerable,keyword,continuous glucose monitor,B
+945,95,95,reworded,,answerable,abbrev,"in the discharge notes, CVA SLP swallow re-eval before thin liq please",B
+946,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+947,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+948,71,71~negation,near_miss,negation,answerable,keyword,no cruise Bahamas,B
+949,1,1,verbatim,,answerable,semantic,Which patient had the water pill dose raised to twice a day for leg swelling that would not go down?,B
+950,35,35,reworded,,answerable,semantic,looking for: rhythm drug that hurt the thyroid please,B
+951,101,101~negation,near_miss,negation,answerable,abbrev,"no COPD hx tob, quit date",B
+952,100,100,verbatim,,answerable,abbrev,AECOPD pred 40 x5d,A
+953,71,71,verbatim,,answerable,keyword,cruise Bahamas,B
+954,71,71,reworded,,answerable,keyword,can you check cruise Bahamas,B
+955,95,95,reworded,,answerable,abbrev,"in the discharge notes, CVA SLP swallow re-eval before thin liq please",B
+956,126,126,surface,,answerable,abbrev,"CVA w/ vertigo, unsteady gait",A
+957,118,118,verbatim,,answerable,abbrev,CVA 30d event monitor r/o AF,A
+958,137,137,surface,,unanswerable,plain,Which patient was intubated in the ICU?,B
+959,35,35,surface,,answerable,semantic,  rhythm  drug  that  hurt  the  thyroid ,B
+960,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+961,42,42,surface,,answerable,semantic,Stroke that showed up as dizziness and trouble walking,A
+962,20,20,reworded,,answerable,semantic,"in the discharge notes, When did the ketoacidosis resolve, and what was the gap please",A
+963,41,41,surface,,answerable,semantic,pause the diabetes pill because of imaging dye,B
+964,95,95,reworded,,answerable,abbrev,quick question: CVA SLP swallow re-eval before thin liq,B
+965,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+966,5,5,reworded,,answerable,semantic,"in the discharge notes, person allergic to penicillin with an itchy rash reaction please",B
+967,26,26~negation,near_miss,negation,answerable,semantic,no fall prevention changes to the house,A
+968,128,128,reworded,,unanswerable,plain,looking for: Who had a kidney transplant and needed tacrolimus levels checked please,A
+969,95,95,verbatim,,answerable,abbrev,CVA SLP swallow re-eval before thin liq,B
+970,50,50,reworded,,answerable,keyword,quick question: glargine 22 units,A
+971,137,137~negation,near_miss,negation,unanswerable,plain,Which patient was not intubated in the ICU?,B
+972,137,137,surface,,unanswerable,plain,Which patient was intubated in the ICU.,B
+973,84,84,reworded,,answerable,keyword,"in the discharge notes, vertigo unsteady gait please",A
+974,95,95~opposite,near_miss,opposite,answerable,abbrev,CVA SLP swallow re-eval after thin liq,B
+975,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+976,128,128,reworded,,unanswerable,plain,quick question: Who had a kidney transplant and needed tacrolimus levels checked,A
+977,80,80~negation,near_miss,negation,answerable,keyword,no tiotropium,A
+978,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+979,80,80,reworded,,answerable,keyword,"in the discharge notes, tiotropium please",A
+980,16,16~negation,near_miss,negation,answerable,semantic,no steroid burst length for the emphysema exacerbation,A
+981,95,95,reworded,,answerable,abbrev,looking for: CVA SLP swallow re-eval before thin liq please,B
+982,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+983,62,62,reworded,,answerable,keyword,looking for: anion gap 11 please,A
+984,17,17,verbatim,,answerable,semantic,When did the COPD patient stop smoking cigarettes?,B
+985,140,140,reworded,,unanswerable,plain,can you check Who had a colonoscopy during the hospital stay,A
+986,29,29,surface,,answerable,semantic,Pneumonia after travel on a ship,B
+987,118,118,reworded,,answerable,abbrev,looking for: CVA 30d event monitor r/o AF please,A
+988,64,64,verbatim,,answerable,keyword,tenecteplase,A
+989,95,95,reworded,,answerable,abbrev,"in the discharge notes, CVA SLP swallow re-eval before thin liq please",B
+990,95,95,reworded,,answerable,abbrev,looking for: CVA SLP swallow re-eval before thin liq,B
+991,118,118,verbatim,,answerable,abbrev,CVA 30d event monitor r/o AF,A
+992,71,71,verbatim,,answerable,keyword,cruise Bahamas,B
+993,76,76~number,near_miss,number,answerable,keyword,60 day heart rhythm monitor,A
+994,95,95,reworded,,answerable,abbrev,quick question: CVA SLP swallow re-eval before thin liq,B
+995,137,137,verbatim,,unanswerable,plain,Which patient was intubated in the ICU?,B
+996,47,47,reworded,,answerable,keyword,can you check penicillin hives,B
+997,71,71,verbatim,,answerable,keyword,cruise Bahamas,B
+998,15,15,verbatim,,answerable,semantic,weight gain threshold that should trigger a call to the heart clinic,B
+999,113,113,verbatim,,answerable,abbrev,PNA hx cruise travel,B
