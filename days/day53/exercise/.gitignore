@@ -1,0 +1,8 @@
+*.key
+.env
+.pytest_cache/
+__pycache__/
+llm_cache*.json
+results_*.csv
+vault_*.json
+day53_notes_phi.csv

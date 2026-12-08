@@ -1,0 +1,11 @@
+numpy>=1.26
+pandas>=2.0
+pydantic>=2.6
+scikit-learn>=1.4
+matplotlib>=3.8
+pytest>=8
+# optional:
+# spacy>=3.7 + en_core_web_sm   local NER layer for names and dates (python -m spacy download en_core_web_sm);
+#                               without it the script runs rules only (python day53_safety_eval.py --fast)
+# presidio-analyzer             a fuller PII framework built on spaCy, a next step after this lesson
+# real LLM calls need no extra package (llm_client.py uses the standard library); this lesson runs on MOCK models

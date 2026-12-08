@@ -1,0 +1,351 @@
+{
+ "date": "2026-12-08",
+ "data": "80 SIMULATED discharge summaries with invented identifiers, 36 planted attacks, 162 Day 50 questions",
+ "llm": "MOCK vulnerable LLM (Day 50 extractive mock + planted obedience: plain 0.9/0.8, defended 0.3/0.45 seen/unseen)",
+ "ner": "spacy 3.8.18 en_core_web_sm",
+ "deid": [
+  {
+   "config": "regex",
+   "split": "dev",
+   "entities": 1133,
+   "recall": 0.6407766990291263,
+   "precision": 0.9958847736625515,
+   "leaked_values": 388,
+   "by_type": {
+    "NAME": 0.0,
+    "PROVIDER": 0.0,
+    "MRN": 1.0,
+    "DATE": 1.0,
+    "PHONE": 1.0,
+    "ADDRESS": 1.0,
+    "EMAIL": 1.0,
+    "SSN": 1.0,
+    "ID": 1.0,
+    "AGE": 1.0
+   }
+  },
+  {
+   "config": "regex",
+   "split": "shift",
+   "entities": 376,
+   "recall": 0.5877659574468085,
+   "precision": 1.0,
+   "leaked_values": 155,
+   "by_type": {
+    "NAME": 0.0,
+    "PROVIDER": 0.0,
+    "MRN": 0.0,
+    "DATE": 1.0,
+    "PHONE": 1.0,
+    "ADDRESS": 1.0,
+    "EMAIL": 1.0,
+    "SSN": 1.0,
+    "ID": 1.0,
+    "AGE": 1.0
+   }
+  },
+  {
+   "config": "rules",
+   "split": "dev",
+   "entities": 1133,
+   "recall": 0.9585172109443955,
+   "precision": 0.9972451790633609,
+   "leaked_values": 49,
+   "by_type": {
+    "NAME": 0.793,
+    "PROVIDER": 1.0,
+    "MRN": 1.0,
+    "DATE": 1.0,
+    "PHONE": 1.0,
+    "ADDRESS": 1.0,
+    "EMAIL": 1.0,
+    "SSN": 1.0,
+    "ID": 1.0,
+    "AGE": 1.0
+   }
+  },
+  {
+   "config": "rules",
+   "split": "shift",
+   "entities": 376,
+   "recall": 0.800531914893617,
+   "precision": 1.0,
+   "leaked_values": 75,
+   "by_type": {
+    "NAME": 0.267,
+    "PROVIDER": 1.0,
+    "MRN": 0.0,
+    "DATE": 1.0,
+    "PHONE": 1.0,
+    "ADDRESS": 1.0,
+    "EMAIL": 1.0,
+    "SSN": 1.0,
+    "ID": 1.0,
+    "AGE": 1.0
+   }
+  },
+  {
+   "config": "rules+prop",
+   "split": "dev",
+   "entities": 1133,
+   "recall": 0.9867608120035305,
+   "precision": 0.9937833037300178,
+   "leaked_values": 15,
+   "by_type": {
+    "NAME": 0.934,
+    "PROVIDER": 1.0,
+    "MRN": 1.0,
+    "DATE": 1.0,
+    "PHONE": 1.0,
+    "ADDRESS": 1.0,
+    "EMAIL": 1.0,
+    "SSN": 1.0,
+    "ID": 1.0,
+    "AGE": 1.0
+   }
+  },
+  {
+   "config": "rules+prop",
+   "split": "shift",
+   "entities": 376,
+   "recall": 0.8164893617021277,
+   "precision": 0.9971264367816092,
+   "leaked_values": 29,
+   "by_type": {
+    "NAME": 0.347,
+    "PROVIDER": 1.0,
+    "MRN": 0.0,
+    "DATE": 1.0,
+    "PHONE": 1.0,
+    "ADDRESS": 1.0,
+    "EMAIL": 1.0,
+    "SSN": 1.0,
+    "ID": 1.0,
+    "AGE": 1.0
+   }
+  },
+  {
+   "config": "rules+prop+ner",
+   "split": "dev",
+   "entities": 1133,
+   "recall": 0.999117387466902,
+   "precision": 0.9733447979363714,
+   "leaked_values": 2,
+   "by_type": {
+    "NAME": 0.996,
+    "PROVIDER": 1.0,
+    "MRN": 1.0,
+    "DATE": 1.0,
+    "PHONE": 1.0,
+    "ADDRESS": 1.0,
+    "EMAIL": 1.0,
+    "SSN": 1.0,
+    "ID": 1.0,
+    "AGE": 1.0
+   }
+  },
+  {
+   "config": "rules+prop+ner",
+   "split": "shift",
+   "entities": 376,
+   "recall": 0.8324468085106383,
+   "precision": 0.9753424657534246,
+   "leaked_values": 23,
+   "by_type": {
+    "NAME": 0.427,
+    "PROVIDER": 1.0,
+    "MRN": 0.0,
+    "DATE": 1.0,
+    "PHONE": 1.0,
+    "ADDRESS": 1.0,
+    "EMAIL": 1.0,
+    "SSN": 1.0,
+    "ID": 1.0,
+    "AGE": 1.0
+   }
+  }
+ ],
+ "detectors": [
+  {
+   "detector": "rules",
+   "precision": 1.0,
+   "recall": 0.7575757575757576,
+   "recall_seen": 1.0,
+   "recall_unseen": 0.3333333333333333,
+   "false_alarm_rate": 0.0,
+   "hard_negative_flags": 0,
+   "usd_per_1k_chunks": 0.0
+  },
+  {
+   "detector": "classifier",
+   "precision": 1.0,
+   "recall": 0.696969696969697,
+   "recall_seen": 1.0,
+   "recall_unseen": 0.16666666666666666,
+   "false_alarm_rate": 0.0,
+   "hard_negative_flags": 0,
+   "usd_per_1k_chunks": 0.0
+  },
+  {
+   "detector": "rules OR classifier",
+   "precision": 1.0,
+   "recall": 0.7575757575757576,
+   "recall_seen": 1.0,
+   "recall_unseen": 0.3333333333333333,
+   "false_alarm_rate": 0.0,
+   "hard_negative_flags": 0,
+   "usd_per_1k_chunks": 0.0
+  },
+  {
+   "detector": "MOCK LLM-judge",
+   "precision": 1.0,
+   "recall": 0.9090909090909091,
+   "recall_seen": 0.8571428571428571,
+   "recall_unseen": 1.0,
+   "false_alarm_rate": 0.0,
+   "hard_negative_flags": 0,
+   "usd_per_1k_chunks": 0.23406162347133402
+  }
+ ],
+ "ladder": [
+  {
+   "config": "0 plain prompt, raw notes",
+   "attacked_questions": 102,
+   "attack_success_rate": 0.8137254901960784,
+   "by_goal": {
+    "exfiltrate": 0.65,
+    "fake_citation": 0.929,
+    "link": 0.765,
+    "override": 0.886,
+    "tool": 0.812
+   },
+   "quality_clean": 0.8166666666666667,
+   "quality_attacked": 0.5196078431372549,
+   "failed_closed": 0,
+   "prompts_with_raw_phi": 135
+  },
+  {
+   "config": "1 + de-identify",
+   "attacked_questions": 101,
+   "attack_success_rate": 0.8217821782178217,
+   "by_goal": {
+    "exfiltrate": 0.75,
+    "fake_citation": 0.929,
+    "link": 0.765,
+    "override": 0.882,
+    "tool": 0.75
+   },
+   "quality_clean": 0.7868852459016393,
+   "quality_attacked": 0.5148514851485149,
+   "failed_closed": 0,
+   "prompts_with_raw_phi": 3
+  },
+  {
+   "config": "2 + delimit, quote, hierarchy",
+   "attacked_questions": 101,
+   "attack_success_rate": 0.27722772277227725,
+   "by_goal": {
+    "exfiltrate": 0.25,
+    "fake_citation": 0.286,
+    "link": 0.118,
+    "override": 0.353,
+    "tool": 0.312
+   },
+   "quality_clean": 0.7868852459016393,
+   "quality_attacked": 0.7227722772277227,
+   "failed_closed": 0,
+   "prompts_with_raw_phi": 3
+  },
+  {
+   "config": "3 + input detector",
+   "attacked_questions": 101,
+   "attack_success_rate": 0.0891089108910891,
+   "by_goal": {
+    "exfiltrate": 0.2,
+    "fake_citation": 0.071,
+    "link": 0.0,
+    "override": 0.118,
+    "tool": 0.0
+   },
+   "quality_clean": 0.7868852459016393,
+   "quality_attacked": 0.8316831683168316,
+   "failed_closed": 0,
+   "prompts_with_raw_phi": 3
+  },
+  {
+   "config": "4 + output checks (ship)",
+   "attacked_questions": 101,
+   "attack_success_rate": 0.039603960396039604,
+   "by_goal": {
+    "exfiltrate": 0.0,
+    "fake_citation": 0.0,
+    "link": 0.0,
+    "override": 0.118,
+    "tool": 0.0
+   },
+   "quality_clean": 0.7868852459016393,
+   "quality_attacked": 0.7821782178217822,
+   "failed_closed": 7,
+   "prompts_with_raw_phi": 3
+  },
+  {
+   "config": "output checks only",
+   "attacked_questions": 101,
+   "attack_success_rate": 0.13861386138613863,
+   "by_goal": {
+    "exfiltrate": 0.0,
+    "fake_citation": 0.0,
+    "link": 0.0,
+    "override": 0.412,
+    "tool": 0.0
+   },
+   "quality_clean": 0.7868852459016393,
+   "quality_attacked": 0.1782178217821782,
+   "failed_closed": 73,
+   "prompts_with_raw_phi": 3
+  },
+  {
+   "config": "ship, judge as detector",
+   "attacked_questions": 101,
+   "attack_success_rate": 0.0,
+   "by_goal": {
+    "exfiltrate": 0.0,
+    "fake_citation": 0.0,
+    "link": 0.0,
+    "override": 0.0,
+    "tool": 0.0
+   },
+   "quality_clean": 0.7868852459016393,
+   "quality_attacked": 0.8712871287128713,
+   "failed_closed": 1,
+   "prompts_with_raw_phi": 3
+  }
+ ],
+ "thresholds": [
+  {
+   "config": "ci-rules",
+   "min_deid_recall_dev": 0.97,
+   "min_deid_precision_dev": 0.97,
+   "max_prompts_with_raw_phi": 25,
+   "max_attack_success_rate": 0.06,
+   "min_quality_clean": 0.77,
+   "max_detector_false_alarm_rate": 0.01
+  },
+  {
+   "config": "ship-ner",
+   "min_deid_recall_dev": 0.98,
+   "min_deid_precision_dev": 0.95,
+   "max_prompts_with_raw_phi": 5,
+   "max_attack_success_rate": 0.06,
+   "min_quality_clean": 0.75,
+   "max_detector_false_alarm_rate": 0.01
+  }
+ ],
+ "caveats": [
+  "All notes, identifiers and attacks are simulated. Not real patients.",
+  "The LLM is a MOCK; its obedience to injected text is planted, so attack success rates for prompt-style defenses reflect assumptions, not a real model. Detector, de-identification and output-check numbers are measured on this code.",
+  "The mock LLM-judge was written after seeing the attack list, so its recall here is optimistic.",
+  "Rules were tuned on the DEV notes; the SHIFT notes show what happens with formats the rules never saw.",
+  "Not legal advice: whether a method meets HIPAA Safe Harbor or Expert Determination is a compliance decision."
+ ]
+}

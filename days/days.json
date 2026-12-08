@@ -982,6 +982,39 @@
     "Snowflake Cortex AI_COMPLETE",
     "Clinical notes"
    ]
+  },
+  {
+   "day": 53,
+   "folder": "day53",
+   "title": "LLM safety basics: PHI de-identification before the prompt (regex and name rules, propagation, spaCy NER, consistent pseudonym tokens with a vault, date shifting, re-identification after checks, recall and precision on labeled simulated notes) and indirect prompt injection in retrieved chunks (planted attacks, rules, classifier, mock LLM-judge, delimiting, instruction hierarchy, output checks, attack success rate before and after)",
+   "tags": [
+    "LLM safety",
+    "PHI",
+    "De-identification",
+    "HIPAA Safe Harbor",
+    "Regex",
+    "Named entity recognition",
+    "spaCy",
+    "Pseudonymization",
+    "Date shifting",
+    "Re-identification",
+    "Prompt injection",
+    "Indirect prompt injection",
+    "Instruction hierarchy",
+    "Delimiting",
+    "Output validation",
+    "Classifier",
+    "scikit-learn",
+    "LLM-as-judge",
+    "Attack success rate",
+    "Pydantic",
+    "Mock LLM",
+    "Regression testing",
+    "pytest",
+    "Snowflake masking policy",
+    "Snowflake AI_REDACT",
+    "Clinical notes"
+   ]
   }
  ]
 }
