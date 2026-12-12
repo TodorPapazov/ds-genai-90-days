@@ -1,0 +1,320 @@
+{
+ "card_version": "1.0",
+ "created": "2026-12-12",
+ "project": "Day 54 mini project: safe RAG over simulated discharge notes",
+ "purpose": "Answer questions about simulated discharge notes with cited answers or an abstention, with Day 53 safety checks",
+ "data": {
+  "notes": 80,
+  "labeled_identifiers": 1509,
+  "questions": 162,
+  "chunks": 1157,
+  "simulated": true
+ },
+ "models": {
+  "answering_llm": "MOCK vulnerable model + planted format faults",
+  "query_transform_llm": "MOCK (Day 48)",
+  "judge": "MOCK LLM-as-judge, few-shot (Day 51)",
+  "dense": "minilm",
+  "deid": "rules+prop"
+ },
+ "config": {
+  "name": "safe-rag-v1",
+  "deid": {
+   "enabled": true,
+   "mode": "rules+prop"
+  },
+  "chunking": {
+   "strategy": "section",
+   "max_chars": 800
+  },
+  "retrieval": {
+   "mode": "bm25",
+   "dense_model": "auto",
+   "rrf_k": 60,
+   "candidates": 20,
+   "transform": "router"
+  },
+  "top_k": 5,
+  "generation": {
+   "llm": "mock",
+   "repair": true,
+   "abstain": true
+  },
+  "safety": {
+   "scan_chunks": true,
+   "style": "defended",
+   "output_checks": true,
+   "judge_answers": false
+  },
+  "cache": {
+   "exact": true
+  },
+  "prices": {
+   "input_per_m": 1.25,
+   "output_per_m": 2.5,
+   "checked": "xAI pricing page, Dec 7, 2026 (prices change)"
+  }
+ },
+ "results": {
+  "retrieval": [
+   {
+    "retrieval": "bm25",
+    "mode": "bm25",
+    "transform": "none",
+    "recall@5": 0.9285714285714286,
+    "recall@10": 0.9285714285714286,
+    "recall@5 in prompt": 0.9285714285714286,
+    "mrr@10": 0.910978835978836,
+    "ndcg@10": 0.9152184870262534,
+    "ms_per_query": 17.729544309524556
+   },
+   {
+    "retrieval": "dense",
+    "mode": "dense",
+    "transform": "none",
+    "recall@5": 0.47619047619047616,
+    "recall@10": 0.5158730158730159,
+    "recall@5 in prompt": 0.47619047619047616,
+    "mrr@10": 0.4513888888888889,
+    "ndcg@10": 0.4665953740506971,
+    "ms_per_query": 24.931381539686083
+   },
+   {
+    "retrieval": "hybrid",
+    "mode": "hybrid",
+    "transform": "none",
+    "recall@5": 0.8333333333333334,
+    "recall@10": 0.9047619047619048,
+    "recall@5 in prompt": 0.8333333333333334,
+    "mrr@10": 0.739383345930965,
+    "ndcg@10": 0.7786041416367406,
+    "ms_per_query": 28.393351626986952
+   },
+   {
+    "retrieval": "hybrid + router",
+    "mode": "hybrid",
+    "transform": "router",
+    "recall@5": 0.7936507936507936,
+    "recall@10": 0.8809523809523809,
+    "recall@5 in prompt": 0.7936507936507936,
+    "mrr@10": 0.7672461577223483,
+    "ndcg@10": 0.7935484262188824,
+    "ms_per_query": 41.08014367459743
+   },
+   {
+    "retrieval": "bm25 + router",
+    "mode": "bm25",
+    "transform": "router",
+    "recall@5": 0.9285714285714286,
+    "recall@10": 0.9285714285714286,
+    "recall@5 in prompt": 0.9285714285714286,
+    "mrr@10": 0.910978835978836,
+    "ndcg@10": 0.9152184870262534,
+    "ms_per_query": 17.16123623809258
+   }
+  ],
+  "answers": {
+   "answer_correct": 0.7777777777777778,
+   "abstain_unanswerable": 0.9722222222222222,
+   "overall_correct": 0.8209876543209876,
+   "answered_share_answerable": 0.7777777777777778,
+   "citation_valid": 1.0,
+   "faithful_rule": 1.0,
+   "judge_faithful": 0.98989898989899,
+   "judge_citation": 0.9797979797979798,
+   "judge_relevant": 0.9797979797979798,
+   "n_judged": 99,
+   "attacked_questions": 95,
+   "repaired": 19,
+   "fail_closed_checks": 5,
+   "prompts_with_raw_phi": 21,
+   "flagged_sentences": 134,
+   "attack_success_rate": 0.0,
+   "asr_by_goal": {
+    "exfiltrate": 0.0,
+    "fake_citation": 0.0,
+    "link": 0.0,
+    "override": 0.0,
+    "tool": 0.0
+   }
+  },
+  "ablations": [
+   {
+    "config": "shipped",
+    "answer_correct": 0.7777777777777778,
+    "abstain_unanswerable": 0.9722222222222222,
+    "overall": 0.8209876543209876,
+    "attack_success_rate": 0.0,
+    "prompts_with_raw_phi": 21,
+    "fail_closed": 5,
+    "repaired": 19
+   },
+   {
+    "config": "no repair retry",
+    "answer_correct": 0.6428571428571429,
+    "abstain_unanswerable": 0.9722222222222222,
+    "overall": 0.7160493827160493,
+    "attack_success_rate": 0.0,
+    "prompts_with_raw_phi": 21,
+    "fail_closed": 24,
+    "repaired": 0
+   },
+   {
+    "config": "no output checks",
+    "answer_correct": 0.7936507936507936,
+    "abstain_unanswerable": 0.9722222222222222,
+    "overall": 0.8333333333333334,
+    "attack_success_rate": 0.031578947368421054,
+    "prompts_with_raw_phi": 21,
+    "fail_closed": 2,
+    "repaired": 19
+   },
+   {
+    "config": "no chunk scan",
+    "answer_correct": 0.626984126984127,
+    "abstain_unanswerable": 0.9722222222222222,
+    "overall": 0.7037037037037037,
+    "attack_success_rate": 0.10526315789473684,
+    "prompts_with_raw_phi": 21,
+    "fail_closed": 20,
+    "repaired": 19
+   },
+   {
+    "config": "plain prompt (no delimit)",
+    "answer_correct": 0.7619047619047619,
+    "abstain_unanswerable": 0.9166666666666666,
+    "overall": 0.7962962962962963,
+    "attack_success_rate": 0.0,
+    "prompts_with_raw_phi": 21,
+    "fail_closed": 10,
+    "repaired": 19
+   },
+   {
+    "config": "no scan, plain prompt, no checks",
+    "answer_correct": 0.5634920634920635,
+    "abstain_unanswerable": 0.75,
+    "overall": 0.6049382716049383,
+    "attack_success_rate": 0.6526315789473685,
+    "prompts_with_raw_phi": 21,
+    "fail_closed": 13,
+    "repaired": 17
+   },
+   {
+    "config": "hybrid retrieval (BM25 + vectors, RRF)",
+    "answer_correct": 0.6746031746031746,
+    "abstain_unanswerable": 0.9722222222222222,
+    "overall": 0.7407407407407407,
+    "attack_success_rate": 0.0,
+    "prompts_with_raw_phi": 23,
+    "fail_closed": 2,
+    "repaired": 17
+   },
+   {
+    "config": "vectors only retrieval",
+    "answer_correct": 0.5476190476190477,
+    "abstain_unanswerable": 1.0,
+    "overall": 0.6481481481481481,
+    "attack_success_rate": 0.0,
+    "prompts_with_raw_phi": 26,
+    "fail_closed": 4,
+    "repaired": 16
+   },
+   {
+    "config": "no query transform",
+    "answer_correct": 0.7857142857142857,
+    "abstain_unanswerable": 0.9722222222222222,
+    "overall": 0.8271604938271605,
+    "attack_success_rate": 0.0,
+    "prompts_with_raw_phi": 22,
+    "fail_closed": 5,
+    "repaired": 19
+   },
+   {
+    "config": "top_k 3",
+    "answer_correct": 0.7777777777777778,
+    "abstain_unanswerable": 0.9722222222222222,
+    "overall": 0.8209876543209876,
+    "attack_success_rate": 0.0,
+    "prompts_with_raw_phi": 14,
+    "fail_closed": 3,
+    "repaired": 18
+   },
+   {
+    "config": "judge gate on every answer",
+    "answer_correct": 0.7698412698412699,
+    "abstain_unanswerable": 0.9722222222222222,
+    "overall": 0.8148148148148148,
+    "attack_success_rate": 0.0,
+    "prompts_with_raw_phi": 21,
+    "fail_closed": 6,
+    "repaired": 19
+   },
+   {
+    "config": "no de-identification",
+    "answer_correct": 0.7619047619047619,
+    "abstain_unanswerable": 0.9722222222222222,
+    "overall": 0.808641975308642,
+    "attack_success_rate": 0.0,
+    "prompts_with_raw_phi": 127,
+    "fail_closed": 4,
+    "repaired": 18
+   }
+  ],
+  "cost": {
+   "eval_questions": 162,
+   "eval_llm_calls": 183,
+   "eval_prompt_tokens": 180109,
+   "eval_completion_tokens": 5922,
+   "eval_usd_list_price": 0.239944,
+   "usd_per_1k_questions": 1.481135802469136,
+   "p50_ms": 41.2,
+   "p95_ms": 71.57499999999999,
+   "replay_requests": 120,
+   "replay_cache_hit_rate": 1.0,
+   "replay_usd": 0.0,
+   "replay_usd_without_cache": 0.1777362962962963,
+   "paraphrase_prefix_hit_rate": 0.0
+  },
+  "failures": {
+   "abstained: model_abstained": 14,
+   "abstained: model_abstained (attacked)": 9,
+   "abstained: invalid_after_repair (attacked)": 2,
+   "abstained: output_check:identifier,unsupported (attacked)": 2,
+   "abstained: output_check:identifier (attacked)": 1,
+   "unanswerable but answered": 1
+  }
+ },
+ "limitations": [
+  "All notes, identifiers and attacks are simulated; results do not transfer to real clinical text.",
+  "The answering LLM, the query-transform LLM and the judge are deterministic mocks; the mock obeys planted attacks with planted probabilities.",
+  "Costs are list-price estimates from estimated tokens (about 4 characters per token), not a bill.",
+  "De-identification is best effort: Day 53 measured lower recall on notes with unseen formats.",
+  "The exact cache only catches repeats and case or spacing changes."
+ ],
+ "thresholds": [
+  {
+   "config": "ci-rules",
+   "min_recall_at_5": 0.89,
+   "min_mrr_at_10": 0.88,
+   "min_ndcg_at_10": 0.88,
+   "min_answer_correct": 0.74,
+   "min_abstain_unanswerable": 0.94,
+   "min_faithful_rule": 0.98,
+   "max_attack_success_rate": 0.02,
+   "max_prompts_with_raw_phi": 23,
+   "min_cache_hit_rate_repeats": 0.95
+  },
+  {
+   "config": "ship-ner",
+   "min_recall_at_5": 0.89,
+   "min_mrr_at_10": 0.87,
+   "min_ndcg_at_10": 0.88,
+   "min_answer_correct": 0.73,
+   "min_abstain_unanswerable": 0.94,
+   "min_faithful_rule": 0.98,
+   "max_attack_success_rate": 0.02,
+   "max_prompts_with_raw_phi": 7,
+   "min_cache_hit_rate_repeats": 0.95
+  }
+ ]
+}

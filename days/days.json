@@ -1015,6 +1015,42 @@
     "Snowflake AI_REDACT",
     "Clinical notes"
    ]
+  },
+  {
+   "day": 54,
+   "folder": "day54",
+   "title": "Mini project: a small, safe question-answering tool (RAG) over simulated discharge notes that closes Days 41-54: de-identification, BM25 / MiniLM / hybrid retrieval with a query router, injection scan, defended prompt, Pydantic-validated cited answers with repair and abstention, output checks before re-identification, exact cache, cost log, evaluation with a MOCK judge, ablations, project card and pytest regression floors",
+   "tags": [
+    "Mini project",
+    "RAG",
+    "Retrieval",
+    "BM25",
+    "Embeddings",
+    "Hybrid search",
+    "RRF",
+    "Query transforms",
+    "Grounded answers",
+    "Citations",
+    "Abstention",
+    "Pydantic",
+    "Structured output",
+    "LLM-as-judge",
+    "Retrieval evaluation",
+    "Ablations",
+    "Cost and latency",
+    "Caching",
+    "PHI",
+    "De-identification",
+    "Prompt injection",
+    "Output validation",
+    "Project card",
+    "Regression testing",
+    "pytest",
+    "Mock LLM",
+    "Snowflake Cortex Search",
+    "Snowflake AI_COMPLETE",
+    "Clinical notes"
+   ]
   }
  ]
 }

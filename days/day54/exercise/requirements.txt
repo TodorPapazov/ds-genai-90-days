@@ -1,0 +1,12 @@
+numpy>=1.26
+pandas>=2.0
+pydantic>=2.6
+scikit-learn>=1.4
+matplotlib>=3.8
+pytest>=8
+# optional:
+# sentence-transformers>=3   MiniLM vectors, only needed for the 'dense' and 'hybrid' retrieval modes
+#                            (without it those modes fall back to a numpy LSA embedder)
+# spacy>=3.7 + en_core_web_sm   local NER layer for de-identification (python -m spacy download en_core_web_sm);
+#                               without it the tool de-identifies with rules + propagation only
+# real LLM calls need no extra package (llm_client.py uses the standard library); this project runs on MOCK models
