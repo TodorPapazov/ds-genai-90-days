@@ -1,0 +1,9 @@
+*.key
+.env
+.pytest_cache/
+__pycache__/
+llm_cache*.json
+cost_log.csv
+vault_*.json
+chunks_deid.csv
+questions.csv

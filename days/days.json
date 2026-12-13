@@ -1051,6 +1051,37 @@
     "Snowflake AI_COMPLETE",
     "Clinical notes"
    ]
+  },
+  {
+   "day": 55,
+   "folder": "day55",
+   "title": "RAG frameworks begin: the Day 54 safe RAG rebuilt in LangChain and LlamaIndex: hand-built pieces mapped to framework abstractions (splitters, embeddings, vector stores, BM25 and hybrid retrievers, prompt templates, chat models, output parsers, LCEL chain, query engine), safety steps as custom components, MOCK LLM adapters, retrieval and answer comparison with the hand-built version, tutorial defaults, framework cost, Snowflake Cortex as the managed alternative",
+   "tags": [
+    "RAG",
+    "LangChain",
+    "LlamaIndex",
+    "RAG frameworks",
+    "LCEL",
+    "Query engine",
+    "Retrieval",
+    "BM25",
+    "Embeddings",
+    "Vector store",
+    "Hybrid search",
+    "RRF",
+    "Prompt templates",
+    "Structured output",
+    "Pydantic",
+    "Retrieval evaluation",
+    "Prompt injection",
+    "De-identification",
+    "PHI",
+    "Mock LLM",
+    "pytest",
+    "Snowflake Cortex Search",
+    "Snowflake AI_COMPLETE",
+    "Clinical notes"
+   ]
   }
  ]
 }

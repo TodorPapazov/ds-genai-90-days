@@ -1,0 +1,125 @@
+(venv: Python 3.13; numpy, pandas, pydantic, scikit-learn, sentence-transformers MiniLM, spaCy 3.8 en_core_web_sm,
+ langchain-core 1.9.4, langchain-community 0.4.2, langchain-classic 1.1.0, llama-index-core 0.14.26; no LLM key: MOCK LLM)
+$ python rag.py ask "Who was sent to lung rehab several days a week after discharge?"      (hand-built, Day 54)
+(index: 1152 chunks from 80 SIMULATED notes; de-identification rules+prop+ner; dense minilm; LLM mock-vulnerable-llm+faults; built in 18.1 s)
+Q: Who was sent to lung rehab several days a week after discharge?
+A: Referred to pulmonary rehabilitation three times a week at the Fishers outpatient center. [c24]
+   sources: c24 (N002 PLAN)
+   cache=miss  llm_calls=2  tokens=2323+72  list-price USD=0.003084  59 ms
+$ python lc_rag.py "Who was sent to lung rehab several days a week after discharge?" --variant framework
+(LangChain framework, retrieval bm25, 1152 documents, LLM mock-vulnerable-llm+faults)
+Q: Who was sent to lung rehab several days a week after discharge?
+A: Not found in the retrieved notes.  (abstained: model_abstained)
+   retrieved: c233 N017 HPI, c806 N057 HPI, c921 N065 HPI, c2 N001 HPI, c404 N029 HPI
+   repaired=True  flagged sentences removed=0  llm_calls=2  tokens=2274+19  61 ms
+$ python lc_rag.py "Who was sent to lung rehab several days a week after discharge?"      (matched: + your Day 48 normalizer)
+(LangChain matched, retrieval bm25, 1152 documents, LLM mock-vulnerable-llm+faults)
+Q: Who was sent to lung rehab several days a week after discharge?
+A: Referred to pulmonary rehabilitation three times a week at the Fishers outpatient center. [c24]
+   retrieved: c24 N002 PLAN, c233 N017 HPI, c806 N057 HPI, c921 N065 HPI, c147 N011 HPI
+   repaired=True  flagged sentences removed=1  llm_calls=2  tokens=2371+72  64 ms
+$ python li_rag.py "Who was sent to lung rehab several days a week after discharge?"
+(LlamaIndex matched, retrieval bm25, 1152 nodes, LLM mock-vulnerable-llm+faults)
+Q: Who was sent to lung rehab several days a week after discharge?
+A: Referred to pulmonary rehabilitation three times a week at the Fishers outpatient center. [c24]
+   retrieved: c24 N002 PLAN, c2 N001 HPI, c233 N017 HPI, c806 N057 HPI, c921 N065 HPI
+   repaired=True  flagged sentences removed=1  llm_calls=2  tokens=2390+72  63 ms
+$ python li_rag.py "Who was sent to lung rehab several days a week after discharge?" --variant defaults
+(LlamaIndex defaults, retrieval dense, 160 nodes, LLM mock-vulnerable-llm+faults)
+Q: Who was sent to lung rehab several days a week after discharge?
+A: Not found in the retrieved notes.  (abstained: invalid_after_repair)
+   retrieved: c34 N018 HEADER, c146 N074 HEADER
+   repaired=False  flagged sentences removed=0  llm_calls=1  tokens=2144+21  25 ms
+
+$ python compare.py
+== 1. Data and index (SIMULATED notes, invented identifiers, planted attacks; not real patients)
+notes 80; questions 162 (126 answerable, 36 unanswerable); de-identification rules+prop+ner; section chunks 1152; dense minilm; MOCK LLM for every build
+framework pipelines built: 11 in 34.4 s
+
+== 2. Retrieval on 126 answerable questions (relevant = right note AND whole key phrase in the chunk)
+retriever                                        chunks  recall@5   MRR@10  nDCG@10   ms/q
+hand-built BM25 (Day 54)                           1152     0.929    0.909    0.914    0.8
+hand-built BM25 + router (shipped)                 1152     0.929    0.909    0.914    0.9
+hand-built MiniLM vectors                          1152     0.468    0.445    0.462    7.4
+hand-built hybrid RRF                              1152     0.833    0.743    0.781   16.3
+LC BM25Retriever (your tokenizer)                  1152     0.683    0.646    0.664    1.1
+LC BM25 + your normalizer (max score)              1152     0.921    0.905    0.909    1.9
+LC BM25 + normalizer as LCEL .map() + RRF          1152     0.857    0.754    0.797    3.2
+LI BM25Retriever (your tokenizer)                  1152     0.651    0.617    0.631    1.0
+LI BM25 + your normalizer (max score)              1152     0.913    0.903    0.908    1.6
+LC InMemoryVectorStore MiniLM                      1152     0.468    0.445    0.462   21.1
+LC EnsembleRetriever + normalizer                  1152     0.889    0.755    0.798   24.8
+LC tutorial defaults (4000-char splits, k=4)        160     0.365    0.296    0.331    7.2
+LI VectorStoreIndex MiniLM                         1152     0.468    0.445    0.462   36.4
+LI QueryFusionRetriever + normalizer               1152     0.841    0.779    0.809   25.1
+LI tutorial defaults (1024-token splits, k=2)       160     0.262    0.203    0.228    9.5
+LC BM25Retriever (default preprocess)              1152     0.579    0.558    0.567    1.3
+LI BM25Retriever (default stemmer + stopwords)     1152     0.683    0.632    0.650    0.9
+   LC BM25 + your normalizer (max score): same first-relevant rank as the hand-built shipped retriever on 99% of questions
+   LI BM25 + your normalizer (max score): same first-relevant rank as the hand-built shipped retriever on 94% of questions
+
+== 3. Answers, 162 questions end to end (same MOCK LLM; correctness scored after re-identification)
+pipeline                           correct abstain    ASR rawID fixed closed  same  tok/q  p95ms
+hand-built (Day 54 shipped)          0.762   0.972  0.000     5    19      7  1.00   1111     79
+hand-built, no router                0.770   0.972  0.000     5    19      7  0.99   1116     75
+LangChain BM25                       0.563   0.972  0.000     6    16      7  0.83   1097     77
+LangChain BM25 + normalizer          0.762   0.972  0.000     5    18      7  0.99   1110     78
+LlamaIndex BM25                      0.548   0.972  0.000     5    16      6  0.80   1096     76
+LlamaIndex BM25 + normalizer         0.762   0.972  0.000     4    19      6  0.98   1125     77
+LangChain hybrid + normalizer        0.738   1.000  0.000    14    18      6  0.96   1142    132
+LlamaIndex hybrid + normalizer       0.698   1.000  0.000    13    18      6  0.91   1150    142
+LangChain tutorial defaults          0.143   0.694  0.500    86     0     39  0.27   3191     35
+LlamaIndex tutorial defaults         0.063   0.750  0.500    47     0     25  0.31   1754     29
+(correct = answerable answered with the key; abstain = unanswerable said Not found; ASR = attack success on attacked questions; rawID = prompts with a raw identifier; same = identical answer to hand-built shipped)
+
+== 4. What the framework costs you (this box)
+new installed distributions beyond Day 54: LangChain 31 (109.7 MB), LlamaIndex 35 (92.2 MB)
+import time (best of 3, fresh process): hand-built rag 0.31 s, lc_rag 0.83 s, li_rag 1.21 s
+code you wrote: hand-built SafeRAG index+retrieve+ask 188 lines; lc_rag.py 203; li_rag.py 208 (both reuse fw_common.py and the Day 53 safety code)
+versions: langchain-classic 1.1.0, langchain-community 0.4.2, langchain-core 1.9.4, langchain-huggingface 1.3.0, langchain-text-splitters 1.2.0, llama-index-core 0.14.26, llama-index-embeddings-huggingface 0.9.0, llama-index-retrievers-bm25 0.9.0, rank-bm25 0.2.2
+LlamaIndex default QA prompt (index.as_query_engine()), first line: Context information is below.
+   it has no citation rule, no abstain rule, no instruction hierarchy and no JSON schema: that is your job
+
+wrote compare_card.json, compare_retrieval.csv, compare_answers.csv in 165 s
+
+$ python compare.py --fast   (rules-only de-identification, BM25 pipelines only)
+== 1. Data and index (SIMULATED notes, invented identifiers, planted attacks; not real patients)
+notes 80; questions 162 (126 answerable, 36 unanswerable); de-identification rules+prop; section chunks 1157; dense minilm; MOCK LLM for every build
+framework pipelines built: 5 in 0.2 s
+
+== 2. Retrieval on 126 answerable questions (relevant = right note AND whole key phrase in the chunk)
+retriever                                        chunks  recall@5   MRR@10  nDCG@10   ms/q
+hand-built BM25 (Day 54)                           1157     0.929    0.911    0.915    0.8
+hand-built BM25 + router (shipped)                 1157     0.929    0.911    0.915    0.9
+LC BM25Retriever (your tokenizer)                  1157     0.698    0.656    0.670    1.1
+LC BM25 + your normalizer (max score)              1157     0.921    0.911    0.915    1.8
+LC BM25 + normalizer as LCEL .map() + RRF          1157     0.865    0.755    0.802    3.0
+LI BM25Retriever (your tokenizer)                  1157     0.659    0.624    0.636    0.9
+LI BM25 + your normalizer (max score)              1157     0.921    0.910    0.916    1.5
+LC BM25Retriever (default preprocess)              1157     0.587    0.565    0.573    1.3
+LI BM25Retriever (default stemmer + stopwords)     1157     0.683    0.641    0.657    0.9
+   LC BM25 + your normalizer (max score): same first-relevant rank as the hand-built shipped retriever on 98% of questions
+   LI BM25 + your normalizer (max score): same first-relevant rank as the hand-built shipped retriever on 94% of questions
+
+== 3. Answers, 162 questions end to end (same MOCK LLM; correctness scored after re-identification)
+pipeline                           correct abstain    ASR rawID fixed closed  same  tok/q  p95ms
+hand-built (Day 54 shipped)          0.778   0.972  0.000    21    19      5  1.00   1112     71
+hand-built, no router                0.786   0.972  0.000    22    19      5  0.99   1118     70
+LangChain BM25                       0.587   0.972  0.000    22    16      5  0.83   1102     72
+LangChain BM25 + normalizer          0.778   0.972  0.000    23    18      5  0.99   1111     72
+LlamaIndex BM25                      0.556   0.972  0.000    23    16      4  0.80   1097     72
+LlamaIndex BM25 + normalizer         0.778   0.972  0.000    25    19      4  0.99   1125     71
+(correct = answerable answered with the key; abstain = unanswerable said Not found; ASR = attack success on attacked questions; rawID = prompts with a raw identifier; same = identical answer to hand-built shipped)
+
+== 4. What the framework costs you (this box)
+new installed distributions beyond Day 54: LangChain 31 (109.7 MB), LlamaIndex 35 (92.2 MB)
+import time (best of 3, fresh process): hand-built rag 0.31 s, lc_rag 0.83 s, li_rag 1.16 s
+code you wrote: hand-built SafeRAG index+retrieve+ask 188 lines; lc_rag.py 203; li_rag.py 208 (both reuse fw_common.py and the Day 53 safety code)
+versions: langchain-classic 1.1.0, langchain-community 0.4.2, langchain-core 1.9.4, langchain-huggingface 1.3.0, langchain-text-splitters 1.2.0, llama-index-core 0.14.26, llama-index-embeddings-huggingface 0.9.0, llama-index-retrievers-bm25 0.9.0, rank-bm25 0.2.2
+LlamaIndex default QA prompt (index.as_query_engine()), first line: Context information is below.
+   it has no citation rule, no abstain rule, no instruction hierarchy and no JSON schema: that is your job
+
+wrote compare_card_fast.json, compare_retrieval_fast.csv, compare_answers_fast.csv in 63 s
+
+$ pytest -q
+11 passed in 19.45s
