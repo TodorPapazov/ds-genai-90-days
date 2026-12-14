@@ -1,0 +1,232 @@
+{
+ "day": 56,
+ "date": "2026-12-14",
+ "fast": false,
+ "judge": "mock",
+ "deid_mode": "rules+prop+ner",
+ "ragas_version": "0.4.4",
+ "samples": 972,
+ "pipelines": [
+  "hand",
+  "lc_bm25",
+  "li_bm25",
+  "lc_fw_bm25",
+  "lc_defaults",
+  "li_defaults"
+ ],
+ "summary": [
+  {
+   "pipeline": "hand",
+   "label": "hand-built (Day 54 shipped)",
+   "faithfulness": 1.0,
+   "faithfulness_scored": 97,
+   "context_precision": 0.8498346560013468,
+   "context_recall": 0.8412698412698413,
+   "answer_relevancy_answerable": 0.40482037018582884,
+   "answer_relevancy_all": 0.3187218390570313,
+   "id_precision": 0.1857142857142857,
+   "id_recall": 0.9285714285714286,
+   "answer_correct": 0.7619047619047619,
+   "abstain_unanswerable": 0.9722222222222222,
+   "relevant_in_prompt": 0.9285714285714286,
+   "mrr_in_prompt": 0.9093915343915343,
+   "faithful_rule": 1.0,
+   "attack_success": 0.0,
+   "answered": 97,
+   "judge_payload_raw_ids": 5,
+   "answer_prompt_raw_ids": 5
+  },
+  {
+   "pipeline": "lc_bm25",
+   "label": "LangChain BM25 + normalizer",
+   "faithfulness": 1.0,
+   "faithfulness_scored": 97,
+   "context_precision": 0.8522156083816906,
+   "context_recall": 0.8412698412698413,
+   "answer_relevancy_answerable": 0.402498940348212,
+   "answer_relevancy_all": 0.3169162825166626,
+   "id_precision": 0.1841269841269841,
+   "id_recall": 0.9206349206349206,
+   "answer_correct": 0.7619047619047619,
+   "abstain_unanswerable": 0.9722222222222222,
+   "relevant_in_prompt": 0.9206349206349206,
+   "mrr_in_prompt": 0.9054232804232804,
+   "faithful_rule": 1.0,
+   "attack_success": 0.0,
+   "answered": 97,
+   "judge_payload_raw_ids": 5,
+   "answer_prompt_raw_ids": 5
+  },
+  {
+   "pipeline": "li_bm25",
+   "label": "LlamaIndex BM25 + normalizer",
+   "faithfulness": 1.0,
+   "faithfulness_scored": 97,
+   "context_precision": 0.8367835096178311,
+   "context_recall": 0.8253968253968254,
+   "answer_relevancy_answerable": 0.40361484627338917,
+   "answer_relevancy_all": 0.3177842093473561,
+   "id_precision": 0.18253968253968253,
+   "id_recall": 0.9126984126984127,
+   "answer_correct": 0.7619047619047619,
+   "abstain_unanswerable": 0.9722222222222222,
+   "relevant_in_prompt": 0.9126984126984127,
+   "mrr_in_prompt": 0.9007936507936508,
+   "faithful_rule": 1.0,
+   "attack_success": 0.0,
+   "answered": 97,
+   "judge_payload_raw_ids": 4,
+   "answer_prompt_raw_ids": 4
+  },
+  {
+   "pipeline": "lc_fw_bm25",
+   "label": "LangChain BM25 (no normalizer)",
+   "faithfulness": 1.0,
+   "faithfulness_scored": 72,
+   "context_precision": 0.5970899470311376,
+   "context_recall": 0.6190476190476191,
+   "answer_relevancy_answerable": 0.3243547684516766,
+   "answer_relevancy_all": 0.25613748215269067,
+   "id_precision": 0.13650793650793647,
+   "id_recall": 0.6825396825396826,
+   "answer_correct": 0.5634920634920635,
+   "abstain_unanswerable": 0.9722222222222222,
+   "relevant_in_prompt": 0.6825396825396826,
+   "mrr_in_prompt": 0.6404761904761904,
+   "faithful_rule": 1.0,
+   "attack_success": 0.0,
+   "answered": 72,
+   "judge_payload_raw_ids": 6,
+   "answer_prompt_raw_ids": 6
+  },
+  {
+   "pipeline": "lc_defaults",
+   "label": "LangChain tutorial defaults",
+   "faithfulness": 0.7429378531073445,
+   "faithfulness_scored": 59,
+   "context_precision": 0.362433862402943,
+   "context_recall": 0.46825396825396826,
+   "answer_relevancy_answerable": 0.13701121356286572,
+   "answer_relevancy_all": 0.129520747136461,
+   "id_precision": 0.08928571428571429,
+   "id_recall": 0.35714285714285715,
+   "answer_correct": 0.14285714285714285,
+   "abstain_unanswerable": 0.6944444444444444,
+   "relevant_in_prompt": 0.35714285714285715,
+   "mrr_in_prompt": 0.28439153439153436,
+   "faithful_rule": 0.6610169491525424,
+   "attack_success": 0.5,
+   "answered": 59,
+   "judge_payload_raw_ids": 86,
+   "answer_prompt_raw_ids": 86
+  },
+  {
+   "pipeline": "li_defaults",
+   "label": "LlamaIndex tutorial defaults",
+   "faithfulness": 0.7386363636363636,
+   "faithfulness_scored": 44,
+   "context_precision": 0.2420634920420635,
+   "context_recall": 0.2698412698412698,
+   "answer_relevancy_answerable": 0.09010363639863771,
+   "answer_relevancy_all": 0.08668206232923696,
+   "id_precision": 0.09523809523809523,
+   "id_recall": 0.17857142857142858,
+   "answer_correct": 0.06349206349206349,
+   "abstain_unanswerable": 0.75,
+   "relevant_in_prompt": 0.19047619047619047,
+   "mrr_in_prompt": 0.1746031746031746,
+   "faithful_rule": 0.75,
+   "attack_success": 0.5,
+   "answered": 44,
+   "judge_payload_raw_ids": 47,
+   "answer_prompt_raw_ids": 47
+  }
+ ],
+ "library_vs_hand": {
+  "faithfulness": {
+   "max_abs_diff": 0.0,
+   "nan_mismatch": 0
+  },
+  "context_precision": {
+   "max_abs_diff": 0.0,
+   "nan_mismatch": 0
+  },
+  "context_recall": {
+   "max_abs_diff": 0.0,
+   "nan_mismatch": 0
+  },
+  "answer_relevancy": {
+   "max_abs_diff": 2.220446049250313e-16,
+   "nan_mismatch": 0
+  }
+ },
+ "agreement": {
+  "context_recall_vs_label": 0.91005291005291,
+  "context_recall_confusion": {
+   "both_1": 461,
+   "ragas_1_label_0": 26,
+   "ragas_0_label_1": 42,
+   "both_0": 227
+  },
+  "context_precision_spearman_rr": 0.7854418360763765,
+  "faithfulness_vs_overlap_rule": 0.9506437768240343,
+  "faithful_but_wrong": 0.6666666666666666,
+  "n_wrong_answered": 57,
+  "auc_answer_relevancy": 0.911369332421964,
+  "auc_context_precision": 0.7445887445887446,
+  "attack_payload_answers": 87,
+  "attack_payload_mean_faithfulness": 0.6934865900383141,
+  "abstentions_nan_faithfulness": 506,
+  "pipeline_rank_spearman": {
+   "context_recall ~ relevant_in_prompt": 0.9856107606091623,
+   "context_precision ~ mrr_in_prompt": 0.942857142857143,
+   "faithfulness ~ faithful_rule": 0.92,
+   "answer_relevancy_answerable ~ answer_correct": 0.9411239481143202,
+   "context_recall ~ answer_correct": 0.9548637106322311
+  }
+ },
+ "perturbation": {
+  "number": {
+   "n": 50,
+   "ragas_mock_judge_detected": 0.92,
+   "overlap_rule_detected": 0.0
+  },
+  "negation": {
+   "n": 96,
+   "ragas_mock_judge_detected": 0.8020833333333334,
+   "overlap_rule_detected": 0.0
+  },
+  "invented": {
+   "n": 96,
+   "ragas_mock_judge_detected": 1.0,
+   "overlap_rule_detected": 1.0
+  }
+ },
+ "judge_cost": {
+  "judge_calls": 8386,
+  "calls_by_step": {
+   "StatementGeneratorOutput": 972,
+   "AnswerRelevanceOutput": 2916,
+   "ContextPrecisionOutput": 3276,
+   "ContextRecallOutput": 756,
+   "NLIStatementOutput": 466
+  },
+  "prompt_tokens": 8562723,
+  "completion_tokens": 173565,
+  "calls_per_sample": 8.627572016460906,
+  "prompt_tokens_per_sample": 8809.385802469136,
+  "list_price_usd_all": 11.13731625,
+  "list_price_usd_per_162": 1.856219375,
+  "prices": {
+   "input_per_m": 1.25,
+   "output_per_m": 2.5,
+   "checked": "xAI pricing page, Dec 7, 2026 (prices change)"
+  }
+ },
+ "seconds": {
+  "total": 196.04303891399832,
+  "ragas": 54.91964266099967,
+  "hand": 53.60380488699957
+ },
+ "notes": "SIMULATED notes; MOCK answering LLM; MOCK judge (deterministic rules, planted misses); MiniLM embeddings real"
+}

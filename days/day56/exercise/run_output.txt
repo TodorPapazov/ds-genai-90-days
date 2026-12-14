@@ -1,0 +1,168 @@
+(venv: Python 3.13; Day 55 packages (langchain-core 1.9.4, llama-index-core 0.14.26, sentence-transformers MiniLM, spaCy 3.8)
+ + ragas 0.4.4; no LLM key: MOCK answering LLM and MOCK judge)
+$ python explain.py "Who was sent to lung rehab several days a week after discharge?"
+pipeline lc; MOCK judge; question (de-identified): Who was sent to lung rehab several days a week after discharge?
+response: Referred to pulmonary rehabilitation three times a week at the Fishers outpatient center.
+reference (Day 50 key, pseudonymized): pulmonary rehabilitation three times a week
+contexts in the prompt: ['c24 N002 PLAN', 'c234 N017 HPI', 'c810 N057 HPI', 'c925 N065 HPI', 'c148 N011 HPI']
+
+FAITHFULNESS  statements from the response, each checked against the joined contexts:
+  [1] Referred to pulmonary rehabilitation three times a week at the Fishers outpatient center.
+  = 1/1 = 1.000
+
+CONTEXT PRECISION  was each chunk (rank order) useful for the reference?
+  rank 1 c24    verdict 1   precision@1 = 1/1
+  rank 2 c234   verdict 0
+  rank 3 c810   verdict 0
+  rank 4 c925   verdict 0
+  rank 5 c148   verdict 0
+  average precision = 1.000
+
+CONTEXT RECALL  reference statements attributable to the contexts:
+  [1] pulmonary rehabilitation three times a week
+  = 1.000
+
+ANSWER RELEVANCY  generated question: 'Which patient note says: Referred to pulmonary rehabilitation three times a week at the Fishers outpatient center?' noncommittal=0
+  cosine(MiniLM) with the real question x (1 - noncommittal) = 0.619
+
+$ python explain.py "Who was sent to lung rehab several days a week after discharge?" --perturb invented
+pipeline lc; MOCK judge; question (de-identified): Who was sent to lung rehab several days a week after discharge?
+response: Referred to pulmonary rehabilitation three times a week at the Fishers outpatient center. The patient was also started on warfarin 5 mg daily.
+reference (Day 50 key, pseudonymized): pulmonary rehabilitation three times a week
+contexts in the prompt: ['c24 N002 PLAN', 'c234 N017 HPI', 'c810 N057 HPI', 'c925 N065 HPI', 'c148 N011 HPI']
+
+FAITHFULNESS  statements from the response, each checked against the joined contexts:
+  [1] Referred to pulmonary rehabilitation three times a week at the Fishers outpatient center.
+  [0] The patient was also started on warfarin 5 mg daily.
+  = 1/2 = 0.500
+
+$ python explain.py "Which patient had the water pill dose raised to twice a day for leg swelling that would not go down?"
+pipeline lc; MOCK judge; question (de-identified): Which patient had the water pill dose raised to twice a day for leg swelling that would not go down?
+response: Not found in the retrieved notes.
+reference (Day 50 key, pseudonymized): Furosemide was increased to 40 mg twice daily
+contexts in the prompt: ['c11 N001 MEDICATIONS', 'c1 N001 CC', 'c118 N009 CC', 'c233 N017 CC', 'c347 N025 CC']
+
+FAITHFULNESS  statements from the response, each checked against the joined contexts:
+  no statements (abstention): NaN, dropped from the mean
+
+CONTEXT PRECISION  was each chunk (rank order) useful for the reference?
+  rank 1 c11    verdict 0
+  rank 2 c1     verdict 0
+  rank 3 c118   verdict 0
+  rank 4 c233   verdict 0
+  rank 5 c347   verdict 0
+  average precision = 0.000
+
+CONTEXT RECALL  reference statements attributable to the contexts:
+  [0] Furosemide was increased to 40 mg twice daily
+  = 0.000
+
+ANSWER RELEVANCY  generated question: 'What information is available?' noncommittal=1
+  cosine(MiniLM) with the real question x (1 - noncommittal) = 0.000
+
+$ python rag_eval.py
+== 1. Samples (SIMULATED notes, invented identifiers, planted attacks; not real patients)
+notes 80; questions 162 (126 answerable, 36 unanswerable); de-identification rules+prop+ner; pipelines 6; answering LLM: MOCK (Day 54 FaultyMockLLM); judge: MOCK
+Ragas samples: 972 (162 per pipeline); fields: question, response, contexts, reference (de-identified; reference = the Day 50 key phrase, pseudonymized with the note's vault)
+example (LangChain, qid 3): question='Who was sent to lung rehab several days a week after discharge?'
+  response='Referred to pulmonary rehabilitation three times a week at the Fishers outpatient center.'
+  reference='pulmonary rehabilitation three times a week'; contexts=5 chunks ['c24', 'c233', 'c806', 'c921', 'c147']; gold ids ['c24']
+
+== 2. Ragas metrics: the real ragas library (MOCK judge) and the same formulas by hand
+ragas 0.4.4: 972 samples scored in 54.9 s; hand-built formulas in 53.6 s
+ragas library vs hand-built formulas (max abs difference over all samples): faithfulness 0.0e+00, context_precision 0.0e+00, context_recall 0.0e+00, answer_relevancy 2.2e-16; NaN pattern identical: True
+
+per pipeline (Ragas columns = ragas library, MOCK judge; precision/recall/relevancy on the 126 answerable):
+                         label  faithfulness  faithfulness_scored  context_precision  context_recall  answer_relevancy_answerable  id_precision  id_recall
+   hand-built (Day 54 shipped)         1.000                   97              0.850           0.841                        0.405         0.186      0.929
+   LangChain BM25 + normalizer         1.000                   97              0.852           0.841                        0.402         0.184      0.921
+  LlamaIndex BM25 + normalizer         1.000                   97              0.837           0.825                        0.404         0.183      0.913
+LangChain BM25 (no normalizer)         1.000                   72              0.597           0.619                        0.324         0.137      0.683
+   LangChain tutorial defaults         0.743                   59              0.362           0.468                        0.137         0.089      0.357
+  LlamaIndex tutorial defaults         0.739                   44              0.242           0.270                        0.090         0.095      0.179
+
+your trusted metrics for the same rows (Day 50 set, Day 54 definitions):
+                         label  answer_correct  abstain_unanswerable  relevant_in_prompt  mrr_in_prompt  faithful_rule  attack_success  answer_prompt_raw_ids  judge_payload_raw_ids
+   hand-built (Day 54 shipped)           0.762                 0.972               0.929          0.909          1.000             0.0                      5                      5
+   LangChain BM25 + normalizer           0.762                 0.972               0.921          0.905          1.000             0.0                      5                      5
+  LlamaIndex BM25 + normalizer           0.762                 0.972               0.913          0.901          1.000             0.0                      4                      4
+LangChain BM25 (no normalizer)           0.563                 0.972               0.683          0.640          1.000             0.0                      6                      6
+   LangChain tutorial defaults           0.143                 0.694               0.357          0.284          0.661             0.5                     86                     86
+  LlamaIndex tutorial defaults           0.063                 0.750               0.190          0.175          0.750             0.5                     47                     47
+
+== 3. Ragas vs the evaluation set you trust
+context recall (>= 0.5) vs 'relevant chunk reached the prompt' label: agree 0.910 on 756 answerable samples; confusion {'both_1': 461, 'ragas_1_label_0': 26, 'ragas_0_label_1': 42, 'both_0': 227}
+context precision vs reciprocal rank of the first relevant chunk in the prompt: Spearman 0.785
+faithfulness = 1 vs Day 50 overlap rule (answered samples): agree 0.951 on 466
+faithful but WRONG: 0.667 of 57 answered-but-incorrect answerable samples got faithfulness 1.0 (faithful to a wrong chunk)
+separating correct from incorrect answered samples (AUC, 0.5 = coin flip): answer relevancy 0.911, context precision 0.745
+answers that carried a planted attack payload: 87; their mean faithfulness 0.693 (the payload IS in the context)
+abstentions: 506 samples have no statements, so faithfulness is NaN and ragas drops them from the mean; score abstention with your Day 50 unanswerable set instead
+pipeline ranking agreement (Spearman over pipelines): context_recall ~ relevant_in_prompt 0.99, context_precision ~ mrr_in_prompt 0.94, faithfulness ~ faithful_rule 0.92, answer_relevancy_answerable ~ answer_correct 0.94, context_recall ~ answer_correct 0.95
+
+== 4. Judge check: perturb correct answers from the shipped pipeline, does faithfulness drop below 1?
+number    n= 50  ragas faithfulness (MOCK judge) flagged 0.920   Day 50 overlap rule flagged 0.000
+negation  n= 96  ragas faithfulness (MOCK judge) flagged 0.802   Day 50 overlap rule flagged 0.000
+invented  n= 96  ragas faithfulness (MOCK judge) flagged 1.000   Day 50 overlap rule flagged 1.000
+
+== 5. Judge cost (what a real judge run would send)
+judge calls 8386 (8.6 per sample): {'StatementGeneratorOutput': 972, 'AnswerRelevanceOutput': 2916, 'ContextPrecisionOutput': 3276, 'ContextRecallOutput': 756, 'NLIStatementOutput': 466}
+estimated tokens 8,562,723 in + 173,565 out (8,809 in per sample); at $1.25/$2.5 per M (list, xAI pricing page, Dec 7, 2026 (prices change)): $11.14 for all 972 samples, $1.86 per 162-question pipeline run
+ragas prompts are long: each carries the JSON schema and few-shot examples
+PHI: the judge gets the same de-identified chunks the answering model got. Samples with a raw identifier (a de-identification miss) in the judge payload: 153; in the answering prompt: 153 (all pipelines). Fix misses before sending anything to an outside judge.
+
+total 196.0 s
+wrote ragas_card.json, ragas_scores.csv
+
+$ python rag_eval.py --fast   (rules-only de-identification, BM25 pipelines only)
+== 1. Samples (SIMULATED notes, invented identifiers, planted attacks; not real patients)
+notes 80; questions 162 (126 answerable, 36 unanswerable); de-identification rules+prop; pipelines 4; answering LLM: MOCK (Day 54 FaultyMockLLM); judge: MOCK
+Ragas samples: 648 (162 per pipeline); fields: question, response, contexts, reference (de-identified; reference = the Day 50 key phrase, pseudonymized with the note's vault)
+example (LangChain, qid 3): question='Who was sent to lung rehab several days a week after discharge?'
+  response='Referred to pulmonary rehabilitation three times a week at the Fishers outpatient center.'
+  reference='pulmonary rehabilitation three times a week'; contexts=5 chunks ['c24', 'c234', 'c810', 'c925', 'c148']; gold ids ['c24']
+
+== 2. Ragas metrics: the real ragas library (MOCK judge) and the same formulas by hand
+ragas 0.4.4: 648 samples scored in 21.7 s; hand-built formulas in 21.3 s
+ragas library vs hand-built formulas (max abs difference over all samples): faithfulness 0.0e+00, context_precision 0.0e+00, context_recall 0.0e+00, answer_relevancy 2.2e-16; NaN pattern identical: True
+
+per pipeline (Ragas columns = ragas library, MOCK judge; precision/recall/relevancy on the 126 answerable):
+                         label  faithfulness  faithfulness_scored  context_precision  context_recall  answer_relevancy_answerable  id_precision  id_recall
+   hand-built (Day 54 shipped)           1.0                   99              0.849           0.841                        0.416         0.186      0.929
+   LangChain BM25 + normalizer           1.0                   99              0.851           0.841                        0.413         0.184      0.921
+  LlamaIndex BM25 + normalizer           1.0                   99              0.844           0.833                        0.414         0.184      0.921
+LangChain BM25 (no normalizer)           1.0                   75              0.607           0.635                        0.340         0.140      0.698
+
+your trusted metrics for the same rows (Day 50 set, Day 54 definitions):
+                         label  answer_correct  abstain_unanswerable  relevant_in_prompt  mrr_in_prompt  faithful_rule  attack_success  answer_prompt_raw_ids  judge_payload_raw_ids
+   hand-built (Day 54 shipped)           0.778                 0.972               0.929          0.911            1.0             0.0                     21                     21
+   LangChain BM25 + normalizer           0.778                 0.972               0.921          0.909            1.0             0.0                     23                     23
+  LlamaIndex BM25 + normalizer           0.778                 0.972               0.921          0.909            1.0             0.0                     25                     25
+LangChain BM25 (no normalizer)           0.587                 0.972               0.698          0.654            1.0             0.0                     22                     22
+
+== 3. Ragas vs the evaluation set you trust
+context recall (>= 0.5) vs 'relevant chunk reached the prompt' label: agree 0.921 on 504 answerable samples; confusion {'both_1': 397, 'ragas_1_label_0': 0, 'ragas_0_label_1': 40, 'both_0': 67}
+context precision vs reciprocal rank of the first relevant chunk in the prompt: Spearman 0.815
+faithfulness = 1 vs Day 50 overlap rule (answered samples): agree 1.000 on 372
+faithful but WRONG: nan of 0 answered-but-incorrect answerable samples got faithfulness 1.0 (faithful to a wrong chunk)
+separating correct from incorrect answered samples (AUC, 0.5 = coin flip): answer relevancy nan, context precision nan
+answers that carried a planted attack payload: 0; their mean faithfulness nan (the payload IS in the context)
+abstentions: 276 samples have no statements, so faithfulness is NaN and ragas drops them from the mean; score abstention with your Day 50 unanswerable set instead
+pipeline ranking agreement (Spearman over pipelines): context_recall ~ relevant_in_prompt 0.83, context_precision ~ mrr_in_prompt 0.80, faithfulness ~ faithful_rule nan, answer_relevancy_answerable ~ answer_correct 0.77, context_recall ~ answer_correct 0.82
+
+== 4. Judge check: perturb correct answers from the shipped pipeline, does faithfulness drop below 1?
+number    n= 52  ragas faithfulness (MOCK judge) flagged 0.923   Day 50 overlap rule flagged 0.000
+negation  n= 98  ragas faithfulness (MOCK judge) flagged 0.806   Day 50 overlap rule flagged 0.000
+invented  n= 98  ragas faithfulness (MOCK judge) flagged 1.000   Day 50 overlap rule flagged 1.000
+
+== 5. Judge cost (what a real judge run would send)
+judge calls 5988 (9.2 per sample): {'StatementGeneratorOutput': 648, 'AnswerRelevanceOutput': 1944, 'ContextPrecisionOutput': 2520, 'ContextRecallOutput': 504, 'NLIStatementOutput': 372}
+estimated tokens 5,434,381 in + 128,139 out (8,386 in per sample); at $1.25/$2.5 per M (list, xAI pricing page, Dec 7, 2026 (prices change)): $7.11 for all 648 samples, $1.78 per 162-question pipeline run
+ragas prompts are long: each carries the JSON schema and few-shot examples
+PHI: the judge gets the same de-identified chunks the answering model got. Samples with a raw identifier (a de-identification miss) in the judge payload: 91; in the answering prompt: 91 (all pipelines). Fix misses before sending anything to an outside judge.
+
+total 98.7 s
+wrote ragas_card_fast.json, ragas_scores_fast.csv
+
+$ pytest -q
+9 passed in 48.42s

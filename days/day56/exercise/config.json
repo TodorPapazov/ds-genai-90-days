@@ -1,0 +1,38 @@
+{
+  "name": "safe-rag-v1",
+  "deid": {
+    "enabled": true,
+    "mode": "rules+prop+ner"
+  },
+  "chunking": {
+    "strategy": "section",
+    "max_chars": 800
+  },
+  "retrieval": {
+    "mode": "bm25",
+    "dense_model": "auto",
+    "rrf_k": 60,
+    "candidates": 20,
+    "transform": "router"
+  },
+  "top_k": 5,
+  "generation": {
+    "llm": "mock",
+    "repair": true,
+    "abstain": true
+  },
+  "safety": {
+    "scan_chunks": true,
+    "style": "defended",
+    "output_checks": true,
+    "judge_answers": false
+  },
+  "cache": {
+    "exact": true
+  },
+  "prices": {
+    "input_per_m": 1.25,
+    "output_per_m": 2.5,
+    "checked": "xAI pricing page, Dec 7, 2026 (prices change)"
+  }
+}

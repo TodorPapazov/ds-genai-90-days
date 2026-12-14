@@ -1082,6 +1082,35 @@
     "Snowflake AI_COMPLETE",
     "Clinical notes"
    ]
+  },
+  {
+   "day": 56,
+   "folder": "day56",
+   "title": "RAG evaluation with a framework: Ragas metrics (faithfulness, context precision, context recall, answer relevancy) on the Day 55 LangChain and LlamaIndex pipelines, real ragas code with a MOCK judge, the same formulas by hand, agreement with your evaluation set and pytest floors, judge checks with perturbed answers, blind spots, judge cost and PHI, Snowflake AI Observability as the in-warehouse version",
+   "tags": [
+    "RAG",
+    "RAG evaluation",
+    "Ragas",
+    "Faithfulness",
+    "Context precision",
+    "Context recall",
+    "Answer relevancy",
+    "LLM-as-judge",
+    "Judge validation",
+    "LangChain",
+    "LlamaIndex",
+    "Retrieval evaluation",
+    "Embeddings",
+    "Perturbation testing",
+    "De-identification",
+    "PHI",
+    "Mock LLM",
+    "pytest",
+    "Regression testing",
+    "Snowflake AI Observability",
+    "TruLens",
+    "Clinical notes"
+   ]
   }
  ]
 }
