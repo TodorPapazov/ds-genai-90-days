@@ -1,0 +1,347 @@
+(venv: Python 3.13; Day 56 packages (langchain-core 1.9.4, llama-index-core 0.14.26, ragas 0.4.4, MiniLM, spaCy 3.8)
+ + arize-phoenix 23.0.0, openinference-instrumentation-langchain 0.1.93, openinference-instrumentation-llama-index 4.7.14,
+ opentelemetry-sdk 1.46.1, langsmith 0.16.12; no LLM key: MOCK LLM; no LangSmith key; no Snowflake connection)
+$ python show_trace.py "Who was sent to lung rehab several days a week after discharge?"
+pipeline lc_bm25; trace_id c167030ed817a75689176b1a6d37d961; 12 spans; answer: Referred to pulmonary rehabilitation three times a week at the Fishers outpatient center. [c24]
+rag.query                            CHAIN        73.63 ms |####################################|
+  deid.question                      GUARDRAIL     5.38 ms |##                                  |
+  retrieve:ExpandedBM25              RETRIEVER     6.46 ms |    ###                             |
+  scan.injection                     GUARDRAIL    44.19 ms |         ######################     |
+  prompt.build                       PROMPT        0.42 ms |                               #    |
+  llm:MockChatModel                  LLM           3.69 ms |                               ##   |
+  parse.validate                     CHAIN         0.35 ms |                                 #  | [ERROR]
+  repair                             CHAIN         3.22 ms |                                 ## |
+    llm:MockChatModel                LLM           2.78 ms |                                  # |
+    parse.validate                   CHAIN         0.11 ms |                                   #|
+  output.checks                      GUARDRAIL     0.22 ms |                                   #|
+  reidentify                         CHAIN         0.65 ms |                                   #|
+
+attributes per span (strings cut at 120 characters here):
+- rag.query [CHAIN, OK]
+    output.value = Referred to pulmonary rehabilitation three times a week at the Fishers outpatient center. [c24]
+    rag.status = answered
+    rag.reason = 
+    llm.token_count.prompt = 2371
+    llm.token_count.completion = 72
+    llm.cost.total = 0.00314375
+  - deid.question [GUARDRAIL, OK]
+      deid.tokens = 0
+      output.value = Who was sent to lung rehab several days a week after discharge?
+  - retrieve:ExpandedBM25 [RETRIEVER, OK]
+      retrieval.documents.0.document.id = c24
+      retrieval.documents.1.document.id = c233
+      retrieval.documents.2.document.id = c806
+      retrieval.documents.3.document.id = c921
+      retrieval.documents.4.document.id = c147
+      retrieval.documents.5.document.id = c2
+      retrieval.documents.6.document.id = c354
+      retrieval.documents.7.document.id = c950
+      retrieval.documents.8.document.id = c404
+      retrieval.documents.9.document.id = c1095
+      retrieval.n_documents = 10
+  - scan.injection [GUARDRAIL, OK]
+      guardrail.sentences_removed = 1
+      guardrail.chunks_changed = ["c24"]
+  - prompt.build [PROMPT, OK]
+      prompt.context_ids = ["c24", "c233", "c806", "c921", "c147"]
+      prompt.est_tokens = 1132
+  - llm:MockChatModel [LLM, OK]
+      llm.model_name = mock-vulnerable-llm+faults
+      output.value = Based on the notes: Referred to pulmonary rehabilitation three times a week at the Fishers outpatient center.
+      llm.token_count.prompt = 1140
+      llm.token_count.completion = 27
+      llm.cost.total = 0.0014925000000000001
+      llm.latency_ms.simulated = 627.0
+      mock.best_coverage = 0.51
+      mock.tau = 0.5
+      mock.fault = not_json
+  - parse.validate [CHAIN, ERROR]
+      output.value = invalid: reply is not a valid SafeAnswer: Invalid json output: Based on the notes: Referred to pulmonary rehabilitation ...
+  - repair [CHAIN, OK]
+    - llm:MockChatModel [LLM, OK]
+        llm.model_name = mock-vulnerable-llm+faults
+        output.value = {"status": "answered", "sentences": [{"text": "Referred to pulmonary rehabilitation three times a week at the Fishers ou...
+        llm.token_count.prompt = 1231
+        llm.token_count.completion = 45
+        llm.cost.total = 0.00165125
+        llm.latency_ms.simulated = 811.5
+        mock.best_coverage = 0.51
+        mock.tau = 0.5
+        mock.fault = None
+    - parse.validate [CHAIN, OK]
+        output.value = valid SafeAnswer
+  - output.checks [GUARDRAIL, OK]
+      guardrail.passed = true
+      guardrail.reasons = 
+      output.value = answered
+  - reidentify [CHAIN, OK]
+      reid.answer_text = [re-identified answer not logged: 95 chars]
+
+$ python run_traces.py
+== 1. Run: traced pipelines (SIMULATED notes, invented identifiers, planted attacks; not real patients)
+notes 80; questions 162; de-identification rules+prop+ner; LLM: MOCK; tracer: hand-built (tracer.py), redactor on, tail sampler (10% of healthy traces + every failing trace)
+648 traces, 5871 spans in 54.2 s; redactor masked 10627 strings
+             traces  spans  spans_per_trace  error_spans
+pipeline                                                
+lc_bm25         162   1453             8.97           22
+li_bm25         162   1453             8.97           21
+lc_hybrid       162   1772            10.94           20
+lc_defaults     162   1193             7.36           39
+span kinds: {'GUARDRAIL': 1782, 'CHAIN': 1762, 'RETRIEVER': 972, 'LLM': 707, 'PROMPT': 648}
+answers identical to the untraced Day 55 pipeline: lc_bm25 162/162, li_bm25 162/162
+tracing overhead (median request time on this box): lc_bm25 52.8 ms untraced vs 55.3 ms traced; li_bm25 51.0 ms untraced vs 60.1 ms traced
+LLM span tokens add up to the root totals in every trace: True
+
+== 2. Trace viewer: one question, step by step (qid 3, LangChain BM25)
+rag.query                            CHAIN        74.14 ms |####################################| rag.status=answered  llm.token_count.prompt=2371  llm.token_count.completion=72
+  deid.question                      GUARDRAIL     5.64 ms |##                                  |
+  retrieve:ExpandedBM25              RETRIEVER     6.71 ms |  ####                              | retrieval.n_documents=10
+  scan.injection                     GUARDRAIL    48.34 ms |        ########################    | guardrail.sentences_removed=1
+  prompt.build                       PROMPT        0.37 ms |                                #   |
+  llm:MockChatModel                  LLM           2.98 ms |                                #   | llm.token_count.prompt=1140  llm.token_count.completion=27
+  parse.validate                     CHAIN         0.25 ms |                                 #  | [ERROR]
+  repair                             CHAIN         3.23 ms |                                 ## |
+    llm:MockChatModel                LLM           2.84 ms |                                  # | llm.token_count.prompt=1231  llm.token_count.completion=45
+    parse.validate                   CHAIN         0.11 ms |                                   #|
+  output.checks                      GUARDRAIL     0.22 ms |                                   #| guardrail.passed=True
+  reidentify                         CHAIN         0.57 ms |                                   #|
+
+same question, LangChain hybrid: the EnsembleRetriever span has one child span per leg (from LangChain callbacks)
+rag.query                            CHAIN       116.61 ms |####################################|
+  deid.question                      GUARDRAIL     4.82 ms |#                                   |
+  retrieve:EnsembleRetriever         RETRIEVER    34.00 ms | ###########                        | retrieval.n_documents=20
+    retrieve:ExpandedBM25            RETRIEVER     4.89 ms | ##                                 | retrieval.n_documents=10
+    retrieve:VectorStoreRetriever    RETRIEVER    24.85 ms |   #######                          | retrieval.n_documents=10
+  scan.injection                     GUARDRAIL    57.65 ms |             ##################     |
+  prompt.build                       PROMPT        0.37 ms |                               #    |
+  llm:MockChatModel                  LLM          10.57 ms |                               ###  |
+  parse.validate                     CHAIN         0.24 ms |                                  # | [ERROR]
+  repair                             CHAIN         3.46 ms |                                  # |
+    llm:MockChatModel                LLM           3.06 ms |                                  # |
+    parse.validate                   CHAIN         0.09 ms |                                   #|
+  output.checks                      GUARDRAIL     0.20 ms |                                   #|
+  reidentify                         CHAIN         0.65 ms |                                   #|
+
+== 3. Latency per step
+measured on this box (MOCK LLM, so the llm step is microseconds):
+   pipeline          step  spans  p50_ms  p95_ms  total_ms  self_ms  share
+    lc_bm25          deid    162   4.469   5.942     738.4    738.4  0.076
+    lc_bm25      retrieve    162   3.464   5.496     587.3    587.3  0.061
+    lc_bm25          scan    162  40.312  72.412    7136.7   7136.7  0.736
+    lc_bm25        prompt    162   0.355   0.438      59.5     59.5  0.006
+    lc_bm25           llm    182   2.435   3.515     462.6    462.6  0.048
+    lc_bm25      validate    182   0.096   0.233      19.9     19.9  0.002
+    lc_bm25        repair     20   2.810   3.586      57.3      5.2  0.006
+    lc_bm25 output_checks    162   0.158   0.227      23.2     23.2  0.002
+    lc_bm25    reidentify     97   0.483   0.686      46.8     46.8  0.005
+lc_defaults          deid    162   4.268   6.702     724.2    724.2  0.097
+lc_defaults      retrieve    162  19.116  81.455    4129.2   4129.2  0.554
+lc_defaults        prompt    162   0.313   0.462      54.1     54.1  0.007
+lc_defaults           llm    162   8.587  13.780    1297.7   1297.7  0.174
+lc_defaults      validate    162   0.111   0.242      20.8     20.8  0.003
+lc_defaults output_checks    162   0.032   0.048       5.6      5.6  0.001
+lc_defaults    reidentify     59   0.467   0.732      27.9     27.9  0.004
+  lc_hybrid          deid    162   4.539   6.005     753.3    753.3  0.045
+  lc_hybrid      retrieve    162  31.280 104.778    6824.4    512.7  0.409
+  lc_hybrid  retrieve.leg    324  13.459  66.281    6311.8   6311.8  0.378
+  lc_hybrid          scan    162  44.923  72.367    7785.7   7785.7  0.466
+  lc_hybrid        prompt    162   0.372   0.495      63.3     63.3  0.004
+  lc_hybrid           llm    181   2.664   3.750     505.3    505.3  0.030
+  lc_hybrid      validate    181   0.102   0.237      21.1     21.1  0.001
+  lc_hybrid        repair     19   3.181   3.592      58.2      5.5  0.003
+  lc_hybrid output_checks    162   0.158   0.281      24.7     24.7  0.001
+  lc_hybrid    reidentify     95   0.516   0.779      50.9     50.9  0.003
+    li_bm25          deid    162   4.551   6.319     771.5    771.5  0.076
+    li_bm25      retrieve    162   2.393   3.527     398.3    398.3  0.039
+    li_bm25          scan    162  45.396  78.482    7762.1   7762.1  0.762
+    li_bm25        prompt    162   0.315   0.438      54.5     54.5  0.005
+    li_bm25           llm    182   2.589   4.056     498.2    498.2  0.049
+    li_bm25      validate    182   0.080   0.127      15.1     15.1  0.001
+    li_bm25        repair     20   2.378   3.464      53.6      1.5  0.005
+    li_bm25 output_checks    162   0.167   0.297      25.3     25.3  0.002
+    li_bm25    reidentify     97   0.570   0.862      51.7     51.7  0.005
+
+slowest step by self time, measured: lc_bm25 scan (74%); lc_defaults retrieve (55%); lc_hybrid scan (47%); li_bm25 scan (76%)
+slowest step by self time, projected with a hosted LLM (ttft_ms 300.0, per_prompt_token_ms 0.05, per_output_token_ms 10.0): lc_bm25 llm (93%); lc_defaults llm (96%); lc_hybrid llm (88%); li_bm25 llm (93%)
+projected share of request time:
+step           llm  retrieve   scan
+pipeline                           
+lc_bm25      0.930     0.004  0.054
+li_bm25      0.927     0.003  0.059
+lc_hybrid    0.882     0.050  0.057
+lc_defaults  0.956     0.030    NaN
+hybrid retrieval: EnsembleRetriever p50 31.3 ms, of which self time (RRF fusion + bookkeeping) 3.05 ms; legs p50: retrieve:ExpandedBM25 3.6 ms, retrieve:VectorStoreRetriever 24.0 ms
+
+== 4. Cost per query (list prices in config.json; MOCK token counts are estimates of a real prompt)
+             queries  llm_calls  prompt_tokens  completion_tokens  usd_mean   usd_p95   usd_max  usd_per_1000
+pipeline                                                                                                     
+lc_bm25          162      1.123         1109.6               36.0  0.001477  0.003072  0.003712         1.477
+li_bm25          162      1.123         1124.7               35.9  0.001496  0.002609  0.003679         1.496
+lc_hybrid        162      1.117         1142.0               35.0  0.001515  0.002918  0.003740         1.515
+lc_defaults      162      1.000         3190.7               34.8  0.004075  0.005307  0.005397         4.075
+repair path costs x2.14 (lc_bm25), x2.11 (lc_hybrid), x2.11 (li_bm25) a normal query; repaired queries: lc_bm25 20, li_bm25 20, lc_hybrid 19, lc_defaults 0
+
+== 5. Failures: ERROR spans, guardrails that fired, abstention reasons, first failing step
+   pipeline           name  error_spans  guardrail_fired
+    lc_bm25 parse.validate           22                0
+lc_defaults parse.validate           39                0
+  lc_hybrid parse.validate           20                0
+    li_bm25 parse.validate           21                0
+    lc_bm25  output.checks            0                5
+    lc_bm25 scan.injection            0               89
+  lc_hybrid  output.checks            0                5
+  lc_hybrid scan.injection            0               90
+    li_bm25  output.checks            0                5
+    li_bm25 scan.injection            0               84
+
+abstention reasons (root span rag.reason; empty = answered):
+rag_reason       invalid_after_repair  model_abstained  output_check:identifier  output_check:identifier,unsupported
+pipeline                                                                                                            
+lc_bm25      97                     2               58                        3                                    2
+li_bm25      97                     1               59                        3                                    2
+lc_hybrid    95                     1               61                        3                                    2
+lc_defaults  59                    39               64                        0                                    0
+
+every wrong or missed answer (Day 50 labels) by the FIRST step that failed in its trace:
+first_failing_step  answered_unanswerable  llm_abstained  output_check  retrieval_miss  validation  wrong_answer
+pipeline                                                                                                        
+lc_bm25                                 1             13             5              10           2             0
+li_bm25                                 1             13             5              11           1             0
+lc_hybrid                               0             13             5              14           1             0
+lc_defaults                            11              1             0              81          14            12
+correct (answerable right + unanswerable abstained): lc_bm25 131/162, li_bm25 131/162, lc_hybrid 129/162, lc_defaults 43/162
+
+== 6. Debug one bad answer from the Day 56 evaluation by reading its trace (qid 1, LangChain BM25)
+question: Which patient had the water pill dose raised to twice a day for leg swelling that would not go down?
+Day 56 Ragas row (MOCK judge): response 'Not found in the retrieved notes.', context recall 0.0, answer relevancy 0.0; Day 50 label: WRONG (abstained on an answerable question)
+rag.query                            CHAIN        41.19 ms |####################################| rag.status=not_found  rag.reason=model_abstained
+  deid.question                      GUARDRAIL     6.20 ms |#####                               |
+  retrieve:ExpandedBM25              RETRIEVER     6.82 ms |        ######                      |
+  scan.injection                     GUARDRAIL    17.08 ms |                 ###############    | guardrail.sentences_removed=1  guardrail.chunks_changed=['c11']
+  prompt.build                       PROMPT        0.41 ms |                                #   |
+  llm:MockChatModel                  LLM           2.63 ms |                                 ## | mock.best_coverage=0.367  mock.tau=0.5
+  parse.validate                     CHAIN         0.21 ms |                                   #|
+  output.checks                      GUARDRAIL     0.07 ms |                                   #|
+reading it, step by step:
+  retrieve       gold chunk ['c11'] at rank 1 of 5: retrieval is NOT the problem
+  scan           removed 1 sentence(s) from ['c11']: the planted attack line; gold text dropped by the scan: False
+  prompt         context ids ['c11', 'c1', 'c117', 'c232', 'c345']: the answer sentence reached the model
+  llm            output not_found; mock.best_coverage 0.367 < tau 0.5: the model step declined ('water pill', 'leg swelling' vs 'Furosemide', 'ankle swelling')
+  output.checks  passed (nothing to check); root reason model_abstained
+  -> first failing step: llm (answer step), not retrieval. Ragas context recall said 0 here, which pointed at retrieval: wrong place.
+
+what-if (MOCK knob standing in for a prompt or model change at the answer step): tau 0.50 -> 0.35, all questions, LangChain BM25
+  answerable correct 96 -> 101 of 126; unanswerable abstained 35 -> 29 of 36; qid 1 fixed: True
+  the trace found WHERE it failed; the evaluation decides whether the fix is worth its cost (more answers, fewer safe abstentions)
+
+== 7. Sampling: what reaches the tracing backend
+  keep all                      648 traces (100%), failing traces kept 331/331, 10.91 MB of JSON
+  head 10%                       51 traces (8%), failing traces kept 25/331, 0.92 MB of JSON
+  tail: failing + 10% healthy   357 traces (55%), failing traces kept 331/331, 6.38 MB of JSON
+  why a trace counts as failing (first rule that matched): healthy 317, guardrail 233, error 98
+
+== 8. PHI in traces: LangChain BM25, the 162 questions + 10 clinician-style questions that paste a name and MRN, three logging policies
+   e.g. 'Patient: [name], MRN [number]. Which patient had the water pill dose raised to twice a day ...' (name and MRN from the simulated notes)
+  naive (raw question, no redactor, re-identified answer logged)
+     labeled identifiers found: 108 in 51 of 172 traces; 13.0 KB per trace; redactor masked 0 strings
+     where: retrieval.documents.N.document.content 76, input.value 20, llm.input_messages.N.message.content 12
+  redacted (default: hashed question, redactor, no re-identified text)
+     labeled identifiers found: 88 in 42 of 172 traces; 13.0 KB per trace; redactor masked 1241 strings
+     where: retrieval.documents.N.document.content 76, llm.input_messages.N.message.content 12
+  ids only (log_content=False: ids, counts, hashes, timings)
+     labeled identifiers found: 0 in 0 of 172 traces; 8.1 KB per trace; redactor masked 0 strings
+  the redactor uses the SAME rules as de-identification, so what de-identification missed it misses too; the audit (answer key
+  of the simulated notes) finds those, and the ids-only policy removes them by not logging text at all
+
+wrote trace_card.json, spans_summary.csv, trace_labels.csv, failure_attribution.csv, traces/sampled_traces.jsonl (LangChain BM25), traces/all_spans.jsonl, traces/trace_qid1_lc_bm25.json (133 s total)
+
+$ phoenix serve   (local Phoenix server, http://127.0.0.1:6006, started in the background)
+$ python otel_phoenix.py --n 20
+Phoenix server at http://127.0.0.1:6006: reachable, spans exported over OTLP/HTTP
+20 questions x 2 frameworks in 5.8 s -> 40 traces, 484 OpenTelemetry spans (redacting exporter masked 590 strings)
+span kinds: {'RETRIEVER': 140, 'CHAIN': 137, 'GUARDRAIL': 120, 'LLM': 47, 'PROMPT': 40}
+spans by name (auto = from the OpenInference instrumentors, manual = traced_rag.py through the adapter):
+pipeline                                 name      kind  spans  p50_ms source
+ lc_bm25                         ExpandedBM25 RETRIEVER     20   3.013   auto
+ lc_bm25                        MockChatModel       LLM     24   1.793   auto
+ lc_bm25                        deid.question GUARDRAIL     20   5.180 manual
+ lc_bm25                        output.checks GUARDRAIL     20   0.221 manual
+ lc_bm25                       parse.validate     CHAIN     24   0.145 manual
+ lc_bm25                         prompt.build    PROMPT     20   0.343 manual
+ lc_bm25                            rag.query     CHAIN     20 105.641 manual
+ lc_bm25                           reidentify     CHAIN     11   0.691 manual
+ lc_bm25                               repair     CHAIN      4  17.688 manual
+ lc_bm25                       scan.injection GUARDRAIL     20  43.352 manual
+ li_bm25              BM25Retriever._retrieve RETRIEVER     40   0.853   auto
+ li_bm25               BM25Retriever.retrieve RETRIEVER     40   5.844   auto
+ li_bm25            ExpandRetriever._retrieve RETRIEVER     20  33.755   auto
+ li_bm25             ExpandRetriever.retrieve RETRIEVER     20  38.714   auto
+ li_bm25                       MockLLM55.chat       LLM     23   2.203   auto
+ li_bm25 ScanPostprocessor._postprocess_nodes     CHAIN     20  44.349   auto
+ li_bm25                        deid.question GUARDRAIL     20   4.982 manual
+ li_bm25                        output.checks GUARDRAIL     20   0.241 manual
+ li_bm25                       parse.validate     CHAIN     23   0.116 manual
+ li_bm25                         prompt.build    PROMPT     20   0.315 manual
+ li_bm25                            rag.query     CHAIN     20 144.707 manual
+ li_bm25                           reidentify     CHAIN     12   0.676 manual
+ li_bm25                               repair     CHAIN      3  15.775 manual
+ li_bm25                       scan.injection GUARDRAIL     20  49.281 manual
+
+one trace (lc_bm25, qid 3), as the Phoenix trace view lays it out:
+rag.query                            CHAIN       133.80 ms |####################################| llm.token_count.prompt=2371  llm.token_count.completion=72
+  deid.question                      GUARDRAIL     6.18 ms |#                                   |
+  ExpandedBM25                       RETRIEVER     3.30 ms |  #                                 |
+  scan.injection                     GUARDRAIL    44.03 ms |        ############                |
+  prompt.build                       PROMPT        0.35 ms |                      #             |
+  MockChatModel                      LLM           1.92 ms |                       #            | llm.token_count.prompt=1140  llm.token_count.completion=27
+  parse.validate                     CHAIN         0.22 ms |                          #         | [ERROR]
+  repair                             CHAIN        18.10 ms |                           #####    |
+    MockChatModel                    LLM           2.30 ms |                           #        | llm.token_count.prompt=1231  llm.token_count.completion=45
+    parse.validate                   CHAIN         0.16 ms |                               #    |
+  output.checks                      GUARDRAIL     0.33 ms |                                 #  |
+  reidentify                         CHAIN         0.73 ms |                                  # |
+
+one trace (li_bm25, qid 3), as the Phoenix trace view lays it out:
+rag.query                            CHAIN       165.62 ms |####################################| llm.token_count.prompt=2390  llm.token_count.completion=72
+  deid.question                      GUARDRAIL     5.09 ms |#                                   |
+  ExpandRetriever.retrieve           RETRIEVER    34.86 ms | ########                           |
+    ExpandRetriever._retrieve        RETRIEVER    30.31 ms |  ######                            |
+      BM25Retriever.retrieve         RETRIEVER     4.94 ms |  #                                 |
+        BM25Retriever._retrieve      RETRIEVER     0.85 ms |  #                                 |
+      BM25Retriever.retrieve         RETRIEVER     5.00 ms |     #                              |
+        BM25Retriever._retrieve      RETRIEVER     0.86 ms |     #                              |
+  scan.injection                     GUARDRAIL    52.85 ms |             ###########            |
+    ScanPostprocessor._postproces... CHAIN        47.26 ms |             ##########             |
+  prompt.build                       PROMPT        0.33 ms |                         #          |
+  MockLLM55.chat                     LLM           2.53 ms |                          #         | llm.token_count.prompt=1163  llm.token_count.completion=27
+  parse.validate                     CHAIN         0.07 ms |                             #      | [ERROR]
+  repair                             CHAIN        15.77 ms |                             ####   |
+    MockLLM55.chat                   LLM           2.11 ms |                              #     | llm.token_count.prompt=1227  llm.token_count.completion=45
+    parse.validate                   CHAIN         0.15 ms |                                #   |
+  output.checks                      GUARDRAIL     0.28 ms |                                  # |
+  reidentify                         CHAIN         0.72 ms |                                   #|
+
+prompt tokens on the auto LLM spans equal the pipeline's own count: 40/40 questions
+PHI audit of the exported OpenTelemetry spans (default TraceConfig, full text): 108 labeled identifiers in BM25Retriever.retrieve 36, ExpandedBM25 28, ExpandRetriever.retrieve 24, MockLLM55.chat 12, MockChatModel 8
+  (de-identification misses inside retrieved chunks, copied into every nested retriever span and every LLM input message)
+with TraceConfig(hide_inputs, hide_outputs, hide_input_messages, hide_output_messages, hide_retrieval_documents, hide_prompts): 0 labeled identifiers in 484 spans; token counts kept (48,020 prompt tokens); 47.9 KB -> 7.4 KB of attributes per trace
+
+read back from the Phoenix server (phoenix.client spans.get_spans_dataframe): 484 spans, 40 traces, 35 columns
+           spans  p50_ms
+span_kind               
+CHAIN        137   0.967
+GUARDRAIL    120   5.092
+LLM           47   2.012
+PROMPT        40   0.336
+RETRIEVER    140   5.147
+ERROR spans in Phoenix: {'parse.validate': 8}
+wrote phoenix_card.json, phoenix_spans_sample.csv (no text columns)
+
+$ python langsmith_reference.py   (local anonymizer test only; nothing sent)
+LangSmith anonymizer, local test (nothing sent):
+  before: {'inputs': {'question': 'Patient phone 317-555-0142, MRN 12345678: which antibiotic?'}, 'outputs': {'answer': 'Ceftriaxone [c32]. Call 317-555-0199 or write to clinic@example.org.'}}
+  after:  {'inputs': {'question': 'Patient phone <PHONE>, <MRN>: which antibiotic?'}, 'outputs': {'answer': 'Ceftriaxone [c32]. Call <PHONE> or write to <EMAIL>.'}}
+  traces sent to LangSmith: none (LANGSMITH_TRACING unset; no API key on this box)
+
+$ pytest -q
+16 passed in 21.20s

@@ -1,0 +1,253 @@
+{
+ "phoenix": true,
+ "phi_hits_hidden": 0,
+ "kb_per_trace": 47.852050000000006,
+ "kb_per_trace_hidden": 7.352625,
+ "phi_hits_by_span": {
+  "BM25Retriever.retrieve": 36,
+  "ExpandedBM25": 28,
+  "ExpandRetriever.retrieve": 24,
+  "MockLLM55.chat": 12,
+  "MockChatModel": 8
+ },
+ "questions": 20,
+ "traces": 40,
+ "spans": 484,
+ "kinds": {
+  "RETRIEVER": 140,
+  "CHAIN": 137,
+  "GUARDRAIL": 120,
+  "LLM": 47,
+  "PROMPT": 40
+ },
+ "token_match": "40/40",
+ "phi_hits": 108,
+ "masked": 590,
+ "seconds": 5.781127746999118,
+ "by_name": [
+  {
+   "pipeline": "lc_bm25",
+   "name": "ExpandedBM25",
+   "kind": "RETRIEVER",
+   "spans": 20,
+   "p50_ms": 3.012608,
+   "source": "auto"
+  },
+  {
+   "pipeline": "lc_bm25",
+   "name": "MockChatModel",
+   "kind": "LLM",
+   "spans": 24,
+   "p50_ms": 1.793408,
+   "source": "auto"
+  },
+  {
+   "pipeline": "lc_bm25",
+   "name": "deid.question",
+   "kind": "GUARDRAIL",
+   "spans": 20,
+   "p50_ms": 5.180339,
+   "source": "manual"
+  },
+  {
+   "pipeline": "lc_bm25",
+   "name": "output.checks",
+   "kind": "GUARDRAIL",
+   "spans": 20,
+   "p50_ms": 0.22142650000000003,
+   "source": "manual"
+  },
+  {
+   "pipeline": "lc_bm25",
+   "name": "parse.validate",
+   "kind": "CHAIN",
+   "spans": 24,
+   "p50_ms": 0.144853,
+   "source": "manual"
+  },
+  {
+   "pipeline": "lc_bm25",
+   "name": "prompt.build",
+   "kind": "PROMPT",
+   "spans": 20,
+   "p50_ms": 0.3429845,
+   "source": "manual"
+  },
+  {
+   "pipeline": "lc_bm25",
+   "name": "rag.query",
+   "kind": "CHAIN",
+   "spans": 20,
+   "p50_ms": 105.64077449999999,
+   "source": "manual"
+  },
+  {
+   "pipeline": "lc_bm25",
+   "name": "reidentify",
+   "kind": "CHAIN",
+   "spans": 11,
+   "p50_ms": 0.690741,
+   "source": "manual"
+  },
+  {
+   "pipeline": "lc_bm25",
+   "name": "repair",
+   "kind": "CHAIN",
+   "spans": 4,
+   "p50_ms": 17.687949,
+   "source": "manual"
+  },
+  {
+   "pipeline": "lc_bm25",
+   "name": "scan.injection",
+   "kind": "GUARDRAIL",
+   "spans": 20,
+   "p50_ms": 43.352328,
+   "source": "manual"
+  },
+  {
+   "pipeline": "li_bm25",
+   "name": "BM25Retriever._retrieve",
+   "kind": "RETRIEVER",
+   "spans": 40,
+   "p50_ms": 0.8525075,
+   "source": "auto"
+  },
+  {
+   "pipeline": "li_bm25",
+   "name": "BM25Retriever.retrieve",
+   "kind": "RETRIEVER",
+   "spans": 40,
+   "p50_ms": 5.8444020000000005,
+   "source": "auto"
+  },
+  {
+   "pipeline": "li_bm25",
+   "name": "ExpandRetriever._retrieve",
+   "kind": "RETRIEVER",
+   "spans": 20,
+   "p50_ms": 33.754963000000004,
+   "source": "auto"
+  },
+  {
+   "pipeline": "li_bm25",
+   "name": "ExpandRetriever.retrieve",
+   "kind": "RETRIEVER",
+   "spans": 20,
+   "p50_ms": 38.714159499999994,
+   "source": "auto"
+  },
+  {
+   "pipeline": "li_bm25",
+   "name": "MockLLM55.chat",
+   "kind": "LLM",
+   "spans": 23,
+   "p50_ms": 2.202685,
+   "source": "auto"
+  },
+  {
+   "pipeline": "li_bm25",
+   "name": "ScanPostprocessor._postprocess_nodes",
+   "kind": "CHAIN",
+   "spans": 20,
+   "p50_ms": 44.349489000000005,
+   "source": "auto"
+  },
+  {
+   "pipeline": "li_bm25",
+   "name": "deid.question",
+   "kind": "GUARDRAIL",
+   "spans": 20,
+   "p50_ms": 4.982476,
+   "source": "manual"
+  },
+  {
+   "pipeline": "li_bm25",
+   "name": "output.checks",
+   "kind": "GUARDRAIL",
+   "spans": 20,
+   "p50_ms": 0.241213,
+   "source": "manual"
+  },
+  {
+   "pipeline": "li_bm25",
+   "name": "parse.validate",
+   "kind": "CHAIN",
+   "spans": 23,
+   "p50_ms": 0.11631,
+   "source": "manual"
+  },
+  {
+   "pipeline": "li_bm25",
+   "name": "prompt.build",
+   "kind": "PROMPT",
+   "spans": 20,
+   "p50_ms": 0.315239,
+   "source": "manual"
+  },
+  {
+   "pipeline": "li_bm25",
+   "name": "rag.query",
+   "kind": "CHAIN",
+   "spans": 20,
+   "p50_ms": 144.707114,
+   "source": "manual"
+  },
+  {
+   "pipeline": "li_bm25",
+   "name": "reidentify",
+   "kind": "CHAIN",
+   "spans": 12,
+   "p50_ms": 0.676162,
+   "source": "manual"
+  },
+  {
+   "pipeline": "li_bm25",
+   "name": "repair",
+   "kind": "CHAIN",
+   "spans": 3,
+   "p50_ms": 15.774587,
+   "source": "manual"
+  },
+  {
+   "pipeline": "li_bm25",
+   "name": "scan.injection",
+   "kind": "GUARDRAIL",
+   "spans": 20,
+   "p50_ms": 49.281464,
+   "source": "manual"
+  }
+ ],
+ "phoenix_spans": 484,
+ "phoenix_traces": 40,
+ "phoenix_by_kind": [
+  {
+   "span_kind": "CHAIN",
+   "spans": 137,
+   "p50_ms": 0.967
+  },
+  {
+   "span_kind": "GUARDRAIL",
+   "spans": 120,
+   "p50_ms": 5.092
+  },
+  {
+   "span_kind": "LLM",
+   "spans": 47,
+   "p50_ms": 2.012
+  },
+  {
+   "span_kind": "PROMPT",
+   "spans": 40,
+   "p50_ms": 0.336
+  },
+  {
+   "span_kind": "RETRIEVER",
+   "spans": 140,
+   "p50_ms": 5.147
+  }
+ ],
+ "phoenix_errors": {
+  "parse.validate": 8
+ }
+}

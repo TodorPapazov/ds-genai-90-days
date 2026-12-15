@@ -1111,6 +1111,36 @@
     "TruLens",
     "Clinical notes"
    ]
+  },
+  {
+   "day": 57,
+   "folder": "day57",
+   "title": "Tracing and observability of the RAG pipeline, step by step (LangSmith and Arize Phoenix style): spans per step on the Day 55 LangChain and LlamaIndex pipelines, OpenInference attributes, latency, tokens and cost per span, pandas analysis, debugging one bad answer from its trace, head and tail sampling, PHI kept out of traces, OpenTelemetry + OpenInference + a local Phoenix server, LangSmith and Snowflake AI Observability as reference",
+   "tags": [
+    "RAG",
+    "Tracing",
+    "Observability",
+    "OpenTelemetry",
+    "OpenInference",
+    "Arize Phoenix",
+    "LangSmith",
+    "Spans",
+    "Latency",
+    "Cost per query",
+    "Sampling",
+    "Debugging",
+    "LangChain",
+    "LlamaIndex",
+    "Callbacks",
+    "De-identification",
+    "PHI",
+    "Mock LLM",
+    "pandas",
+    "pytest",
+    "Snowflake AI Observability",
+    "TruLens",
+    "Clinical notes"
+   ]
   }
  ]
 }
