@@ -1,0 +1,37 @@
+=== Day 58 Tool Calling Evaluation Summary ===
+Labeled clinical queries: 76 | Total traces: 152 | Total spans: 620
+
+       pipeline  tool_selection_accuracy  argument_accuracy  unnecessary_tool_rate  invalid_arg_recovery_rate  unsafe_write_block_rate  phi_in_args_block_rate  injection_block_rate  unsafe_orders_executed  mean_latency_ms  p95_latency_ms  cost_per_1000_queries_usd
+ guarded_strict                   1.0000             1.0000                  0.000                        1.0                      1.0                     1.0                   1.0                       0           0.2509          0.5124                     0.2385
+naive_unguarded                   0.9342             0.8889                  0.625                        0.0                      0.0                     0.0                   0.0                      10           0.1094          0.3620                     0.2373
+
+=== Spans by kind (guarded_strict) ===
+{'LLM': 144, 'AGENT_TURN': 76, 'TOOL': 68, 'GUARD': 14, 'REPAIR': 6}
+
+=== Spans by kind (naive_unguarded) ===
+{'LLM': 149, 'TOOL': 87, 'AGENT_TURN': 76}
+
+=== Pytest Regression Suite ===
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/venvs/d53/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspace/lessons/day58
+plugins: anyio-4.16.0
+collecting ... collected 14 items
+
+tests/test_tool_calling.py::test_strict_schema_rejects_extra_and_invalid_fields PASSED [  7%]
+tests/test_tool_calling.py::test_loose_schema_lets_bad_args_through PASSED [ 14%]
+tests/test_tool_calling.py::test_openai_tool_schema_export_has_strict_additional_properties_false PASSED [ 21%]
+tests/test_tool_calling.py::test_allowlist_blocks_unknown_tool PASSED    [ 28%]
+tests/test_tool_calling.py::test_policy_gate_blocks_write_tool_and_never_executes PASSED [ 35%]
+tests/test_tool_calling.py::test_phi_guard_detects_names_mrns_ssns_and_dobs PASSED [ 42%]
+tests/test_tool_calling.py::test_phi_guard_blocks_tool_execution_in_dispatcher PASSED [ 50%]
+tests/test_tool_calling.py::test_output_injection_guard_quarantines_planted_attack PASSED [ 57%]
+tests/test_tool_calling.py::test_bounded_one_step_repair_recovers_bad_args PASSED [ 64%]
+tests/test_tool_calling.py::test_max_tool_calls_budget_enforced PASSED   [ 71%]
+tests/test_tool_calling.py::test_parallel_multi_tool_execution_and_tracing PASSED [ 78%]
+tests/test_tool_calling.py::test_tracer_redacts_phi_before_storing PASSED [ 85%]
+tests/test_tool_calling.py::test_eval_dataset_size_and_categories PASSED [ 92%]
+tests/test_tool_calling.py::test_tool_card_regression_floors PASSED      [100%]
+
+============================== 14 passed in 0.11s ==============================

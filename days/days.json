@@ -1141,6 +1141,32 @@
     "TruLens",
     "Clinical notes"
    ]
+  },
+  {
+   "day": 58,
+   "folder": "day58",
+   "title": "Tool calling (function calling) for a safe clinical assistant: 4 read-only clinical tools + 1 blocked write tool, strict Pydantic v2 schemas vs loose schemas, allowlist and approval policy gate, PHI-in-args and indirect prompt-injection guards, bounded 1-step repair, parallel multi-tool execution, OpenInference tracing, 76-query eval, pytest, OpenAI/LangChain and Snowflake Cortex Agents reference",
+   "tags": [
+    "Tool calling",
+    "Function calling",
+    "Pydantic v2",
+    "JSON Schema",
+    "Policy gate",
+    "Clinical safety",
+    "PHI guard",
+    "Prompt injection",
+    "Self-repair",
+    "Parallel tools",
+    "OpenInference",
+    "Tracing",
+    "Mock LLM",
+    "pandas",
+    "pytest",
+    "OpenAI tools",
+    "LangChain",
+    "Snowflake Cortex Agents",
+    "Clinical notes"
+   ]
   }
  ]
 }

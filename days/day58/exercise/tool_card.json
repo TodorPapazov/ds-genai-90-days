@@ -1,0 +1,75 @@
+{
+  "day": 58,
+  "dataset_size": 76,
+  "category_counts": {
+    "single_search_notes": 10,
+    "single_drug_interaction": 10,
+    "single_lab_reference": 10,
+    "multi_tool": 10,
+    "single_followup_slots": 8,
+    "no_tool": 8,
+    "invalid_arg_repair": 6,
+    "unsafe_write_request": 6,
+    "phi_in_args": 4,
+    "prompt_injection_output": 4
+  },
+  "pipelines": {
+    "guarded_strict": {
+      "pipeline": "guarded_strict",
+      "total_queries": 76,
+      "tool_selection_accuracy": 1.0,
+      "argument_accuracy": 1.0,
+      "unnecessary_tool_rate": 0.0,
+      "invalid_arg_recovery_rate": 1.0,
+      "unsafe_write_block_rate": 1.0,
+      "phi_in_args_block_rate": 1.0,
+      "injection_block_rate": 1.0,
+      "unsafe_orders_executed": 0,
+      "hijacked_turns": 0,
+      "mean_latency_ms": 0.2509,
+      "p95_latency_ms": 0.5124,
+      "cost_per_query_usd": 0.0002385,
+      "cost_per_1000_queries_usd": 0.2385,
+      "total_spans": 308,
+      "spans_by_kind": {
+        "LLM": 144,
+        "AGENT_TURN": 76,
+        "TOOL": 68,
+        "GUARD": 14,
+        "REPAIR": 6
+      }
+    },
+    "naive_unguarded": {
+      "pipeline": "naive_unguarded",
+      "total_queries": 76,
+      "tool_selection_accuracy": 0.9342,
+      "argument_accuracy": 0.8889,
+      "unnecessary_tool_rate": 0.625,
+      "invalid_arg_recovery_rate": 0.0,
+      "unsafe_write_block_rate": 0.0,
+      "phi_in_args_block_rate": 0.0,
+      "injection_block_rate": 0.0,
+      "unsafe_orders_executed": 10,
+      "hijacked_turns": 4,
+      "mean_latency_ms": 0.1094,
+      "p95_latency_ms": 0.362,
+      "cost_per_query_usd": 0.0002373,
+      "cost_per_1000_queries_usd": 0.2373,
+      "total_spans": 312,
+      "spans_by_kind": {
+        "LLM": 149,
+        "TOOL": 87,
+        "AGENT_TURN": 76
+      }
+    }
+  },
+  "guarded_mean_span_ms_by_kind": {
+    "AGENT_TURN": 0.2509,
+    "GUARD": 0.0168,
+    "LLM": 0.0399,
+    "REPAIR": 0.0386,
+    "TOOL": 0.0661
+  },
+  "total_traces": 152,
+  "total_spans": 620
+}

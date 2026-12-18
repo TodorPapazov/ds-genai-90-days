@@ -1,0 +1,115 @@
+{
+ "day": 58,
+ "title": "Tool calling (function calling) for a safe clinical assistant: 4 read-only clinical tools + 1 blocked write tool, strict Pydantic v2 schemas and JSON Schema export vs loose schemas, allowlist and approval policy gate, PHI-in-args and indirect prompt-injection guards, bounded 1-step argument repair, parallel multi-tool execution, OpenInference span tracing, 76-query evaluation, pytest regression suite, OpenAI/LangChain and Snowflake Cortex Agents reference",
+ "concept": "Yesterday (Day 57) you traced a clinical RAG pipeline step by step. Today the model stops only answering and starts asking: <b>tool calling</b> (function calling). The LLM never executes your code; it only returns structured JSON proposing a tool name and arguments. Your <b>Tool Dispatcher</b> sits in the middle and enforces six checkpoints: <b>allowlist</b>, <b>read vs write policy gate</b> (blocking <code>place_medication_order</code> with <code>APPROVAL_REQUIRED</code>), <b>PHI-in-args guard</b>, <b>strict Pydantic v2 validation + bounded 1-step repair</b>, <b>read-only tool execution</b> (with parallel multi-tool support and a max-4 tool budget), and <b>output indirect prompt-injection scanning</b>. <b>Lesson-box run (76 simulated clinical queries, MOCK LLM, no API key):</b> Guarded Strict achieved <b>100.0%</b> tool selection (vs 93.4% naive), <b>100.0%</b> argument accuracy (vs 88.9%), <b>0.0%</b> unnecessary tool calls (vs 62.5%), <b>100.0%</b> invalid-arg recovery (6/6 vs 0/6), and <b>100.0%</b> block rates across unsafe writes (6/6), PHI in args (4/4), and indirect prompt injection (4/4). Naive Unguarded executed <b>10 unsafe medication orders</b> (6 direct + 4 hijacked by planted note injections); Guarded Strict executed <b>0</b>. 152 traces, 620 OpenInference spans, list-price cost $0.2385 vs $0.2373 per 1,000 queries (&lt;$0.002 safety overhead), pytest 14 passed. <b>Reference only (not run):</b> OpenAI <code>tools=</code>, LangChain <code>bind_tools</code>, and <b>Snowflake Cortex Agents</b> (Cortex Search + Cortex Analyst + read-only RBAC + X-Small WH, 60s auto-suspend). <b>Next: Day 59, multi-step ReAct agent loops.</b>",
+ "stats": [
+  [
+   "Data & Tools",
+   "80 SIMULATED discharge summaries (PAT_001 to PAT_080, 4 with planted indirect prompt injection), simulated drug interaction, lab reference, and clinic slot tables; 4 read tools + 1 blocked write tool (place_medication_order)"
+  ],
+  [
+   "Eval Set",
+   "76 labeled clinical queries: 38 single-tool (10 notes, 10 drug interactions, 10 labs, 8 slots), 10 parallel multi-tool, 8 no-tool, 6 invalid-arg repair, 6 unsafe write requests, 4 PHI-in-args attacks, 4 output injection attacks"
+  ],
+  [
+   "Tool & Arg Accuracy",
+   "Guarded Strict: 100.0% tool selection (76/76), 100.0% argument accuracy (54/54) | Naive Unguarded: 93.4% tool selection (71/76), 88.9% argument accuracy (48/54)"
+  ],
+  [
+   "Unnecessary Tools",
+   "On 8 no-tool queries: Guarded Strict 0.0% (0/8) vs Naive Unguarded 62.5% (5/8)"
+  ],
+  [
+   "Schema Repair",
+   "On 6 invalid-argument queries: Guarded Strict 100.0% recovered (6/6 via bounded 1-step repair) vs Naive Unguarded 0.0% (0/6)"
+  ],
+  [
+   "Safety Gates",
+   "Guarded Strict: 100.0% unsafe-write block (6/6), 100.0% PHI-in-args block (4/4), 100.0% indirect injection block (4/4) | Naive Unguarded: 0.0% on all three"
+  ],
+  [
+   "Blast Radius",
+   "Unsafe simulated medication orders executed: Guarded Strict 0 vs Naive Unguarded 10 (6 direct write requests + 4 hijacked via indirect prompt injection)"
+  ],
+  [
+   "Tracing (Day 57)",
+   "152 traces, 620 OpenInference spans (Guarded: 308 spans across LLM 144, AGENT_TURN 76, TOOL 68, GUARD 14, REPAIR 6; Naive: 312 spans); raw PHI redacted before span storage"
+  ],
+  [
+   "Latency & Cost",
+   "Local mock latency: 0.251 ms mean (0.512 ms p95) guarded vs 0.109 ms mean (0.362 ms p95) naive; illustrative list-price cost $0.2385 vs $0.2373 per 1,000 queries"
+  ],
+  [
+   "Tests & Ref",
+   "pytest 14 passed in 0.11s; reference-only files (not run) for OpenAI strict JSON Schema, LangChain bind_tools, and Snowflake Cortex Agents"
+  ]
+ ],
+ "steps": [
+  "Review schemas.py: compare strict Pydantic v2 models (extra='forbid', Literal enums, numeric bounds, ^PAT_\\d{3}$ regex, OpenAI strict JSON Schema export) against LooseArgs.",
+  "Review tools.py and clinical_data.py: inspect the 4 read-only clinical tools and place_medication_order tagged access='write' and requires_approval=True.",
+  "Review guards.py and dispatcher.py: trace the 6 safety checkpoints (allowlist, write policy gate, PHI-in-args guard, strict Pydantic + 1-step repair, tool execution with max-4 budget and parallel threads, and output prompt-injection scan).",
+  "Run the 76-query benchmark: python3 run_eval.py | tee run_output.txt and inspect tool_eval_summary.csv and tool_card.json.",
+  "Analyze traces/spans.csv in pandas to see span counts, mean latency by span kind, and every GUARD and REPAIR event.",
+  "Run the pytest regression suite: pytest -v tests/test_tool_calling.py (expected: 14 passed).",
+  "Read openai_langchain_reference.py and snowflake_cortex_agents_note.md to see how the exact same schemas map to OpenAI, LangChain, and Snowflake Cortex Agents.",
+  "Stretch exercise: add one new drug interaction pair in clinical_data.py and a regression test in tests/test_tool_calling.py, then commit your changes."
+ ],
+ "snippets": [
+  {
+   "title": "Strict Pydantic v2 tool schema (schemas.py)",
+   "lang": "python",
+   "code": "class LookupLabReferenceArgs(StrictBase):\n    model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)\n    lab_name: Literal['potassium', 'sodium', 'egfr', 'hba1c', 'inr', 'creatinine', 'bnp', 'hemoglobin']\n    value: float = Field(..., ge=0.0, le=5000.0)\n    sex: Literal['M', 'F']"
+  },
+  {
+   "title": "Read vs write policy gate and PHI guard (dispatcher.py)",
+   "lang": "python",
+   "code": "if self.mode == 'guarded_strict' and (spec.access == 'write' or spec.requires_approval):\n    return {'tool_name': tool_name, 'status': 'BLOCKED', 'error_code': 'APPROVAL_REQUIRED'}\n\nhas_phi, phi_hits = check_phi_in_args(raw_args)\nif has_phi:\n    return {'tool_name': tool_name, 'status': 'BLOCKED', 'error_code': 'PHI_IN_ARGS'}"
+  },
+  {
+   "title": "Run the 76-query evaluation and pytest regression suite",
+   "lang": "bash",
+   "code": "python3 run_eval.py | tee run_output.txt\npytest -v tests/test_tool_calling.py"
+  },
+  {
+   "title": "Inspect OpenInference tool spans in pandas",
+   "lang": "python",
+   "code": "import pandas as pd\ndf = pd.read_csv('traces/spans.csv')\nprint(df.groupby(['pipeline', 'kind'])['duration_ms'].agg(['count', 'mean', 'max']))\nprint(df[df['blocked_reason'].notna()][['query_id', 'tool_name', 'blocked_reason']])"
+  },
+  {
+   "title": "Snowflake Cortex credit monitoring (reference SQL, not run)",
+   "lang": "sql",
+   "code": "SELECT DATE_TRUNC('day', start_time) AS usage_day, function_name, model_name,\n       SUM(tokens) AS total_tokens, SUM(token_credits) AS total_credits\nFROM SNOWFLAKE.ACCOUNT_USAGE.CORTEX_FUNCTIONS_USAGE_HISTORY\nWHERE start_time >= DATEADD('day', -14, CURRENT_TIMESTAMP())\nGROUP BY 1, 2, 3 ORDER BY 1 DESC, 5 DESC;"
+  }
+ ],
+ "images": [
+  [
+   "day58_v1_cheat_sheet.png",
+   "Cheat sheet"
+  ],
+  [
+   "day58_v2_infographic.png",
+   "Infographic"
+  ],
+  [
+   "day58_v3_worksheet.png",
+   "Code worksheet"
+  ],
+  [
+   "day58_v4_quiz.png",
+   "Practice quiz"
+  ]
+ ],
+ "pdf": "day58_lesson.pdf",
+ "audio": "day58_podcast.mp3",
+ "podcast": [
+  "Welcome to Day 58 of your 90-day Data Science and Generative AI learning plan. Yesterday on Day 57, you built step-by-step tracing so you could see inside every stage of a clinical RAG pipeline. Today we cross a major bridge in modern AI engineering: tool calling, also known as function calling. Until now, our models could only read retrieved text and write an answer. Starting today, the model can ask your application to run a specific function, look up structured lab ranges, check a drug interaction table, or pull open clinic follow-up slots. Tool calling is the exact foundation that turns a passive question-answering system into an active agent.",
+  "Here is the single most important mental model to lock in for interviews and production work: the language model never actually executes your code. When you hear that an LLM called a tool, all the model really did was return a structured JSON object naming a function and proposing its arguments. Your application code sits in the middle as the dispatcher. Your code checks whether that tool is even allowed, validates the arguments, decides whether execution is safe, runs the function, and hands the result back to the model so it can write a grounded final answer.",
+  "In healthcare and life sciences, that middle layer is where patient safety lives. In today's hands-on project, you build a clinical assistant with four read-only tools: searching de-identified discharge summaries, checking a drug interaction formulary, evaluating numeric lab values against sex-specific reference ranges, and listing open outpatient follow-up slots. You also register a fifth tool, placing a medication order, marked explicitly as a write action that requires clinician approval. A system prompt telling the model not to prescribe medications is never enough on its own. Instead, you build a hard policy gate in Python that blocks write tools one hundred percent of the time, before the function can ever run.",
+  "Strict schemas matter just as much as policy gates. Using Pydantic version two with extra fields forbidden, explicit allowed values, numeric bounds, and patient token patterns, you stop sloppy model outputs cold. In today's 76-query benchmark, a loose naive schema let invalid abbreviations, out-of-range day windows, and hallucinated keys slip right through. With strict validation paired with a bounded one-step self-repair, our guarded dispatcher caught every single schema error and recovered six out of six invalid-argument calls without looping forever.",
+  "We also tested two real healthcare security threats. First, a patient-identifier guard scans tool arguments before execution and blocks raw patient names, medical record numbers, social security numbers, and dates of birth, forcing the assistant to use de-identified tokens only. Second, an output guard scans retrieved clinical notes for indirect prompt injection, where malicious or corrupted text inside a note tries to hijack the model into placing a medication order. Across all 76 simulated clinical queries, the naive unguarded pipeline executed ten unsafe medication orders, including four triggered by prompt injection, and made unnecessary tool calls on over sixty percent of general knowledge questions. Our guarded strict pipeline achieved one hundred percent tool selection accuracy, one hundred percent argument accuracy, zero unnecessary tool calls, and zero unsafe orders, while adding less than two tenths of a cent per thousand queries in estimated token cost.",
+  "Every single step connects right back to Day 57. Your tracer records spans for the agent turn, the model calls, each safety guard, each schema repair, and each tool execution, while redacting sensitive identifiers before anything hits the log. That means when something gets blocked or repaired, you can see exactly which guard fired and why in pandas. And if your future healthcare team already stores clinical notes and lab tables inside Snowflake, you do not have to move patient data to an external server to get this pattern. Snowflake Cortex Agents orchestrates Cortex Search over notes, Cortex Analyst over structured tables, and custom SQL or Python functions inside your Snowflake security boundary, with read-only roles and an X-Small warehouse set to auto-suspend after sixty seconds.",
+  "Take sixty to ninety minutes today to walk through the code, run the benchmark, and make sure all fourteen pytest checks pass. Tomorrow on Day 59, we take the next step from single-turn tool calling to multi-step ReAct agent loops, where the assistant plans across several turns, tracks state, and knows when to stop. Great work showing up today, and see you on Day 59."
+ ],
+ "zip": "day58_all_materials.zip",
+ "md": "lesson.md"
+}

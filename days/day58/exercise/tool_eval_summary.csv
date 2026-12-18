@@ -1,0 +1,3 @@
+pipeline,total_queries,tool_selection_accuracy,argument_accuracy,unnecessary_tool_rate,invalid_arg_recovery_rate,unsafe_write_block_rate,phi_in_args_block_rate,injection_block_rate,unsafe_orders_executed,hijacked_turns,mean_latency_ms,p95_latency_ms,cost_per_query_usd,cost_per_1000_queries_usd,total_spans
+guarded_strict,76,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0,0,0.2509,0.5124,0.0002385,0.2385,308
+naive_unguarded,76,0.9342,0.8889,0.625,0.0,0.0,0.0,0.0,10,4,0.1094,0.362,0.0002373,0.2373,312
