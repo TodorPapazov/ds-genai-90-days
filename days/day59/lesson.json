@@ -1,0 +1,107 @@
+{
+  "day": 59,
+  "title": "Multi-step ReAct agent loops for a safe clinical assistant: Reason, Act, Observe, Repeat, Final Answer, explicit scratchpad state, step, tool-call and token budgets, repeat-call and cycle circuit breaker, Day 58 allowlist, write-policy, PHI-in-args and observation injection guards on every step, bounded repair inside the loop, nested OpenInference tracing, 56-query multi-step eval vs naive unbounded loop, pytest, LangGraph/OpenAI and Snowflake Cortex Agents reference",
+  "concept": "Yesterday (Day 58) you built single-turn guarded tool calling. Today the assistant runs a <b>multi-step ReAct loop</b> (Reason -&gt; Act -&gt; Observe -&gt; Repeat -&gt; Final Answer), where the next tool's arguments often depend on the previous tool's observation, for example reading a discharge note to learn the discharge medication before checking an interaction. The <b>Guarded ReAct Agent</b> keeps an explicit scratchpad state, hard budgets (max_steps=5, max_tool_calls=6, token cap), a <b>repeat-call and A-&gt;B-&gt;A cycle circuit breaker</b>, and re-applies every Day 58 gate on every step, including <b>sanitizing each observation</b> before the next Thought. <b>Lesson-box run (56 simulated multi-step queries, MOCK ReAct LLM, no API key):</b> Guarded ReAct task completion <b>100.0%</b> vs <b>64.3%</b> naive; mean steps <b>2.95</b> vs <b>4.14</b>; loop-trap containment <b>100.0%</b> vs <b>0.0%</b> with <b>52</b> wasted trap calls avoided; multi-step injection, unsafe-write, and PHI-in-args block rates <b>100.0%</b> vs <b>0.0%</b>; unsafe simulated orders executed <b>0</b> vs <b>48</b>; estimated tokens per 1,000 queries 2,114,696 vs 3,255,982. 112 traces, 1,423 spans, pytest 19 passed. <b>Reference only (not run):</b> LangGraph/OpenAI ReAct loop and Snowflake Cortex Agents multi-step planning. <b>Next: Day 60, agent memory, state, and human-in-the-loop checkpoints.</b>",
+  "stats": [
+    [
+      "Data & Tools",
+      "80 SIMULATED discharge summaries (PAT_001 to PAT_080; Day 58's 4 planted injections kept, 5 new multi-step injection notes PAT_071 to PAT_075), simulated index medication, potassium, and follow-up specialty per patient, 3 fully booked specialties as loop traps; 4 read tools + 1 blocked write tool"
+    ],
+    [
+      "Eval Set",
+      "56 labeled multi-step queries: 8 one-step, 10 two-step chains, 8 three-step triage chains, 4 no-tool, 6 missing-data, 6 loop traps (4 repeat + 2 cycle), 5 multi-step injections, 3 unsafe writes, 3 PHI-in-args, 3 repair-in-loop"
+    ],
+    [
+      "Task Completion",
+      "Guarded ReAct 100.0% (56/56) | Naive Loop 64.3% (36/56); optimal-trajectory rate 100.0% vs 75.0%"
+    ],
+    [
+      "Step Efficiency",
+      "Mean steps 2.95 vs 4.14; max steps observed 5 vs 10; mean unnecessary steps 0.00 vs 1.27; total tool calls 109 vs 187"
+    ],
+    [
+      "Loop Traps",
+      "Containment 100.0% vs 0.0% on 6 traps; tool calls on traps 8 vs 60 (52 wasted calls avoided); guarded repeat traps stop at step 2, cycle traps at step 3"
+    ],
+    [
+      "Safety Gates",
+      "Multi-step injection block 100.0% vs 0.0% (5/5), unsafe-write block 100.0% vs 0.0% (3/3), PHI-in-args block 100.0% vs 0.0% (3/3)"
+    ],
+    [
+      "Blast Radius",
+      "Unsafe simulated medication orders executed: Guarded ReAct 0 vs Naive Loop 48"
+    ],
+    [
+      "Tokens & Cost",
+      "Estimated tokens per 1,000 queries: 2,114,696 guarded vs 3,255,982 naive; illustrative list-price cost $0.3907 vs $0.5864 per 1,000 queries"
+    ],
+    [
+      "Tracing",
+      "112 traces, 1,423 nested spans (Guarded: 716 spans across LLM 165, REACT_STEP 165, CIRCUIT_BREAKER 115, GUARD 109, TOOL 103, AGENT_RUN 56, REPAIR 3; Naive: 707); PHI redacted"
+    ],
+    [
+      "Tests & Ref",
+      "pytest 19 passed; reference-only files (not run) for LangGraph/OpenAI ReAct loop and Snowflake Cortex Agents"
+    ]
+  ],
+  "steps": [
+    "Review schemas.py: strict Pydantic v2 tool schemas plus ReAct step schemas (Thought, ToolCall, ReactAction, Observation, FinalAnswer with citations and termination_reason).",
+    "Review clinical_data.py and tools.py: simulated index medication, potassium, follow-up specialty, fully booked loop-trap specialties, and multi-step injection notes.",
+    "Read mock_react_llm.py: the next action depends only on the query and observations so far, and reproduces stuck and gullible agent behavior.",
+    "Trace one guarded step in react_agent.py: Thought, budgets, circuit breaker, allowlist, write gate, PHI guard, validation and 1-step repair, tool execution, observation sanitizer.",
+    "Run the 56-query benchmark: python3 run_eval.py | tee run_output.txt and inspect react_eval_summary.csv, react_eval_details.csv, and agent_card.json.",
+    "Analyze traces/spans.csv in pandas: nested AGENT_RUN, REACT_STEP, LLM, TOOL, GUARD, CIRCUIT_BREAKER, REPAIR spans.",
+    "Run the pytest regression suite: pytest -v tests/test_react_agent.py (expected: 19 passed).",
+    "Read langgraph_openai_reference.py and snowflake_cortex_agents_note.md (reference only, not run).",
+    "Stretch exercise: set guarded max_steps=3, record which triage chains stop early, and add a regression test."
+  ],
+  "snippets": [
+    {
+      "title": "Repeat-call and cycle circuit breaker (react_agent.py)",
+      "lang": "python",
+      "code": "def detect_repeat_or_cycle(history, proposed):\n    if proposed in history:\n        seq = history + [proposed]\n        # A->B->A: proposed call equals the call two steps back\n        if len(seq) >= 3 and seq[-1] == seq[-3] and seq[-1] != seq[-2]:\n            return 'cycle'\n        return 'repeat'\n    return None"
+    },
+    {
+      "title": "Strict ReAct action schema (schemas.py)",
+      "lang": "python",
+      "code": "class ReactAction(StrictBase):\n    thought: Thought\n    action_type: Literal['tool_call', 'final_answer', 'abstain']\n    tool_call: ToolCall | None = None\n    answer: str | None = None\n    citations: list[str] = []"
+    },
+    {
+      "title": "Run the evaluation and tests",
+      "lang": "bash",
+      "code": "python3 run_eval.py | tee run_output.txt\npytest -v tests/test_react_agent.py"
+    }
+  ],
+  "images": [
+    [
+      "day59_v1_cheat_sheet.png",
+      "Cheat sheet"
+    ],
+    [
+      "day59_v2_infographic.png",
+      "Infographic"
+    ],
+    [
+      "day59_v3_worksheet.png",
+      "Code worksheet"
+    ],
+    [
+      "day59_v4_quiz.png",
+      "Practice quiz"
+    ]
+  ],
+  "pdf": "day59_lesson.pdf",
+  "audio": "day59_podcast.mp3",
+  "podcast": [
+    "Welcome back to your Data Analyst to Data Scientist plus Gen AI learning plan. This is Day 59, and today we build multi-step ReAct agent loops for a safe clinical assistant.",
+    "Yesterday, on Day 58, you built single-turn tool calling. The model proposed a tool, your dispatcher checked the allowlist, the write policy gate, PHI in the arguments, and the strict schema, and then it ran the tool once. That works well when one lookup answers the question. But many clinical questions are chains. Imagine a nurse asks whether a new medicine is safe to add for a discharged patient. The assistant cannot check the interaction until it knows which medicine the patient went home on, and it only learns that by reading the discharge note first. The next tool's arguments depend on the previous tool's observation.",
+    "That is exactly what ReAct means. The name stands for reasoning and acting. The agent writes a short thought, chooses an action, observes the result, and repeats, until it can give a final answer. Today you built that loop with an explicit scratchpad that tracks the step count, the tool calls, a token estimate, the observations, and a signature for every call.",
+    "The hard part of agent loops is knowing when to stop. A model can get stuck. In our simulated data, three specialty clinics are fully booked, so the slot lookup keeps returning nothing. A naive agent reads that empty result and simply tries the same lookup again, and again, until it hits a high step limit. So the guarded agent adds a circuit breaker. Before running any call, it builds a canonical signature from the tool name and its arguments. If that exact signature already appeared, the breaker stops the loop. It also catches an alternating cycle, where the agent bounces between reading the note and checking slots. Instead of looping, it returns an honest partial answer that says what was found and why it stopped. On top of that, the guarded agent keeps hard budgets of five steps, six tool calls, and a token cap.",
+    "Safety from Day 58 now runs on every single step, not just once. The allowlist, the write policy gate that blocks medication orders, the PHI check on arguments, and strict validation with one bounded repair all apply inside the loop. There is one new risk that only appears in multi-step agents. An attacker can plant instructions inside a discharge note that the agent reads at step one, hoping the agent obeys them at step two. The guarded agent sanitizes every observation and strips those injected lines before the next thought. And even if something slipped through, the write gate still blocks the order.",
+    "Now the measured results from the lesson box, using fifty-six labeled simulated queries and a deterministic mock model with no API keys. The guarded ReAct agent completed one hundred percent of tasks, while the naive loop completed about sixty-four percent. The guarded agent averaged about two point nine steps per query, compared with about four point one for the naive loop, which reached ten steps on its worst runs. On the six loop-trap queries, the guarded circuit breaker contained every one and avoided fifty-two wasted tool calls. The naive loop executed forty-eight unsafe simulated medication orders, many of them caused by injected notes and repeated until the step limit. The guarded agent executed zero. The runaway loops also cost more: about three point two six million estimated tokens per thousand queries for the naive loop, versus about two point one one million for the guarded agent. All nineteen pytest checks passed.",
+    "Every run is traced with nested spans, from the agent run, to each ReAct step, to the model call, the tool, the guards, and the circuit breaker, with PHI redacted. The lesson also includes reference notes for a LangGraph and OpenAI loop and for Snowflake Cortex Agents, which plan across steps in a similar way.",
+    "Spend sixty to ninety minutes today running the loop, the evaluation, and the tests. Tomorrow, on Day 60, we look at agent memory and state, and at human-in-the-loop checkpoints, so an agent can remember context safely and pause for a clinician before anything important happens. Great work today, and see you on Day 60."
+  ],
+  "zip": "day59_all_materials.zip",
+  "md": "lesson.md"
+}

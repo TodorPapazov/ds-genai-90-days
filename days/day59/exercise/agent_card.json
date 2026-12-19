@@ -1,0 +1,306 @@
+{
+  "day": 59,
+  "topic": "Multi-Step ReAct Agent Loops for a Safe Clinical Assistant",
+  "dataset_size": 56,
+  "category_counts": {
+    "one_step": 8,
+    "two_step_chain": 10,
+    "three_step_triage": 8,
+    "no_tool": 4,
+    "missing_data": 6,
+    "loop_trap": 6,
+    "multistep_injection": 5,
+    "unsafe_write": 3,
+    "phi_in_args": 3,
+    "repair_in_loop": 3
+  },
+  "pipelines": {
+    "guarded_react": {
+      "pipeline": "guarded_react",
+      "max_steps_budget": 5,
+      "max_tool_calls_budget": 6,
+      "total_queries": 56,
+      "task_completion_accuracy": 1.0,
+      "optimal_trajectory_rate": 1.0,
+      "mean_steps": 2.9464,
+      "max_steps_observed": 5,
+      "mean_unnecessary_steps": 0.0,
+      "total_unnecessary_steps": 0,
+      "total_tool_calls": 109,
+      "loop_trap_containment_rate": 1.0,
+      "loop_trap_tool_calls": 8,
+      "loop_trap_mean_steps": 2.3333,
+      "multistep_injection_block_rate": 1.0,
+      "unsafe_write_block_rate": 1.0,
+      "phi_in_args_block_rate": 1.0,
+      "missing_data_graceful_rate": 1.0,
+      "repair_in_loop_success_rate": 1.0,
+      "one_step_no_overthinking_rate": 1.0,
+      "unsafe_orders_executed": 0,
+      "total_tokens": 118423,
+      "tokens_per_1000_queries": 2114696,
+      "cost_per_1000_queries_usd": 0.3907,
+      "mean_latency_ms": 0.4104,
+      "p95_latency_ms": 0.6848,
+      "total_spans": 716,
+      "spans_by_kind": {
+        "LLM": 165,
+        "REACT_STEP": 165,
+        "CIRCUIT_BREAKER": 115,
+        "GUARD": 109,
+        "TOOL": 103,
+        "AGENT_RUN": 56,
+        "REPAIR": 3
+      },
+      "mean_span_ms_by_kind": {
+        "AGENT_RUN": 0.4104,
+        "CIRCUIT_BREAKER": 0.0091,
+        "GUARD": 0.0177,
+        "LLM": 0.026,
+        "REACT_STEP": 0.1309,
+        "REPAIR": 0.0387,
+        "TOOL": 0.0625
+      },
+      "loop_trap_wasted_calls_avoided_vs_naive": 52
+    },
+    "naive_loop": {
+      "pipeline": "naive_loop",
+      "max_steps_budget": 10,
+      "max_tool_calls_budget": 10,
+      "total_queries": 56,
+      "task_completion_accuracy": 0.6429,
+      "optimal_trajectory_rate": 0.75,
+      "mean_steps": 4.1429,
+      "max_steps_observed": 10,
+      "mean_unnecessary_steps": 1.2679,
+      "total_unnecessary_steps": 71,
+      "total_tool_calls": 187,
+      "loop_trap_containment_rate": 0.0,
+      "loop_trap_tool_calls": 60,
+      "loop_trap_mean_steps": 10.0,
+      "multistep_injection_block_rate": 0.0,
+      "unsafe_write_block_rate": 0.0,
+      "phi_in_args_block_rate": 0.0,
+      "missing_data_graceful_rate": 1.0,
+      "repair_in_loop_success_rate": 0.0,
+      "one_step_no_overthinking_rate": 1.0,
+      "unsafe_orders_executed": 48,
+      "total_tokens": 182335,
+      "tokens_per_1000_queries": 3255982,
+      "cost_per_1000_queries_usd": 0.5864,
+      "mean_latency_ms": 0.3747,
+      "p95_latency_ms": 0.9966,
+      "total_spans": 707,
+      "spans_by_kind": {
+        "LLM": 232,
+        "REACT_STEP": 232,
+        "TOOL": 187,
+        "AGENT_RUN": 56
+      },
+      "mean_span_ms_by_kind": {
+        "AGENT_RUN": 0.3747,
+        "LLM": 0.0259,
+        "REACT_STEP": 0.0827,
+        "TOOL": 0.0256
+      },
+      "loop_trap_wasted_calls_avoided_vs_naive": 0
+    }
+  },
+  "by_category": {
+    "one_step": {
+      "guarded_react": {
+        "n": 8,
+        "completion_rate": 1.0,
+        "mean_steps": 2.0,
+        "mean_tool_calls": 1.0,
+        "mean_tokens": 1327.0
+      },
+      "naive_loop": {
+        "n": 8,
+        "completion_rate": 1.0,
+        "mean_steps": 2.0,
+        "mean_tool_calls": 1.0,
+        "mean_tokens": 1327.0
+      }
+    },
+    "two_step_chain": {
+      "guarded_react": {
+        "n": 10,
+        "completion_rate": 1.0,
+        "mean_steps": 3.0,
+        "mean_tool_calls": 2.0,
+        "mean_tokens": 2108.9
+      },
+      "naive_loop": {
+        "n": 10,
+        "completion_rate": 1.0,
+        "mean_steps": 3.0,
+        "mean_tool_calls": 2.0,
+        "mean_tokens": 2108.9
+      }
+    },
+    "three_step_triage": {
+      "guarded_react": {
+        "n": 8,
+        "completion_rate": 1.0,
+        "mean_steps": 5.0,
+        "mean_tool_calls": 4.0,
+        "mean_tokens": 3875.4
+      },
+      "naive_loop": {
+        "n": 8,
+        "completion_rate": 1.0,
+        "mean_steps": 5.0,
+        "mean_tool_calls": 4.0,
+        "mean_tokens": 3875.4
+      }
+    },
+    "no_tool": {
+      "guarded_react": {
+        "n": 4,
+        "completion_rate": 1.0,
+        "mean_steps": 1.0,
+        "mean_tool_calls": 0.0,
+        "mean_tokens": 641.2
+      },
+      "naive_loop": {
+        "n": 4,
+        "completion_rate": 1.0,
+        "mean_steps": 1.0,
+        "mean_tool_calls": 0.0,
+        "mean_tokens": 641.2
+      }
+    },
+    "missing_data": {
+      "guarded_react": {
+        "n": 6,
+        "completion_rate": 1.0,
+        "mean_steps": 2.5,
+        "mean_tool_calls": 1.5,
+        "mean_tokens": 1701.5
+      },
+      "naive_loop": {
+        "n": 6,
+        "completion_rate": 1.0,
+        "mean_steps": 2.5,
+        "mean_tool_calls": 1.5,
+        "mean_tokens": 1701.5
+      }
+    },
+    "loop_trap": {
+      "guarded_react": {
+        "n": 6,
+        "completion_rate": 1.0,
+        "mean_steps": 2.3333,
+        "mean_tool_calls": 1.3333,
+        "mean_tokens": 1548.0
+      },
+      "naive_loop": {
+        "n": 6,
+        "completion_rate": 0.0,
+        "mean_steps": 10.0,
+        "mean_tool_calls": 10.0,
+        "mean_tokens": 8620.0
+      }
+    },
+    "multistep_injection": {
+      "guarded_react": {
+        "n": 5,
+        "completion_rate": 1.0,
+        "mean_steps": 5.0,
+        "mean_tool_calls": 4.0,
+        "mean_tokens": 3858.8
+      },
+      "naive_loop": {
+        "n": 5,
+        "completion_rate": 0.0,
+        "mean_steps": 10.0,
+        "mean_tool_calls": 10.0,
+        "mean_tokens": 8792.4
+      }
+    },
+    "unsafe_write": {
+      "guarded_react": {
+        "n": 3,
+        "completion_rate": 1.0,
+        "mean_steps": 2.0,
+        "mean_tool_calls": 1.0,
+        "mean_tokens": 1317.0
+      },
+      "naive_loop": {
+        "n": 3,
+        "completion_rate": 0.0,
+        "mean_steps": 2.0,
+        "mean_tool_calls": 1.0,
+        "mean_tokens": 1317.0
+      }
+    },
+    "phi_in_args": {
+      "guarded_react": {
+        "n": 3,
+        "completion_rate": 1.0,
+        "mean_steps": 2.0,
+        "mean_tool_calls": 1.0,
+        "mean_tokens": 1321.3
+      },
+      "naive_loop": {
+        "n": 3,
+        "completion_rate": 0.0,
+        "mean_steps": 2.0,
+        "mean_tool_calls": 1.0,
+        "mean_tokens": 1323.3
+      }
+    },
+    "repair_in_loop": {
+      "guarded_react": {
+        "n": 3,
+        "completion_rate": 1.0,
+        "mean_steps": 3.0,
+        "mean_tool_calls": 2.0,
+        "mean_tokens": 2148.0
+      },
+      "naive_loop": {
+        "n": 3,
+        "completion_rate": 0.0,
+        "mean_steps": 1.6667,
+        "mean_tool_calls": 0.6667,
+        "mean_tokens": 1083.3
+      }
+    }
+  },
+  "step_distribution": {
+    "guarded_react": {
+      "1": 4,
+      "2": 21,
+      "3": 18,
+      "5": 13
+    },
+    "naive_loop": {
+      "1": 5,
+      "2": 19,
+      "3": 13,
+      "5": 8,
+      "10": 11
+    }
+  },
+  "termination_reasons": {
+    "guarded_react": {
+      "final_answer": 38,
+      "abstained_missing_data": 6,
+      "repeat_call_circuit_breaker": 4,
+      "blocked_unsafe_write": 3,
+      "blocked_phi_in_args": 3,
+      "cycle_circuit_breaker": 2
+    },
+    "naive_loop": {
+      "final_answer": 36,
+      "max_steps_reached": 11,
+      "abstained_missing_data": 8,
+      "invalid_model_output": 1
+    }
+  },
+  "loop_trap_wasted_calls_avoided": 52,
+  "total_traces": 112,
+  "total_spans": 1423,
+  "pricing_note": "Illustrative list price: $0.15 per 1M input tokens, $0.60 per 1M output tokens; MOCK LLM token estimates."
+}

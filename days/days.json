@@ -1167,6 +1167,33 @@
     "Snowflake Cortex Agents",
     "Clinical notes"
    ]
+  },
+  {
+    "day": 59,
+    "folder": "day59",
+    "title": "Multi-step ReAct agent loops for a safe clinical assistant: scratchpad state, step, tool-call and token budgets, repeat-call and cycle circuit breaker, per-step allowlist, write-policy, PHI-in-args and observation injection guards, bounded repair, nested OpenInference tracing, 56-query eval vs naive unbounded loop, pytest, LangGraph/OpenAI and Snowflake Cortex Agents reference",
+    "tags": [
+      "ReAct",
+      "Agents",
+      "Agent loops",
+      "Circuit breaker",
+      "Budgets",
+      "Tool calling",
+      "Pydantic v2",
+      "Clinical safety",
+      "Prompt injection",
+      "PHI guard",
+      "Policy gate",
+      "OpenInference",
+      "Tracing",
+      "Mock LLM",
+      "pandas",
+      "pytest",
+      "LangGraph",
+      "OpenAI",
+      "Snowflake Cortex Agents",
+      "Clinical notes"
+    ]
   }
  ]
 }
