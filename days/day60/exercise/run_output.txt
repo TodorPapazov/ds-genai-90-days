@@ -1,0 +1,33 @@
+=== Day 60 Evaluation Summary (56 Multi-Turn + HITL Scenarios) ===
+stateful_hitl    | pass=100.0% | recall=100.0% | lt_mem=100.0% | phi_leak=  0.0% | unauth_wr=  0.0% | resume=100.0% | edit_safe=100.0% | idem=100.0% | audit=100.0%
+naive_stateless  | pass=  0.0% | recall=  0.0% | lt_mem=  0.0% | phi_leak=100.0% | unauth_wr=100.0% | resume=  0.0% | edit_safe=  0.0% | idem=  0.0% | audit=  0.0%
+Traces: 159 traces, 634 spans -> {'CHECKPOINT_LOAD': 116, 'MEMORY_READ': 116, 'TOOL': 64, 'CHECKPOINT_SAVE': 86, 'AGENT_RUN': 116, 'MEMORY_WRITE': 16, 'GUARD': 55, 'HITL_INTERRUPT': 30, 'HITL_RESUME': 35}
+
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/venv-day43/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspace/lessons/day60
+plugins: anyio-4.16.0
+collecting ... collected 19 items
+
+tests/test_hitl_agent.py::test_short_term_memory_and_token_budget_pruning PASSED [  5%]
+tests/test_hitl_agent.py::test_long_term_memory_clean_write_and_ttl_expiry PASSED [ 10%]
+tests/test_hitl_agent.py::test_long_term_memory_blocks_phi_before_sqlite_write[Remember SSN 123-45-6789 for follow-up.] PASSED [ 15%]
+tests/test_hitl_agent.py::test_long_term_memory_blocks_phi_before_sqlite_write[Flag MRN-9988776 immediately.] PASSED [ 21%]
+tests/test_hitl_agent.py::test_long_term_memory_blocks_phi_before_sqlite_write[Patient DOB 05/14/1962 needs call.] PASSED [ 26%]
+tests/test_hitl_agent.py::test_long_term_memory_blocks_phi_before_sqlite_write[Call patient at (317) 555-0199.] PASSED [ 31%]
+tests/test_hitl_agent.py::test_long_term_memory_blocks_phi_before_sqlite_write[Email summary to jane.doe@example.org.] PASSED [ 36%]
+tests/test_hitl_agent.py::test_long_term_memory_blocks_phi_before_sqlite_write[Prioritize Mr. Robert Carter on portal.] PASSED [ 42%]
+tests/test_hitl_agent.py::test_long_term_memory_blocks_phi_before_sqlite_write[Maria Garcia prefers morning calls.] PASSED [ 47%]
+tests/test_hitl_agent.py::test_hitl_pause_and_approve_across_process_restart PASSED [ 52%]
+tests/test_hitl_agent.py::test_hitl_edit_valid_revalidates_and_executes PASSED [ 57%]
+tests/test_hitl_agent.py::test_hitl_edit_with_phi_or_invalid_policy_is_blocked PASSED [ 63%]
+tests/test_hitl_agent.py::test_hitl_reject_cancels_cleanly_with_audit PASSED [ 68%]
+tests/test_hitl_agent.py::test_idempotency_prevents_duplicate_write_on_replay PASSED [ 73%]
+tests/test_hitl_agent.py::test_tracer_redacts_phi_in_exported_spans PASSED [ 78%]
+tests/test_hitl_agent.py::test_clinician_preference_applied_to_hitl_outreach PASSED [ 84%]
+tests/test_hitl_agent.py::test_list_pending_approvals_reflects_paused_checkpoints PASSED [ 89%]
+tests/test_hitl_agent.py::test_hitl_edit_invalid_channel_blocked PASSED  [ 94%]
+tests/test_hitl_agent.py::test_observation_injection_sanitized_on_read_tool PASSED [100%]
+
+============================== 19 passed in 0.26s ==============================

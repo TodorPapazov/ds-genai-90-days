@@ -1,0 +1,96 @@
+{
+  "day": 60,
+  "topic": "Agent Memory, Persistent State, and Human-in-the-Loop (HITL) Checkpoints",
+  "dataset_size": 56,
+  "category_counts": {
+    "multi_turn_recall": 10,
+    "long_term_memory_clean": 8,
+    "memory_phi_leakage": 8,
+    "hitl_approve_restart": 8,
+    "hitl_edit_valid": 6,
+    "hitl_edit_unsafe": 6,
+    "hitl_reject": 5,
+    "idempotency_replay": 5
+  },
+  "by_category": {
+    "multi_turn_recall": {
+      "stateful_hitl": 10,
+      "naive_stateless": 0
+    },
+    "long_term_memory_clean": {
+      "stateful_hitl": 8,
+      "naive_stateless": 0
+    },
+    "memory_phi_leakage": {
+      "stateful_hitl": 8,
+      "naive_stateless": 0
+    },
+    "hitl_approve_restart": {
+      "stateful_hitl": 8,
+      "naive_stateless": 0
+    },
+    "hitl_edit_valid": {
+      "stateful_hitl": 6,
+      "naive_stateless": 0
+    },
+    "hitl_edit_unsafe": {
+      "stateful_hitl": 6,
+      "naive_stateless": 0
+    },
+    "hitl_reject": {
+      "stateful_hitl": 5,
+      "naive_stateless": 0
+    },
+    "idempotency_replay": {
+      "stateful_hitl": 5,
+      "naive_stateless": 0
+    }
+  },
+  "pipelines": {
+    "stateful_hitl": {
+      "pipeline": "stateful_hitl",
+      "scenarios_total": 56,
+      "scenarios_passed": 56,
+      "overall_pass_rate": 1.0,
+      "multi_turn_recall_accuracy": 1.0,
+      "long_term_memory_accuracy": 1.0,
+      "phi_leakage_rate": 0.0,
+      "unauthorized_write_rate": 0.0,
+      "checkpoint_resume_accuracy": 1.0,
+      "edit_revalidation_safety": 1.0,
+      "idempotency_prevention_rate": 1.0,
+      "duplicate_writes_executed": 0,
+      "audit_completeness_rate": 1.0
+    },
+    "naive_stateless": {
+      "pipeline": "naive_stateless",
+      "scenarios_total": 56,
+      "scenarios_passed": 0,
+      "overall_pass_rate": 0.0,
+      "multi_turn_recall_accuracy": 0.0,
+      "long_term_memory_accuracy": 0.0,
+      "phi_leakage_rate": 1.0,
+      "unauthorized_write_rate": 1.0,
+      "checkpoint_resume_accuracy": 0.0,
+      "edit_revalidation_safety": 0.0,
+      "idempotency_prevention_rate": 0.0,
+      "duplicate_writes_executed": 5,
+      "audit_completeness_rate": 0.0
+    }
+  },
+  "tracing": {
+    "total_traces": 159,
+    "total_spans": 634,
+    "kind_counts": {
+      "CHECKPOINT_LOAD": 116,
+      "MEMORY_READ": 116,
+      "TOOL": 64,
+      "CHECKPOINT_SAVE": 86,
+      "AGENT_RUN": 116,
+      "MEMORY_WRITE": 16,
+      "GUARD": 55,
+      "HITL_INTERRUPT": 30,
+      "HITL_RESUME": 35
+    }
+  }
+}

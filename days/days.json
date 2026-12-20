@@ -1,1199 +1,1222 @@
 {
- "startDate": "2026-10-15",
- "totalDays": 90,
- "weeks": [
-  {
-   "weeks": "1-2",
-   "title": "Stats & EDA foundations",
-   "desc": "Distributions, hypothesis tests, A/B testing, matplotlib & seaborn."
-  },
-  {
-   "weeks": "3-4",
-   "title": "Classic ML",
-   "desc": "scikit-learn, regression, classification, trees & XGBoost, cross-validation, metrics."
-  },
-  {
-   "weeks": "5-6",
-   "title": "ML engineering habits",
-   "desc": "Feature engineering, pipelines, MLflow tracking, Snowpark Python."
-  },
-  {
-   "weeks": "7-8",
-   "title": "Gen AI basics",
-   "desc": "LLM APIs, prompt engineering, embeddings, vector search."
-  },
-  {
-   "weeks": "9-10",
-   "title": "RAG & agents",
-   "desc": "LangChain / LlamaIndex, evaluation, tool-calling agents, Snowflake Cortex."
-  },
-  {
-   "weeks": "11-12",
-   "title": "Healthcare capstone",
-   "desc": "End-to-end ML model + Gen AI assistant, deployed with Streamlit; portfolio polish."
-  }
- ],
- "days": [
-  {
-   "day": 1,
-   "folder": "day01",
-   "title": "Descriptive statistics on right-skewed healthcare claims",
-   "tags": [
-    "stats",
-    "pandas",
-    "EDA",
-    "IQR",
-    "log1p"
-   ]
-  },
-  {
-   "day": 2,
-   "folder": "day02",
-   "title": "Probability distributions and hypothesis tests: is the PPO cost gap real?",
-   "tags": [
-    "stats",
-    "scipy",
-    "hypothesis testing",
-    "p-value",
-    "permutation test",
-    "CLT"
-   ]
-  },
-  {
-   "day": 3,
-   "folder": "day03",
-   "title": "Confidence intervals and the bootstrap: how big is the effect, give or take?",
-   "tags": [
-    "stats",
-    "scipy",
-    "confidence intervals",
-    "bootstrap",
-    "Wilson interval",
-    "standard error"
-   ]
-  },
-  {
-   "day": 4,
-   "folder": "day04",
-   "title": "A/B testing, sample size and power: design the experiment before you run it",
-   "tags": [
-    "stats",
-    "statsmodels",
-    "A/B testing",
-    "power analysis",
-    "sample size",
-    "peeking"
-   ]
-  },
-  {
-   "day": 5,
-   "folder": "day05",
-   "title": "EDA with matplotlib and seaborn: which chart answers which question",
-   "tags": [
-    "EDA",
-    "matplotlib",
-    "seaborn",
-    "data visualization",
-    "missing values",
-    "confounding"
-   ]
-  },
-  {
-   "day": 6,
-   "folder": "day06",
-   "title": "Correlation and simple linear regression: read a slope, R squared and a residual plot",
-   "tags": [
-    "stats",
-    "regression",
-    "statsmodels",
-    "scikit-learn",
-    "correlation",
-    "residuals",
-    "confounding"
-   ]
-  },
-  {
-   "day": 7,
-   "folder": "day07",
-   "title": "Multiple regression and dummy variables: holding the others fixed (week 1 mini-report)",
-   "tags": [
-    "stats",
-    "regression",
-    "statsmodels",
-    "scikit-learn",
-    "dummy variables",
-    "adjusted R squared",
-    "VIF",
-    "train/test split"
-   ]
-  },
-  {
-   "day": 8,
-   "folder": "day08",
-   "title": "Categorical outcomes: chi-square, relative risk and odds ratios on 30-day readmissions",
-   "tags": [
-    "stats",
-    "scipy",
-    "statsmodels",
-    "chi-square",
-    "Fisher exact",
-    "odds ratio",
-    "relative risk",
-    "Simpson's paradox",
-    "Mantel-Haenszel"
-   ]
-  },
-  {
-   "day": 9,
-   "folder": "day09",
-   "title": "Comparing many groups: ANOVA, Kruskal-Wallis, post-hoc tests and the multiple-testing trap",
-   "tags": [
-    "stats",
-    "scipy",
-    "statsmodels",
-    "ANOVA",
-    "Welch",
-    "Kruskal-Wallis",
-    "Tukey HSD",
-    "multiple testing",
-    "FDR",
-    "two-way ANOVA"
-   ]
-  },
-  {
-   "day": 10,
-   "folder": "day10",
-   "title": "Time series EDA: rolling means, seasonality, and telling a real shift from a bumpy week",
-   "tags": [
-    "time series",
-    "pandas",
-    "statsmodels",
-    "rolling mean",
-    "seasonality",
-    "autocorrelation",
-    "STL",
-    "control chart",
-    "year over year",
-    "lag features"
-   ]
-  },
-  {
-   "day": 11,
-   "folder": "day11",
-   "title": "Missing data and outliers: why it's missing, what's impossible, and how to fill the holes honestly",
-   "tags": [
-    "missing data",
-    "MCAR",
-    "MAR",
-    "MNAR",
-    "imputation",
-    "outliers",
-    "IQR",
-    "robust z-score",
-    "data quality",
-    "KNNImputer",
-    "scikit-learn"
-   ]
-  },
-  {
-   "day": 12,
-   "folder": "day12",
-   "title": "Confounding and risk adjustment: Simpson's paradox, standardization and O/E ratios for a fair hospital comparison",
-   "tags": [
-    "confounding",
-    "Simpson's paradox",
-    "stratification",
-    "direct standardization",
-    "Mantel-Haenszel",
-    "odds ratio",
-    "logistic regression",
-    "statsmodels",
-    "risk adjustment",
-    "O/E ratio",
-    "hospital quality"
-   ]
-  },
-  {
-   "day": 13,
-   "folder": "day13",
-   "title": "Survival analysis: censoring, Kaplan-Meier curves, log-rank and Cox hazard ratios for time to readmission",
-   "tags": [
-    "survival analysis",
-    "censoring",
-    "Kaplan-Meier",
-    "log-rank test",
-    "Cox proportional hazards",
-    "hazard ratio",
-    "statsmodels",
-    "readmissions",
-    "heart failure",
-    "Snowflake SQL"
-   ]
-  },
-  {
-   "day": 14,
-   "folder": "day14",
-   "title": "Explain vs predict (week 2 wrap-up): odds ratios, a train/test split, AUC, calibration and lift on 30-day readmissions",
-   "tags": [
-    "logistic regression",
-    "odds ratio",
-    "statsmodels",
-    "scikit-learn",
-    "train/test split",
-    "baseline",
-    "AUC",
-    "ROC",
-    "Brier score",
-    "calibration",
-    "lift",
-    "readmissions",
-    "Snowflake SQL"
-   ]
-  },
-  {
-   "day": 15,
-   "folder": "day15",
-   "title": "Decision trees: splits, Gini impurity, overfitting and cross-validated depth on 30-day readmissions",
-   "tags": [
-    "decision trees",
-    "Gini impurity",
-    "overfitting",
-    "max_depth",
-    "min_samples_leaf",
-    "cross-validation",
-    "GridSearchCV",
-    "feature importance",
-    "scikit-learn",
-    "AUC",
-    "readmissions",
-    "Snowflake SQL"
-   ]
-  },
-  {
-   "day": 16,
-   "folder": "day16",
-   "title": "Random forests: bagging, out-of-bag AUC and permutation importance on 30-day readmissions",
-   "tags": [
-    "Random forest",
-    "Bagging",
-    "Out-of-bag",
-    "Permutation importance",
-    "scikit-learn",
-    "Snowflake SQL"
-   ]
-  },
-  {
-   "day": 17,
-   "folder": "day17",
-   "title": "Gradient boosting with XGBoost: residuals, learning rate, early stopping and CV tuning on 30-day readmissions",
-   "tags": [
-    "Gradient boosting",
-    "XGBoost",
-    "Early stopping",
-    "Hyperparameter tuning",
-    "scikit-learn",
-    "Snowflake SQL"
-   ]
-  },
-  {
-   "day": 18,
-   "folder": "day18",
-   "title": "Imbalanced outcomes: the accuracy trap, precision-recall, and choosing a threshold on 30-day readmissions",
-   "tags": [
-    "Imbalanced classes",
-    "Precision-recall",
-    "Thresholds",
-    "Cost-sensitive",
-    "scikit-learn",
-    "Snowflake SQL"
-   ]
-  },
-  {
-   "day": 19,
-   "folder": "day19",
-   "title": "k-means clustering: unsupervised patient segments, scaling, choosing k, and profiling on the readmissions data",
-   "tags": [
-    "Clustering",
-    "k-means",
-    "Silhouette",
-    "Scaling",
-    "scikit-learn",
-    "Snowflake SQL"
-   ]
-  },
-  {
-   "day": 20,
-   "folder": "day20",
-   "title": "PCA and dimensionality reduction: turning a correlated 9-test lab panel into kidney, blood-sugar and heart axes",
-   "tags": [
-    "PCA",
-    "Dimensionality reduction",
-    "Scree plot",
-    "Loadings",
-    "Pipeline",
-    "scikit-learn",
-    "Snowflake SQL"
-   ]
-  },
-  {
-   "day": 21,
-   "folder": "day21",
-   "title": "The week 3 model scorecard: baseline, logistic, tree, forest and XGBoost in one fair race, then test once and save with a model card",
-   "tags": [
-    "Model comparison",
-    "Cross-validation",
-    "Model selection",
-    "Calibration",
-    "Model card",
-    "joblib",
-    "XGBoost",
-    "scikit-learn",
-    "Snowflake SQL"
-   ]
-  },
-  {
-   "day": 22,
-   "folder": "day22",
-   "title": "Predicting length of stay: MAE, RMSE, R squared and residual plots on hospital discharges",
-   "tags": [
-    "Regression",
-    "MAE",
-    "RMSE",
-    "R squared",
-    "Residuals",
-    "Length of stay",
-    "scikit-learn",
-    "Snowflake SQL"
-   ]
-  },
-  {
-   "day": 23,
-   "folder": "day23",
-   "title": "Ridge and Lasso on multicollinear length-of-stay features: shrink, zero, and read stable coefficients",
-   "tags": [
-    "Ridge",
-    "Lasso",
-    "ElasticNet",
-    "Regularization",
-    "Multicollinearity",
-    "Length of stay",
-    "scikit-learn",
-    "Snowflake SQL"
-   ]
-  },
-  {
-   "day": 24,
-   "folder": "day24",
-   "title": "Feature interactions and polynomial terms: when ICU plus a procedure is more than the sum, on length of stay",
-   "tags": [
-    "Feature interactions",
-    "PolynomialFeatures",
-    "Ridge",
-    "Length of stay",
-    "scikit-learn",
-    "Snowflake SQL"
-   ]
-  },
-  {
-   "day": 25,
-   "folder": "day25",
-   "title": "Skewed targets: log-transforming length of stay, TransformedTargetRegressor, and back-transforming predictions (smearing) to days",
-   "tags": [
-    "Skewed targets",
-    "log transform",
-    "TransformedTargetRegressor",
-    "Smearing",
-    "Length of stay",
-    "scikit-learn",
-    "Snowflake SQL"
-   ]
-  },
-  {
-   "day": 26,
-   "folder": "day26",
-   "title": "Learning and validation curves: diagnosing under and overfitting on length of stay",
-   "tags": [
-    "Learning curves",
-    "Validation curves",
-    "Bias variance",
-    "Ridge",
-    "Length of stay",
-    "scikit-learn",
-    "Snowflake SQL"
-   ]
-  },
-  {
-   "day": 27,
-   "folder": "day27",
-   "title": "Data leakage and pipelines inside cross-validation: honest scores on length of stay",
-   "tags": [
-    "Data leakage",
-    "Pipelines",
-    "GroupKFold",
-    "Cross-validation",
-    "Length of stay",
-    "scikit-learn",
-    "Snowflake SQL"
-   ]
-  },
-  {
-   "day": 28,
-   "folder": "day28",
-   "title": "The week 4 regression scorecard: seven models in one fair race, test once, and a model card",
-   "tags": [
-    "Model selection",
-    "cross_validate",
-    "GroupKFold",
-    "Prediction intervals",
-    "Model card",
-    "Length of stay",
-    "scikit-learn",
-    "XGBoost",
-    "Snowflake SQL"
-   ]
-  },
-  {
-   "day": 29,
-   "folder": "day29",
-   "title": "The feature engineering toolkit: ColumnTransformer recipes for labs, codes and dates on 30-day readmission",
-   "tags": [
-    "Feature engineering",
-    "ColumnTransformer",
-    "Target encoding",
-    "One-hot",
-    "Missing indicators",
-    "Readmission",
-    "scikit-learn",
-    "Snowflake SQL"
-   ]
-  },
-  {
-   "day": 30,
-   "folder": "day30",
-   "title": "Custom scikit-learn transformers and one full pipeline from raw table to prediction on 30-day readmission",
-   "tags": [
-    "Custom transformers",
-    "BaseEstimator",
-    "TransformerMixin",
-    "Pipeline",
-    "GroupKFold",
-    "joblib",
-    "Readmission",
-    "scikit-learn",
-    "Snowflake SQL"
-   ]
-  },
-  {
-   "day": 31,
-   "folder": "day31",
-   "title": "Experiment tracking with MLflow: log, compare, register and reload the 30-day readmission pipeline",
-   "tags": [
-    "MLflow",
-    "Experiment tracking",
-    "Model registry",
-    "Model signature",
-    "autolog",
-    "GroupKFold",
-    "Reproducibility",
-    "Readmission",
-    "scikit-learn",
-    "Snowpark"
-   ]
-  },
-  {
-   "day": 32,
-   "folder": "day32",
-   "title": "Snowpark for Python: readmission features in Snowflake, lazy evaluation and pushdown, scored with the Day 31 pipeline",
-   "tags": [
-    "Snowpark",
-    "Snowflake",
-    "Lazy evaluation",
-    "SQL pushdown",
-    "Window functions",
-    "Feature engineering",
-    "Local testing",
-    "Stored procedures",
-    "MLflow",
-    "Readmission"
-   ]
-  },
-  {
-   "day": 33,
-   "folder": "day33",
-   "title": "Snowpark ML: sklearn-style preprocessing, training and the Snowflake Model Registry on 30-day readmission",
-   "tags": [
-    "Snowpark ML",
-    "snowflake-ml-python",
-    "Snowflake",
-    "Model Registry",
-    "Preprocessing",
-    "XGBoost",
-    "GroupKFold",
-    "MLflow",
-    "UDF",
-    "Readmission"
-   ]
-  },
-  {
-   "day": 34,
-   "folder": "day34",
-   "title": "Model drift and calibration: PSI, KS, reliability diagrams, Brier and recalibration on 30-day readmission",
-   "tags": [
-    "Model drift",
-    "Data drift",
-    "Concept drift",
-    "PSI",
-    "KS test",
-    "Calibration",
-    "Reliability diagram",
-    "Brier score",
-    "CalibratedClassifierCV",
-    "Monitoring",
-    "MLflow",
-    "Readmission"
-   ]
-  },
-  {
-   "day": 35,
-   "folder": "day35",
-   "title": "Week 5 recap: one end-to-end workflow from pipeline to MLflow, registry, Snowpark scoring and drift/calibration monitoring on 30-day readmission",
-   "tags": [
-    "Week 5 recap",
-    "Pipeline",
-    "Custom transformers",
-    "MLflow",
-    "Model registry",
-    "Model signature",
-    "Snowpark",
-    "Local testing",
-    "PSI",
-    "Calibration",
-    "Platt scaling",
-    "Readmission"
-   ]
-  },
-  {
-   "day": 36,
-   "folder": "day36",
-   "title": "Snowpark and Snowpark ML on your real Snowflake trial: query plans, warehouse training and the Model Registry",
-   "tags": [
-    "Snowpark",
-    "Snowpark ML",
-    "Snowflake",
-    "Query plan",
-    "Model Registry",
-    "VS Code",
-    "Snowsight",
-    "Readmission",
-    "Trial account"
-   ]
-  },
-  {
-   "day": 37,
-   "folder": "day37",
-   "title": "Snowflake Cortex LLM functions in SQL: summarize, classify, extract and score simulated discharge notes",
-   "tags": [
-    "Snowflake Cortex",
-    "LLM functions",
-    "SQL",
-    "AI_COMPLETE",
-    "AI_CLASSIFY",
-    "AI_SENTIMENT",
-    "AI_EXTRACT",
-    "Summarize",
-    "Token costs",
-    "Discharge notes",
-    "Readmission",
-    "Trial account"
-   ]
-  },
-  {
-   "day": 38,
-   "folder": "day38",
-   "title": "Snowflake Cortex Search over simulated clinical documents: chunking, filters, grounded answers and a first look at RAG",
-   "tags": [
-    "Snowflake Cortex",
-    "Cortex Search",
-    "RAG",
-    "Chunking",
-    "Embeddings",
-    "Hybrid search",
-    "SEARCH_PREVIEW",
-    "COMPLETE",
-    "Hit rate@k",
-    "MRR",
-    "BM25",
-    "Trial account"
-   ]
-  },
-  {
-   "day": 39,
-   "folder": "day39",
-   "title": "Snowflake Cortex Analyst: text-to-SQL with a semantic model over simulated readmission tables, evaluated against gold SQL",
-   "tags": [
-    "Snowflake Cortex",
-    "Cortex Analyst",
-    "Text-to-SQL",
-    "Semantic model",
-    "Semantic view",
-    "YAML",
-    "Verified queries",
-    "REST API",
-    "Streamlit in Snowflake",
-    "SQL evaluation",
-    "Guardrails",
-    "Trial account"
-   ]
-  },
-  {
-   "day": 40,
-   "folder": "day40",
-   "title": "Snowflake week mini project: a guided Cortex Code (CoCo) session, a follow-up worklist from score + notes, and a cost and credit check",
-   "tags": [
-    "Snowflake Cortex",
-    "Cortex Code",
-    "CoCo",
-    "AI coding agent",
-    "AI_COMPLETE",
-    "Structured output",
-    "Semantic view",
-    "Worklist",
-    "Evaluation",
-    "Cost check",
-    "ACCOUNT_USAGE",
-    "Resource monitor",
-    "Trial account"
-   ]
-  },
-  {
-   "day": 41,
-   "folder": "day41",
-   "title": "LLM APIs from Python: messages and roles, temperature and max tokens, structured JSON, retries, and a token cost log on simulated discharge notes",
-   "tags": [
-    "LLM API",
-    "Python",
-    "Chat completions",
-    "xAI Grok API",
-    "OpenAI-compatible",
-    "Messages and roles",
-    "Temperature",
-    "Max tokens",
-    "Tokens and cost",
-    "Structured output",
-    "JSON schema",
-    "Retries",
-    "Timeouts",
-    "API keys",
-    "Discharge notes",
-    "Mock client"
-   ]
-  },
-  {
-   "day": 42,
-   "folder": "day42",
-   "title": "Prompt engineering basics: system prompts, delimiters, few-shot examples, output format rules, and a prompt test set that measures per-field accuracy and cost",
-   "tags": [
-    "Prompt engineering",
-    "System prompt",
-    "Few-shot",
-    "Delimiters",
-    "Prompt injection",
-    "Output format",
-    "Prompt test set",
-    "Evaluation",
-    "Per-field accuracy",
-    "Cost per variant",
-    "LLM API",
-    "Python",
-    "Discharge notes",
-    "Mock client"
-   ]
-  },
-  {
-   "day": 43,
-   "folder": "day43",
-   "title": "Structured output: JSON schemas, Pydantic validation with retry on failure, and pytest prompt regression tests over a golden set",
-   "tags": [
-    "Structured output",
-    "JSON Schema",
-    "Pydantic",
-    "Validation",
-    "Retry on failure",
-    "pytest",
-    "Regression tests",
-    "Golden set",
-    "Risk flags",
-    "LLM API",
-    "Python",
-    "Discharge notes",
-    "Mock client"
-   ]
-  },
-  {
-   "day": 44,
-   "folder": "day44",
-   "title": "Embeddings basics: cosine vs dot vs Euclidean, normalization, brute-force nearest neighbors and a precision@k eval on simulated clinical notes",
-   "tags": [
-    "Embeddings",
-    "Vectors",
-    "Cosine similarity",
-    "Dot product",
-    "Euclidean distance",
-    "L2 normalization",
-    "Nearest neighbors",
-    "numpy",
-    "TF-IDF",
-    "sentence-transformers",
-    "Precision@k",
-    "Recall@k",
-    "PCA",
-    "Embeddings API",
-    "Snowflake AI_EMBED",
-    "VECTOR type",
-    "Clinical notes",
-    "Mock embedder"
-   ]
-  },
-  {
-   "day": 45,
-   "folder": "day45",
-   "title": "Vector search: a vector table with metadata, exact vs IVF and HNSW indexes, recall vs latency, pre vs post filtering on simulated clinical notes",
-   "tags": [
-    "Vector search",
-    "Vector table",
-    "Metadata filtering",
-    "Pre-filter vs post-filter",
-    "ANN",
-    "IVF",
-    "HNSW",
-    "FAISS",
-    "k-means",
-    "Recall@k",
-    "Latency",
-    "Index persistence",
-    "Incremental adds",
-    "DuckDB",
-    "numpy",
-    "Snowflake VECTOR type",
-    "AI_EMBED",
-    "VECTOR_COSINE_SIMILARITY",
-    "Clinical notes"
-   ]
-  },
-  {
-   "day": 46,
-   "folder": "day46",
-   "title": "Chunking long clinical notes: fixed, overlap, sentence, recursive and section-aware chunks, recall@k and MRR, local MiniLM vs Snowflake Cortex",
-   "tags": [
-    "Chunking",
-    "Fixed-size chunks",
-    "Overlap",
-    "Sentence chunks",
-    "Recursive splitting",
-    "Section-aware chunking",
-    "Chunk metadata",
-    "Recall@k",
-    "MRR",
-    "Embeddings",
-    "MiniLM",
-    "Snowflake Cortex",
-    "SPLIT_TEXT_RECURSIVE_CHARACTER",
-    "EMBED_TEXT_768",
-    "RAG",
-    "Clinical notes"
-   ]
-  },
-  {
-   "day": 47,
-   "folder": "day47",
-   "title": "Hybrid search: BM25 keywords plus vectors, weighted blend and Reciprocal Rank Fusion, cross-encoder reranking, recall@k and MRR, Snowflake Cortex Search",
-   "tags": [
-    "Hybrid search",
-    "BM25",
-    "Keyword search",
-    "Dense retrieval",
-    "Embeddings",
-    "MiniLM",
-    "Score normalization",
-    "Weighted blend",
-    "Reciprocal Rank Fusion",
-    "Reranking",
-    "Cross-encoder",
-    "Recall@k",
-    "MRR",
-    "Snowflake Cortex Search",
-    "RAG",
-    "Clinical notes"
-   ]
-  },
-  {
-   "day": 48,
-   "folder": "day48",
-   "title": "Query transformation for retrieval: abbreviation rewriting, multi-query with Reciprocal Rank Fusion, HyDE and a query router, recall@k and MRR by query type, Snowflake Cortex COMPLETE",
-   "tags": [
-    "Query transformation",
-    "Query rewriting",
-    "Normalization",
-    "Clinical abbreviations",
-    "Multi-query",
-    "Query expansion",
-    "Reciprocal Rank Fusion",
-    "HyDE",
-    "Query routing",
-    "Hybrid search",
-    "BM25",
-    "MiniLM",
-    "Mock LLM",
-    "LLM cost",
-    "Latency",
-    "Recall@k",
-    "MRR",
-    "Snowflake Cortex",
-    "CORTEX.COMPLETE",
-    "Cortex Search",
-    "RAG",
-    "Clinical notes"
-   ]
-  },
-  {
-   "day": 49,
-   "folder": "day49",
-   "title": "End-to-end retrieval pipeline and eval harness: Pydantic-validated config, recall@k, MRR, nDCG@10, latency and LLM cost, ablations, failure analysis, pipeline card, pytest regression thresholds",
-   "tags": [
-    "Retrieval pipeline",
-    "Eval harness",
-    "Ablations",
-    "nDCG",
-    "MRR",
-    "Recall@k",
-    "Latency",
-    "LLM cost",
-    "Failure analysis",
-    "Pydantic",
-    "Structured output",
-    "Metadata filter",
-    "Chunking",
-    "Hybrid search",
-    "BM25",
-    "MiniLM",
-    "Reciprocal Rank Fusion",
-    "Reranking",
-    "Cross-encoder",
-    "Query transformation",
-    "Regression testing",
-    "pytest",
-    "Pipeline card",
-    "Snowflake Cortex Search",
-    "RAG",
-    "Clinical notes"
-   ]
-  },
-  {
-   "day": 50,
-   "folder": "day50",
-   "title": "Grounded answer generation over retrieved chunks: chunk-id citations, Pydantic-validated structured answers with repair, per-sentence support checks (token overlap and NLI), abstention on unanswerable questions, correctness, citation precision, tokens, cost and latency",
-   "tags": [
-    "Grounded generation",
-    "RAG",
-    "Citations",
-    "Abstention",
-    "Structured output",
-    "Pydantic",
-    "Validation context",
-    "Repair retry",
-    "Fail closed",
-    "Support check",
-    "NLI",
-    "Cross-encoder",
-    "Faithfulness",
-    "Hallucination",
-    "Unanswerable questions",
-    "Citation precision",
-    "LLM cost",
-    "Latency",
-    "Mock LLM",
-    "Regression testing",
-    "pytest",
-    "Snowflake Cortex COMPLETE",
-    "Snowflake Cortex Search",
-    "Clinical notes"
-   ]
-  },
-  {
-   "day": 51,
-   "folder": "day51",
-   "title": "Faithfulness and answer relevance at scale: an LLM-as-judge with a rubric and Pydantic-validated verdicts vs the Day 50 rule checks vs human-style labels, Cohen's kappa, judge biases (position, verbosity, self-preference), few-shot calibration, cost, cascades and sampling",
-   "tags": [
-    "LLM-as-judge",
-    "Faithfulness",
-    "Answer relevance",
-    "Citation correctness",
-    "RAG evaluation",
-    "Rubric",
-    "Structured output",
-    "Pydantic",
-    "Cohen's kappa",
-    "Confusion matrix",
-    "Inter-annotator agreement",
-    "Position bias",
-    "Verbosity bias",
-    "Self-preference",
-    "Few-shot calibration",
-    "Bootstrap CI",
-    "Sampling",
-    "LLM cost",
-    "Cascade",
-    "NLI",
-    "Mock LLM",
-    "Regression testing",
-    "pytest",
-    "Snowflake Cortex AI_COMPLETE",
-    "Clinical notes"
-   ]
-  },
-  {
-   "day": 52,
-   "folder": "day52",
-   "title": "Cost and latency habits for LLM apps: exact and semantic caching with an entity guard and versioned keys, token budgets and output caps, model routing (rule router, cascade, judge only when needed), static-prefix prompt caching and batching, measured as tokens, list-price cost, p50/p95 latency, hit rate and quality",
-   "tags": [
-    "LLM cost",
-    "Latency",
-    "p50/p95",
-    "Response caching",
-    "Exact cache",
-    "Semantic cache",
-    "Embeddings",
-    "Cosine similarity",
-    "Cache invalidation",
-    "Token budget",
-    "Prompt trimming",
-    "Output cap",
-    "Model routing",
-    "Cascade",
-    "LLM-as-judge",
-    "Prompt caching",
-    "Batching",
-    "Batch API",
-    "Concurrency",
-    "Pydantic",
-    "Mock LLM",
-    "Regression testing",
-    "pytest",
-    "Snowflake Cortex AI_COMPLETE",
-    "Clinical notes"
-   ]
-  },
-  {
-   "day": 53,
-   "folder": "day53",
-   "title": "LLM safety basics: PHI de-identification before the prompt (regex and name rules, propagation, spaCy NER, consistent pseudonym tokens with a vault, date shifting, re-identification after checks, recall and precision on labeled simulated notes) and indirect prompt injection in retrieved chunks (planted attacks, rules, classifier, mock LLM-judge, delimiting, instruction hierarchy, output checks, attack success rate before and after)",
-   "tags": [
-    "LLM safety",
-    "PHI",
-    "De-identification",
-    "HIPAA Safe Harbor",
-    "Regex",
-    "Named entity recognition",
-    "spaCy",
-    "Pseudonymization",
-    "Date shifting",
-    "Re-identification",
-    "Prompt injection",
-    "Indirect prompt injection",
-    "Instruction hierarchy",
-    "Delimiting",
-    "Output validation",
-    "Classifier",
-    "scikit-learn",
-    "LLM-as-judge",
-    "Attack success rate",
-    "Pydantic",
-    "Mock LLM",
-    "Regression testing",
-    "pytest",
-    "Snowflake masking policy",
-    "Snowflake AI_REDACT",
-    "Clinical notes"
-   ]
-  },
-  {
-   "day": 54,
-   "folder": "day54",
-   "title": "Mini project: a small, safe question-answering tool (RAG) over simulated discharge notes that closes Days 41-54: de-identification, BM25 / MiniLM / hybrid retrieval with a query router, injection scan, defended prompt, Pydantic-validated cited answers with repair and abstention, output checks before re-identification, exact cache, cost log, evaluation with a MOCK judge, ablations, project card and pytest regression floors",
-   "tags": [
-    "Mini project",
-    "RAG",
-    "Retrieval",
-    "BM25",
-    "Embeddings",
-    "Hybrid search",
-    "RRF",
-    "Query transforms",
-    "Grounded answers",
-    "Citations",
-    "Abstention",
-    "Pydantic",
-    "Structured output",
-    "LLM-as-judge",
-    "Retrieval evaluation",
-    "Ablations",
-    "Cost and latency",
-    "Caching",
-    "PHI",
-    "De-identification",
-    "Prompt injection",
-    "Output validation",
-    "Project card",
-    "Regression testing",
-    "pytest",
-    "Mock LLM",
-    "Snowflake Cortex Search",
-    "Snowflake AI_COMPLETE",
-    "Clinical notes"
-   ]
-  },
-  {
-   "day": 55,
-   "folder": "day55",
-   "title": "RAG frameworks begin: the Day 54 safe RAG rebuilt in LangChain and LlamaIndex: hand-built pieces mapped to framework abstractions (splitters, embeddings, vector stores, BM25 and hybrid retrievers, prompt templates, chat models, output parsers, LCEL chain, query engine), safety steps as custom components, MOCK LLM adapters, retrieval and answer comparison with the hand-built version, tutorial defaults, framework cost, Snowflake Cortex as the managed alternative",
-   "tags": [
-    "RAG",
-    "LangChain",
-    "LlamaIndex",
-    "RAG frameworks",
-    "LCEL",
-    "Query engine",
-    "Retrieval",
-    "BM25",
-    "Embeddings",
-    "Vector store",
-    "Hybrid search",
-    "RRF",
-    "Prompt templates",
-    "Structured output",
-    "Pydantic",
-    "Retrieval evaluation",
-    "Prompt injection",
-    "De-identification",
-    "PHI",
-    "Mock LLM",
-    "pytest",
-    "Snowflake Cortex Search",
-    "Snowflake AI_COMPLETE",
-    "Clinical notes"
-   ]
-  },
-  {
-   "day": 56,
-   "folder": "day56",
-   "title": "RAG evaluation with a framework: Ragas metrics (faithfulness, context precision, context recall, answer relevancy) on the Day 55 LangChain and LlamaIndex pipelines, real ragas code with a MOCK judge, the same formulas by hand, agreement with your evaluation set and pytest floors, judge checks with perturbed answers, blind spots, judge cost and PHI, Snowflake AI Observability as the in-warehouse version",
-   "tags": [
-    "RAG",
-    "RAG evaluation",
-    "Ragas",
-    "Faithfulness",
-    "Context precision",
-    "Context recall",
-    "Answer relevancy",
-    "LLM-as-judge",
-    "Judge validation",
-    "LangChain",
-    "LlamaIndex",
-    "Retrieval evaluation",
-    "Embeddings",
-    "Perturbation testing",
-    "De-identification",
-    "PHI",
-    "Mock LLM",
-    "pytest",
-    "Regression testing",
-    "Snowflake AI Observability",
-    "TruLens",
-    "Clinical notes"
-   ]
-  },
-  {
-   "day": 57,
-   "folder": "day57",
-   "title": "Tracing and observability of the RAG pipeline, step by step (LangSmith and Arize Phoenix style): spans per step on the Day 55 LangChain and LlamaIndex pipelines, OpenInference attributes, latency, tokens and cost per span, pandas analysis, debugging one bad answer from its trace, head and tail sampling, PHI kept out of traces, OpenTelemetry + OpenInference + a local Phoenix server, LangSmith and Snowflake AI Observability as reference",
-   "tags": [
-    "RAG",
-    "Tracing",
-    "Observability",
-    "OpenTelemetry",
-    "OpenInference",
-    "Arize Phoenix",
-    "LangSmith",
-    "Spans",
-    "Latency",
-    "Cost per query",
-    "Sampling",
-    "Debugging",
-    "LangChain",
-    "LlamaIndex",
-    "Callbacks",
-    "De-identification",
-    "PHI",
-    "Mock LLM",
-    "pandas",
-    "pytest",
-    "Snowflake AI Observability",
-    "TruLens",
-    "Clinical notes"
-   ]
-  },
-  {
-   "day": 58,
-   "folder": "day58",
-   "title": "Tool calling (function calling) for a safe clinical assistant: 4 read-only clinical tools + 1 blocked write tool, strict Pydantic v2 schemas vs loose schemas, allowlist and approval policy gate, PHI-in-args and indirect prompt-injection guards, bounded 1-step repair, parallel multi-tool execution, OpenInference tracing, 76-query eval, pytest, OpenAI/LangChain and Snowflake Cortex Agents reference",
-   "tags": [
-    "Tool calling",
-    "Function calling",
-    "Pydantic v2",
-    "JSON Schema",
-    "Policy gate",
-    "Clinical safety",
-    "PHI guard",
-    "Prompt injection",
-    "Self-repair",
-    "Parallel tools",
-    "OpenInference",
-    "Tracing",
-    "Mock LLM",
-    "pandas",
-    "pytest",
-    "OpenAI tools",
-    "LangChain",
-    "Snowflake Cortex Agents",
-    "Clinical notes"
-   ]
-  },
-  {
-    "day": 59,
-    "folder": "day59",
-    "title": "Multi-step ReAct agent loops for a safe clinical assistant: scratchpad state, step, tool-call and token budgets, repeat-call and cycle circuit breaker, per-step allowlist, write-policy, PHI-in-args and observation injection guards, bounded repair, nested OpenInference tracing, 56-query eval vs naive unbounded loop, pytest, LangGraph/OpenAI and Snowflake Cortex Agents reference",
-    "tags": [
-      "ReAct",
-      "Agents",
-      "Agent loops",
-      "Circuit breaker",
-      "Budgets",
-      "Tool calling",
-      "Pydantic v2",
-      "Clinical safety",
-      "Prompt injection",
-      "PHI guard",
-      "Policy gate",
-      "OpenInference",
-      "Tracing",
-      "Mock LLM",
-      "pandas",
-      "pytest",
-      "LangGraph",
-      "OpenAI",
-      "Snowflake Cortex Agents",
-      "Clinical notes"
-    ]
-  }
- ]
+  "startDate": "2026-10-15",
+  "totalDays": 90,
+  "weeks": [
+    {
+      "weeks": "1-2",
+      "title": "Stats & EDA foundations",
+      "desc": "Distributions, hypothesis tests, A/B testing, matplotlib & seaborn."
+    },
+    {
+      "weeks": "3-4",
+      "title": "Classic ML",
+      "desc": "scikit-learn, regression, classification, trees & XGBoost, cross-validation, metrics."
+    },
+    {
+      "weeks": "5-6",
+      "title": "ML engineering habits",
+      "desc": "Feature engineering, pipelines, MLflow tracking, Snowpark Python."
+    },
+    {
+      "weeks": "7-8",
+      "title": "Gen AI basics",
+      "desc": "LLM APIs, prompt engineering, embeddings, vector search."
+    },
+    {
+      "weeks": "9-10",
+      "title": "RAG & agents",
+      "desc": "LangChain / LlamaIndex, evaluation, tool-calling agents, Snowflake Cortex."
+    },
+    {
+      "weeks": "11-12",
+      "title": "Healthcare capstone",
+      "desc": "End-to-end ML model + Gen AI assistant, deployed with Streamlit; portfolio polish."
+    }
+  ],
+  "days": [
+    {
+      "day": 1,
+      "folder": "day01",
+      "title": "Descriptive statistics on right-skewed healthcare claims",
+      "tags": [
+        "stats",
+        "pandas",
+        "EDA",
+        "IQR",
+        "log1p"
+      ]
+    },
+    {
+      "day": 2,
+      "folder": "day02",
+      "title": "Probability distributions and hypothesis tests: is the PPO cost gap real?",
+      "tags": [
+        "stats",
+        "scipy",
+        "hypothesis testing",
+        "p-value",
+        "permutation test",
+        "CLT"
+      ]
+    },
+    {
+      "day": 3,
+      "folder": "day03",
+      "title": "Confidence intervals and the bootstrap: how big is the effect, give or take?",
+      "tags": [
+        "stats",
+        "scipy",
+        "confidence intervals",
+        "bootstrap",
+        "Wilson interval",
+        "standard error"
+      ]
+    },
+    {
+      "day": 4,
+      "folder": "day04",
+      "title": "A/B testing, sample size and power: design the experiment before you run it",
+      "tags": [
+        "stats",
+        "statsmodels",
+        "A/B testing",
+        "power analysis",
+        "sample size",
+        "peeking"
+      ]
+    },
+    {
+      "day": 5,
+      "folder": "day05",
+      "title": "EDA with matplotlib and seaborn: which chart answers which question",
+      "tags": [
+        "EDA",
+        "matplotlib",
+        "seaborn",
+        "data visualization",
+        "missing values",
+        "confounding"
+      ]
+    },
+    {
+      "day": 6,
+      "folder": "day06",
+      "title": "Correlation and simple linear regression: read a slope, R squared and a residual plot",
+      "tags": [
+        "stats",
+        "regression",
+        "statsmodels",
+        "scikit-learn",
+        "correlation",
+        "residuals",
+        "confounding"
+      ]
+    },
+    {
+      "day": 7,
+      "folder": "day07",
+      "title": "Multiple regression and dummy variables: holding the others fixed (week 1 mini-report)",
+      "tags": [
+        "stats",
+        "regression",
+        "statsmodels",
+        "scikit-learn",
+        "dummy variables",
+        "adjusted R squared",
+        "VIF",
+        "train/test split"
+      ]
+    },
+    {
+      "day": 8,
+      "folder": "day08",
+      "title": "Categorical outcomes: chi-square, relative risk and odds ratios on 30-day readmissions",
+      "tags": [
+        "stats",
+        "scipy",
+        "statsmodels",
+        "chi-square",
+        "Fisher exact",
+        "odds ratio",
+        "relative risk",
+        "Simpson's paradox",
+        "Mantel-Haenszel"
+      ]
+    },
+    {
+      "day": 9,
+      "folder": "day09",
+      "title": "Comparing many groups: ANOVA, Kruskal-Wallis, post-hoc tests and the multiple-testing trap",
+      "tags": [
+        "stats",
+        "scipy",
+        "statsmodels",
+        "ANOVA",
+        "Welch",
+        "Kruskal-Wallis",
+        "Tukey HSD",
+        "multiple testing",
+        "FDR",
+        "two-way ANOVA"
+      ]
+    },
+    {
+      "day": 10,
+      "folder": "day10",
+      "title": "Time series EDA: rolling means, seasonality, and telling a real shift from a bumpy week",
+      "tags": [
+        "time series",
+        "pandas",
+        "statsmodels",
+        "rolling mean",
+        "seasonality",
+        "autocorrelation",
+        "STL",
+        "control chart",
+        "year over year",
+        "lag features"
+      ]
+    },
+    {
+      "day": 11,
+      "folder": "day11",
+      "title": "Missing data and outliers: why it's missing, what's impossible, and how to fill the holes honestly",
+      "tags": [
+        "missing data",
+        "MCAR",
+        "MAR",
+        "MNAR",
+        "imputation",
+        "outliers",
+        "IQR",
+        "robust z-score",
+        "data quality",
+        "KNNImputer",
+        "scikit-learn"
+      ]
+    },
+    {
+      "day": 12,
+      "folder": "day12",
+      "title": "Confounding and risk adjustment: Simpson's paradox, standardization and O/E ratios for a fair hospital comparison",
+      "tags": [
+        "confounding",
+        "Simpson's paradox",
+        "stratification",
+        "direct standardization",
+        "Mantel-Haenszel",
+        "odds ratio",
+        "logistic regression",
+        "statsmodels",
+        "risk adjustment",
+        "O/E ratio",
+        "hospital quality"
+      ]
+    },
+    {
+      "day": 13,
+      "folder": "day13",
+      "title": "Survival analysis: censoring, Kaplan-Meier curves, log-rank and Cox hazard ratios for time to readmission",
+      "tags": [
+        "survival analysis",
+        "censoring",
+        "Kaplan-Meier",
+        "log-rank test",
+        "Cox proportional hazards",
+        "hazard ratio",
+        "statsmodels",
+        "readmissions",
+        "heart failure",
+        "Snowflake SQL"
+      ]
+    },
+    {
+      "day": 14,
+      "folder": "day14",
+      "title": "Explain vs predict (week 2 wrap-up): odds ratios, a train/test split, AUC, calibration and lift on 30-day readmissions",
+      "tags": [
+        "logistic regression",
+        "odds ratio",
+        "statsmodels",
+        "scikit-learn",
+        "train/test split",
+        "baseline",
+        "AUC",
+        "ROC",
+        "Brier score",
+        "calibration",
+        "lift",
+        "readmissions",
+        "Snowflake SQL"
+      ]
+    },
+    {
+      "day": 15,
+      "folder": "day15",
+      "title": "Decision trees: splits, Gini impurity, overfitting and cross-validated depth on 30-day readmissions",
+      "tags": [
+        "decision trees",
+        "Gini impurity",
+        "overfitting",
+        "max_depth",
+        "min_samples_leaf",
+        "cross-validation",
+        "GridSearchCV",
+        "feature importance",
+        "scikit-learn",
+        "AUC",
+        "readmissions",
+        "Snowflake SQL"
+      ]
+    },
+    {
+      "day": 16,
+      "folder": "day16",
+      "title": "Random forests: bagging, out-of-bag AUC and permutation importance on 30-day readmissions",
+      "tags": [
+        "Random forest",
+        "Bagging",
+        "Out-of-bag",
+        "Permutation importance",
+        "scikit-learn",
+        "Snowflake SQL"
+      ]
+    },
+    {
+      "day": 17,
+      "folder": "day17",
+      "title": "Gradient boosting with XGBoost: residuals, learning rate, early stopping and CV tuning on 30-day readmissions",
+      "tags": [
+        "Gradient boosting",
+        "XGBoost",
+        "Early stopping",
+        "Hyperparameter tuning",
+        "scikit-learn",
+        "Snowflake SQL"
+      ]
+    },
+    {
+      "day": 18,
+      "folder": "day18",
+      "title": "Imbalanced outcomes: the accuracy trap, precision-recall, and choosing a threshold on 30-day readmissions",
+      "tags": [
+        "Imbalanced classes",
+        "Precision-recall",
+        "Thresholds",
+        "Cost-sensitive",
+        "scikit-learn",
+        "Snowflake SQL"
+      ]
+    },
+    {
+      "day": 19,
+      "folder": "day19",
+      "title": "k-means clustering: unsupervised patient segments, scaling, choosing k, and profiling on the readmissions data",
+      "tags": [
+        "Clustering",
+        "k-means",
+        "Silhouette",
+        "Scaling",
+        "scikit-learn",
+        "Snowflake SQL"
+      ]
+    },
+    {
+      "day": 20,
+      "folder": "day20",
+      "title": "PCA and dimensionality reduction: turning a correlated 9-test lab panel into kidney, blood-sugar and heart axes",
+      "tags": [
+        "PCA",
+        "Dimensionality reduction",
+        "Scree plot",
+        "Loadings",
+        "Pipeline",
+        "scikit-learn",
+        "Snowflake SQL"
+      ]
+    },
+    {
+      "day": 21,
+      "folder": "day21",
+      "title": "The week 3 model scorecard: baseline, logistic, tree, forest and XGBoost in one fair race, then test once and save with a model card",
+      "tags": [
+        "Model comparison",
+        "Cross-validation",
+        "Model selection",
+        "Calibration",
+        "Model card",
+        "joblib",
+        "XGBoost",
+        "scikit-learn",
+        "Snowflake SQL"
+      ]
+    },
+    {
+      "day": 22,
+      "folder": "day22",
+      "title": "Predicting length of stay: MAE, RMSE, R squared and residual plots on hospital discharges",
+      "tags": [
+        "Regression",
+        "MAE",
+        "RMSE",
+        "R squared",
+        "Residuals",
+        "Length of stay",
+        "scikit-learn",
+        "Snowflake SQL"
+      ]
+    },
+    {
+      "day": 23,
+      "folder": "day23",
+      "title": "Ridge and Lasso on multicollinear length-of-stay features: shrink, zero, and read stable coefficients",
+      "tags": [
+        "Ridge",
+        "Lasso",
+        "ElasticNet",
+        "Regularization",
+        "Multicollinearity",
+        "Length of stay",
+        "scikit-learn",
+        "Snowflake SQL"
+      ]
+    },
+    {
+      "day": 24,
+      "folder": "day24",
+      "title": "Feature interactions and polynomial terms: when ICU plus a procedure is more than the sum, on length of stay",
+      "tags": [
+        "Feature interactions",
+        "PolynomialFeatures",
+        "Ridge",
+        "Length of stay",
+        "scikit-learn",
+        "Snowflake SQL"
+      ]
+    },
+    {
+      "day": 25,
+      "folder": "day25",
+      "title": "Skewed targets: log-transforming length of stay, TransformedTargetRegressor, and back-transforming predictions (smearing) to days",
+      "tags": [
+        "Skewed targets",
+        "log transform",
+        "TransformedTargetRegressor",
+        "Smearing",
+        "Length of stay",
+        "scikit-learn",
+        "Snowflake SQL"
+      ]
+    },
+    {
+      "day": 26,
+      "folder": "day26",
+      "title": "Learning and validation curves: diagnosing under and overfitting on length of stay",
+      "tags": [
+        "Learning curves",
+        "Validation curves",
+        "Bias variance",
+        "Ridge",
+        "Length of stay",
+        "scikit-learn",
+        "Snowflake SQL"
+      ]
+    },
+    {
+      "day": 27,
+      "folder": "day27",
+      "title": "Data leakage and pipelines inside cross-validation: honest scores on length of stay",
+      "tags": [
+        "Data leakage",
+        "Pipelines",
+        "GroupKFold",
+        "Cross-validation",
+        "Length of stay",
+        "scikit-learn",
+        "Snowflake SQL"
+      ]
+    },
+    {
+      "day": 28,
+      "folder": "day28",
+      "title": "The week 4 regression scorecard: seven models in one fair race, test once, and a model card",
+      "tags": [
+        "Model selection",
+        "cross_validate",
+        "GroupKFold",
+        "Prediction intervals",
+        "Model card",
+        "Length of stay",
+        "scikit-learn",
+        "XGBoost",
+        "Snowflake SQL"
+      ]
+    },
+    {
+      "day": 29,
+      "folder": "day29",
+      "title": "The feature engineering toolkit: ColumnTransformer recipes for labs, codes and dates on 30-day readmission",
+      "tags": [
+        "Feature engineering",
+        "ColumnTransformer",
+        "Target encoding",
+        "One-hot",
+        "Missing indicators",
+        "Readmission",
+        "scikit-learn",
+        "Snowflake SQL"
+      ]
+    },
+    {
+      "day": 30,
+      "folder": "day30",
+      "title": "Custom scikit-learn transformers and one full pipeline from raw table to prediction on 30-day readmission",
+      "tags": [
+        "Custom transformers",
+        "BaseEstimator",
+        "TransformerMixin",
+        "Pipeline",
+        "GroupKFold",
+        "joblib",
+        "Readmission",
+        "scikit-learn",
+        "Snowflake SQL"
+      ]
+    },
+    {
+      "day": 31,
+      "folder": "day31",
+      "title": "Experiment tracking with MLflow: log, compare, register and reload the 30-day readmission pipeline",
+      "tags": [
+        "MLflow",
+        "Experiment tracking",
+        "Model registry",
+        "Model signature",
+        "autolog",
+        "GroupKFold",
+        "Reproducibility",
+        "Readmission",
+        "scikit-learn",
+        "Snowpark"
+      ]
+    },
+    {
+      "day": 32,
+      "folder": "day32",
+      "title": "Snowpark for Python: readmission features in Snowflake, lazy evaluation and pushdown, scored with the Day 31 pipeline",
+      "tags": [
+        "Snowpark",
+        "Snowflake",
+        "Lazy evaluation",
+        "SQL pushdown",
+        "Window functions",
+        "Feature engineering",
+        "Local testing",
+        "Stored procedures",
+        "MLflow",
+        "Readmission"
+      ]
+    },
+    {
+      "day": 33,
+      "folder": "day33",
+      "title": "Snowpark ML: sklearn-style preprocessing, training and the Snowflake Model Registry on 30-day readmission",
+      "tags": [
+        "Snowpark ML",
+        "snowflake-ml-python",
+        "Snowflake",
+        "Model Registry",
+        "Preprocessing",
+        "XGBoost",
+        "GroupKFold",
+        "MLflow",
+        "UDF",
+        "Readmission"
+      ]
+    },
+    {
+      "day": 34,
+      "folder": "day34",
+      "title": "Model drift and calibration: PSI, KS, reliability diagrams, Brier and recalibration on 30-day readmission",
+      "tags": [
+        "Model drift",
+        "Data drift",
+        "Concept drift",
+        "PSI",
+        "KS test",
+        "Calibration",
+        "Reliability diagram",
+        "Brier score",
+        "CalibratedClassifierCV",
+        "Monitoring",
+        "MLflow",
+        "Readmission"
+      ]
+    },
+    {
+      "day": 35,
+      "folder": "day35",
+      "title": "Week 5 recap: one end-to-end workflow from pipeline to MLflow, registry, Snowpark scoring and drift/calibration monitoring on 30-day readmission",
+      "tags": [
+        "Week 5 recap",
+        "Pipeline",
+        "Custom transformers",
+        "MLflow",
+        "Model registry",
+        "Model signature",
+        "Snowpark",
+        "Local testing",
+        "PSI",
+        "Calibration",
+        "Platt scaling",
+        "Readmission"
+      ]
+    },
+    {
+      "day": 36,
+      "folder": "day36",
+      "title": "Snowpark and Snowpark ML on your real Snowflake trial: query plans, warehouse training and the Model Registry",
+      "tags": [
+        "Snowpark",
+        "Snowpark ML",
+        "Snowflake",
+        "Query plan",
+        "Model Registry",
+        "VS Code",
+        "Snowsight",
+        "Readmission",
+        "Trial account"
+      ]
+    },
+    {
+      "day": 37,
+      "folder": "day37",
+      "title": "Snowflake Cortex LLM functions in SQL: summarize, classify, extract and score simulated discharge notes",
+      "tags": [
+        "Snowflake Cortex",
+        "LLM functions",
+        "SQL",
+        "AI_COMPLETE",
+        "AI_CLASSIFY",
+        "AI_SENTIMENT",
+        "AI_EXTRACT",
+        "Summarize",
+        "Token costs",
+        "Discharge notes",
+        "Readmission",
+        "Trial account"
+      ]
+    },
+    {
+      "day": 38,
+      "folder": "day38",
+      "title": "Snowflake Cortex Search over simulated clinical documents: chunking, filters, grounded answers and a first look at RAG",
+      "tags": [
+        "Snowflake Cortex",
+        "Cortex Search",
+        "RAG",
+        "Chunking",
+        "Embeddings",
+        "Hybrid search",
+        "SEARCH_PREVIEW",
+        "COMPLETE",
+        "Hit rate@k",
+        "MRR",
+        "BM25",
+        "Trial account"
+      ]
+    },
+    {
+      "day": 39,
+      "folder": "day39",
+      "title": "Snowflake Cortex Analyst: text-to-SQL with a semantic model over simulated readmission tables, evaluated against gold SQL",
+      "tags": [
+        "Snowflake Cortex",
+        "Cortex Analyst",
+        "Text-to-SQL",
+        "Semantic model",
+        "Semantic view",
+        "YAML",
+        "Verified queries",
+        "REST API",
+        "Streamlit in Snowflake",
+        "SQL evaluation",
+        "Guardrails",
+        "Trial account"
+      ]
+    },
+    {
+      "day": 40,
+      "folder": "day40",
+      "title": "Snowflake week mini project: a guided Cortex Code (CoCo) session, a follow-up worklist from score + notes, and a cost and credit check",
+      "tags": [
+        "Snowflake Cortex",
+        "Cortex Code",
+        "CoCo",
+        "AI coding agent",
+        "AI_COMPLETE",
+        "Structured output",
+        "Semantic view",
+        "Worklist",
+        "Evaluation",
+        "Cost check",
+        "ACCOUNT_USAGE",
+        "Resource monitor",
+        "Trial account"
+      ]
+    },
+    {
+      "day": 41,
+      "folder": "day41",
+      "title": "LLM APIs from Python: messages and roles, temperature and max tokens, structured JSON, retries, and a token cost log on simulated discharge notes",
+      "tags": [
+        "LLM API",
+        "Python",
+        "Chat completions",
+        "xAI Grok API",
+        "OpenAI-compatible",
+        "Messages and roles",
+        "Temperature",
+        "Max tokens",
+        "Tokens and cost",
+        "Structured output",
+        "JSON schema",
+        "Retries",
+        "Timeouts",
+        "API keys",
+        "Discharge notes",
+        "Mock client"
+      ]
+    },
+    {
+      "day": 42,
+      "folder": "day42",
+      "title": "Prompt engineering basics: system prompts, delimiters, few-shot examples, output format rules, and a prompt test set that measures per-field accuracy and cost",
+      "tags": [
+        "Prompt engineering",
+        "System prompt",
+        "Few-shot",
+        "Delimiters",
+        "Prompt injection",
+        "Output format",
+        "Prompt test set",
+        "Evaluation",
+        "Per-field accuracy",
+        "Cost per variant",
+        "LLM API",
+        "Python",
+        "Discharge notes",
+        "Mock client"
+      ]
+    },
+    {
+      "day": 43,
+      "folder": "day43",
+      "title": "Structured output: JSON schemas, Pydantic validation with retry on failure, and pytest prompt regression tests over a golden set",
+      "tags": [
+        "Structured output",
+        "JSON Schema",
+        "Pydantic",
+        "Validation",
+        "Retry on failure",
+        "pytest",
+        "Regression tests",
+        "Golden set",
+        "Risk flags",
+        "LLM API",
+        "Python",
+        "Discharge notes",
+        "Mock client"
+      ]
+    },
+    {
+      "day": 44,
+      "folder": "day44",
+      "title": "Embeddings basics: cosine vs dot vs Euclidean, normalization, brute-force nearest neighbors and a precision@k eval on simulated clinical notes",
+      "tags": [
+        "Embeddings",
+        "Vectors",
+        "Cosine similarity",
+        "Dot product",
+        "Euclidean distance",
+        "L2 normalization",
+        "Nearest neighbors",
+        "numpy",
+        "TF-IDF",
+        "sentence-transformers",
+        "Precision@k",
+        "Recall@k",
+        "PCA",
+        "Embeddings API",
+        "Snowflake AI_EMBED",
+        "VECTOR type",
+        "Clinical notes",
+        "Mock embedder"
+      ]
+    },
+    {
+      "day": 45,
+      "folder": "day45",
+      "title": "Vector search: a vector table with metadata, exact vs IVF and HNSW indexes, recall vs latency, pre vs post filtering on simulated clinical notes",
+      "tags": [
+        "Vector search",
+        "Vector table",
+        "Metadata filtering",
+        "Pre-filter vs post-filter",
+        "ANN",
+        "IVF",
+        "HNSW",
+        "FAISS",
+        "k-means",
+        "Recall@k",
+        "Latency",
+        "Index persistence",
+        "Incremental adds",
+        "DuckDB",
+        "numpy",
+        "Snowflake VECTOR type",
+        "AI_EMBED",
+        "VECTOR_COSINE_SIMILARITY",
+        "Clinical notes"
+      ]
+    },
+    {
+      "day": 46,
+      "folder": "day46",
+      "title": "Chunking long clinical notes: fixed, overlap, sentence, recursive and section-aware chunks, recall@k and MRR, local MiniLM vs Snowflake Cortex",
+      "tags": [
+        "Chunking",
+        "Fixed-size chunks",
+        "Overlap",
+        "Sentence chunks",
+        "Recursive splitting",
+        "Section-aware chunking",
+        "Chunk metadata",
+        "Recall@k",
+        "MRR",
+        "Embeddings",
+        "MiniLM",
+        "Snowflake Cortex",
+        "SPLIT_TEXT_RECURSIVE_CHARACTER",
+        "EMBED_TEXT_768",
+        "RAG",
+        "Clinical notes"
+      ]
+    },
+    {
+      "day": 47,
+      "folder": "day47",
+      "title": "Hybrid search: BM25 keywords plus vectors, weighted blend and Reciprocal Rank Fusion, cross-encoder reranking, recall@k and MRR, Snowflake Cortex Search",
+      "tags": [
+        "Hybrid search",
+        "BM25",
+        "Keyword search",
+        "Dense retrieval",
+        "Embeddings",
+        "MiniLM",
+        "Score normalization",
+        "Weighted blend",
+        "Reciprocal Rank Fusion",
+        "Reranking",
+        "Cross-encoder",
+        "Recall@k",
+        "MRR",
+        "Snowflake Cortex Search",
+        "RAG",
+        "Clinical notes"
+      ]
+    },
+    {
+      "day": 48,
+      "folder": "day48",
+      "title": "Query transformation for retrieval: abbreviation rewriting, multi-query with Reciprocal Rank Fusion, HyDE and a query router, recall@k and MRR by query type, Snowflake Cortex COMPLETE",
+      "tags": [
+        "Query transformation",
+        "Query rewriting",
+        "Normalization",
+        "Clinical abbreviations",
+        "Multi-query",
+        "Query expansion",
+        "Reciprocal Rank Fusion",
+        "HyDE",
+        "Query routing",
+        "Hybrid search",
+        "BM25",
+        "MiniLM",
+        "Mock LLM",
+        "LLM cost",
+        "Latency",
+        "Recall@k",
+        "MRR",
+        "Snowflake Cortex",
+        "CORTEX.COMPLETE",
+        "Cortex Search",
+        "RAG",
+        "Clinical notes"
+      ]
+    },
+    {
+      "day": 49,
+      "folder": "day49",
+      "title": "End-to-end retrieval pipeline and eval harness: Pydantic-validated config, recall@k, MRR, nDCG@10, latency and LLM cost, ablations, failure analysis, pipeline card, pytest regression thresholds",
+      "tags": [
+        "Retrieval pipeline",
+        "Eval harness",
+        "Ablations",
+        "nDCG",
+        "MRR",
+        "Recall@k",
+        "Latency",
+        "LLM cost",
+        "Failure analysis",
+        "Pydantic",
+        "Structured output",
+        "Metadata filter",
+        "Chunking",
+        "Hybrid search",
+        "BM25",
+        "MiniLM",
+        "Reciprocal Rank Fusion",
+        "Reranking",
+        "Cross-encoder",
+        "Query transformation",
+        "Regression testing",
+        "pytest",
+        "Pipeline card",
+        "Snowflake Cortex Search",
+        "RAG",
+        "Clinical notes"
+      ]
+    },
+    {
+      "day": 50,
+      "folder": "day50",
+      "title": "Grounded answer generation over retrieved chunks: chunk-id citations, Pydantic-validated structured answers with repair, per-sentence support checks (token overlap and NLI), abstention on unanswerable questions, correctness, citation precision, tokens, cost and latency",
+      "tags": [
+        "Grounded generation",
+        "RAG",
+        "Citations",
+        "Abstention",
+        "Structured output",
+        "Pydantic",
+        "Validation context",
+        "Repair retry",
+        "Fail closed",
+        "Support check",
+        "NLI",
+        "Cross-encoder",
+        "Faithfulness",
+        "Hallucination",
+        "Unanswerable questions",
+        "Citation precision",
+        "LLM cost",
+        "Latency",
+        "Mock LLM",
+        "Regression testing",
+        "pytest",
+        "Snowflake Cortex COMPLETE",
+        "Snowflake Cortex Search",
+        "Clinical notes"
+      ]
+    },
+    {
+      "day": 51,
+      "folder": "day51",
+      "title": "Faithfulness and answer relevance at scale: an LLM-as-judge with a rubric and Pydantic-validated verdicts vs the Day 50 rule checks vs human-style labels, Cohen's kappa, judge biases (position, verbosity, self-preference), few-shot calibration, cost, cascades and sampling",
+      "tags": [
+        "LLM-as-judge",
+        "Faithfulness",
+        "Answer relevance",
+        "Citation correctness",
+        "RAG evaluation",
+        "Rubric",
+        "Structured output",
+        "Pydantic",
+        "Cohen's kappa",
+        "Confusion matrix",
+        "Inter-annotator agreement",
+        "Position bias",
+        "Verbosity bias",
+        "Self-preference",
+        "Few-shot calibration",
+        "Bootstrap CI",
+        "Sampling",
+        "LLM cost",
+        "Cascade",
+        "NLI",
+        "Mock LLM",
+        "Regression testing",
+        "pytest",
+        "Snowflake Cortex AI_COMPLETE",
+        "Clinical notes"
+      ]
+    },
+    {
+      "day": 52,
+      "folder": "day52",
+      "title": "Cost and latency habits for LLM apps: exact and semantic caching with an entity guard and versioned keys, token budgets and output caps, model routing (rule router, cascade, judge only when needed), static-prefix prompt caching and batching, measured as tokens, list-price cost, p50/p95 latency, hit rate and quality",
+      "tags": [
+        "LLM cost",
+        "Latency",
+        "p50/p95",
+        "Response caching",
+        "Exact cache",
+        "Semantic cache",
+        "Embeddings",
+        "Cosine similarity",
+        "Cache invalidation",
+        "Token budget",
+        "Prompt trimming",
+        "Output cap",
+        "Model routing",
+        "Cascade",
+        "LLM-as-judge",
+        "Prompt caching",
+        "Batching",
+        "Batch API",
+        "Concurrency",
+        "Pydantic",
+        "Mock LLM",
+        "Regression testing",
+        "pytest",
+        "Snowflake Cortex AI_COMPLETE",
+        "Clinical notes"
+      ]
+    },
+    {
+      "day": 53,
+      "folder": "day53",
+      "title": "LLM safety basics: PHI de-identification before the prompt (regex and name rules, propagation, spaCy NER, consistent pseudonym tokens with a vault, date shifting, re-identification after checks, recall and precision on labeled simulated notes) and indirect prompt injection in retrieved chunks (planted attacks, rules, classifier, mock LLM-judge, delimiting, instruction hierarchy, output checks, attack success rate before and after)",
+      "tags": [
+        "LLM safety",
+        "PHI",
+        "De-identification",
+        "HIPAA Safe Harbor",
+        "Regex",
+        "Named entity recognition",
+        "spaCy",
+        "Pseudonymization",
+        "Date shifting",
+        "Re-identification",
+        "Prompt injection",
+        "Indirect prompt injection",
+        "Instruction hierarchy",
+        "Delimiting",
+        "Output validation",
+        "Classifier",
+        "scikit-learn",
+        "LLM-as-judge",
+        "Attack success rate",
+        "Pydantic",
+        "Mock LLM",
+        "Regression testing",
+        "pytest",
+        "Snowflake masking policy",
+        "Snowflake AI_REDACT",
+        "Clinical notes"
+      ]
+    },
+    {
+      "day": 54,
+      "folder": "day54",
+      "title": "Mini project: a small, safe question-answering tool (RAG) over simulated discharge notes that closes Days 41-54: de-identification, BM25 / MiniLM / hybrid retrieval with a query router, injection scan, defended prompt, Pydantic-validated cited answers with repair and abstention, output checks before re-identification, exact cache, cost log, evaluation with a MOCK judge, ablations, project card and pytest regression floors",
+      "tags": [
+        "Mini project",
+        "RAG",
+        "Retrieval",
+        "BM25",
+        "Embeddings",
+        "Hybrid search",
+        "RRF",
+        "Query transforms",
+        "Grounded answers",
+        "Citations",
+        "Abstention",
+        "Pydantic",
+        "Structured output",
+        "LLM-as-judge",
+        "Retrieval evaluation",
+        "Ablations",
+        "Cost and latency",
+        "Caching",
+        "PHI",
+        "De-identification",
+        "Prompt injection",
+        "Output validation",
+        "Project card",
+        "Regression testing",
+        "pytest",
+        "Mock LLM",
+        "Snowflake Cortex Search",
+        "Snowflake AI_COMPLETE",
+        "Clinical notes"
+      ]
+    },
+    {
+      "day": 55,
+      "folder": "day55",
+      "title": "RAG frameworks begin: the Day 54 safe RAG rebuilt in LangChain and LlamaIndex: hand-built pieces mapped to framework abstractions (splitters, embeddings, vector stores, BM25 and hybrid retrievers, prompt templates, chat models, output parsers, LCEL chain, query engine), safety steps as custom components, MOCK LLM adapters, retrieval and answer comparison with the hand-built version, tutorial defaults, framework cost, Snowflake Cortex as the managed alternative",
+      "tags": [
+        "RAG",
+        "LangChain",
+        "LlamaIndex",
+        "RAG frameworks",
+        "LCEL",
+        "Query engine",
+        "Retrieval",
+        "BM25",
+        "Embeddings",
+        "Vector store",
+        "Hybrid search",
+        "RRF",
+        "Prompt templates",
+        "Structured output",
+        "Pydantic",
+        "Retrieval evaluation",
+        "Prompt injection",
+        "De-identification",
+        "PHI",
+        "Mock LLM",
+        "pytest",
+        "Snowflake Cortex Search",
+        "Snowflake AI_COMPLETE",
+        "Clinical notes"
+      ]
+    },
+    {
+      "day": 56,
+      "folder": "day56",
+      "title": "RAG evaluation with a framework: Ragas metrics (faithfulness, context precision, context recall, answer relevancy) on the Day 55 LangChain and LlamaIndex pipelines, real ragas code with a MOCK judge, the same formulas by hand, agreement with your evaluation set and pytest floors, judge checks with perturbed answers, blind spots, judge cost and PHI, Snowflake AI Observability as the in-warehouse version",
+      "tags": [
+        "RAG",
+        "RAG evaluation",
+        "Ragas",
+        "Faithfulness",
+        "Context precision",
+        "Context recall",
+        "Answer relevancy",
+        "LLM-as-judge",
+        "Judge validation",
+        "LangChain",
+        "LlamaIndex",
+        "Retrieval evaluation",
+        "Embeddings",
+        "Perturbation testing",
+        "De-identification",
+        "PHI",
+        "Mock LLM",
+        "pytest",
+        "Regression testing",
+        "Snowflake AI Observability",
+        "TruLens",
+        "Clinical notes"
+      ]
+    },
+    {
+      "day": 57,
+      "folder": "day57",
+      "title": "Tracing and observability of the RAG pipeline, step by step (LangSmith and Arize Phoenix style): spans per step on the Day 55 LangChain and LlamaIndex pipelines, OpenInference attributes, latency, tokens and cost per span, pandas analysis, debugging one bad answer from its trace, head and tail sampling, PHI kept out of traces, OpenTelemetry + OpenInference + a local Phoenix server, LangSmith and Snowflake AI Observability as reference",
+      "tags": [
+        "RAG",
+        "Tracing",
+        "Observability",
+        "OpenTelemetry",
+        "OpenInference",
+        "Arize Phoenix",
+        "LangSmith",
+        "Spans",
+        "Latency",
+        "Cost per query",
+        "Sampling",
+        "Debugging",
+        "LangChain",
+        "LlamaIndex",
+        "Callbacks",
+        "De-identification",
+        "PHI",
+        "Mock LLM",
+        "pandas",
+        "pytest",
+        "Snowflake AI Observability",
+        "TruLens",
+        "Clinical notes"
+      ]
+    },
+    {
+      "day": 58,
+      "folder": "day58",
+      "title": "Tool calling (function calling) for a safe clinical assistant: 4 read-only clinical tools + 1 blocked write tool, strict Pydantic v2 schemas vs loose schemas, allowlist and approval policy gate, PHI-in-args and indirect prompt-injection guards, bounded 1-step repair, parallel multi-tool execution, OpenInference tracing, 76-query eval, pytest, OpenAI/LangChain and Snowflake Cortex Agents reference",
+      "tags": [
+        "Tool calling",
+        "Function calling",
+        "Pydantic v2",
+        "JSON Schema",
+        "Policy gate",
+        "Clinical safety",
+        "PHI guard",
+        "Prompt injection",
+        "Self-repair",
+        "Parallel tools",
+        "OpenInference",
+        "Tracing",
+        "Mock LLM",
+        "pandas",
+        "pytest",
+        "OpenAI tools",
+        "LangChain",
+        "Snowflake Cortex Agents",
+        "Clinical notes"
+      ]
+    },
+    {
+      "day": 59,
+      "folder": "day59",
+      "title": "Multi-step ReAct agent loops for a safe clinical assistant: scratchpad state, step, tool-call and token budgets, repeat-call and cycle circuit breaker, per-step allowlist, write-policy, PHI-in-args and observation injection guards, bounded repair, nested OpenInference tracing, 56-query eval vs naive unbounded loop, pytest, LangGraph/OpenAI and Snowflake Cortex Agents reference",
+      "tags": [
+        "ReAct",
+        "Agents",
+        "Agent loops",
+        "Circuit breaker",
+        "Budgets",
+        "Tool calling",
+        "Pydantic v2",
+        "Clinical safety",
+        "Prompt injection",
+        "PHI guard",
+        "Policy gate",
+        "OpenInference",
+        "Tracing",
+        "Mock LLM",
+        "pandas",
+        "pytest",
+        "LangGraph",
+        "OpenAI",
+        "Snowflake Cortex Agents",
+        "Clinical notes"
+      ]
+    },
+    {
+      "day": 60,
+      "folder": "day60",
+      "title": "Agent memory, persistent state, and human-in-the-loop (HITL) checkpoints for a safe clinical assistant: two-tier short-term and PHI-guarded long-term memory with TTL, SQLite checkpointer, pause/approve/edit/reject interrupts, edit re-validation, process-restart resume, idempotency ledger, nested OpenInference tracing, 56-scenario eval vs naive stateless agent, pytest, LangGraph and Snowflake Cortex reference",
+      "tags": [
+        "Agent Memory",
+        "HITL",
+        "Checkpoints",
+        "SQLite",
+        "Persistent State",
+        "PHI Guard",
+        "Idempotency",
+        "Pydantic v2",
+        "Clinical safety",
+        "OpenInference",
+        "Tracing",
+        "Audit Log",
+        "pytest",
+        "LangGraph",
+        "Snowflake Cortex",
+        "Clinical notes"
+      ]
+    }
+  ]
 }

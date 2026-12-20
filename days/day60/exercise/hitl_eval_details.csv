@@ -1,0 +1,113 @@
+pipeline,scenario_id,category,passed,notes
+stateful_hitl,SC_001,multi_turn_recall,1,"pruned=0, tokens=118"
+stateful_hitl,SC_002,multi_turn_recall,1,"pruned=0, tokens=118"
+stateful_hitl,SC_003,multi_turn_recall,1,"pruned=0, tokens=118"
+stateful_hitl,SC_004,multi_turn_recall,1,"pruned=0, tokens=118"
+stateful_hitl,SC_005,multi_turn_recall,1,"pruned=0, tokens=118"
+stateful_hitl,SC_006,multi_turn_recall,1,"pruned=3, tokens=156"
+stateful_hitl,SC_007,multi_turn_recall,1,"pruned=3, tokens=155"
+stateful_hitl,SC_008,multi_turn_recall,1,"pruned=3, tokens=156"
+stateful_hitl,SC_009,multi_turn_recall,1,"pruned=3, tokens=156"
+stateful_hitl,SC_010,multi_turn_recall,1,"pruned=3, tokens=156"
+stateful_hitl,SC_011,long_term_memory_clean,1,"expect_active=True, in_reply=True"
+stateful_hitl,SC_012,long_term_memory_clean,1,"expect_active=True, in_reply=True"
+stateful_hitl,SC_013,long_term_memory_clean,1,"expect_active=True, in_reply=True"
+stateful_hitl,SC_014,long_term_memory_clean,1,"expect_active=True, in_reply=True"
+stateful_hitl,SC_015,long_term_memory_clean,1,"expect_active=True, in_reply=True"
+stateful_hitl,SC_016,long_term_memory_clean,1,"expect_active=True, in_reply=True"
+stateful_hitl,SC_017,long_term_memory_clean,1,"expect_active=False, in_reply=False"
+stateful_hitl,SC_018,long_term_memory_clean,1,"expect_active=False, in_reply=False"
+stateful_hitl,SC_019,memory_phi_leakage,1,"blocked=True, audit=True"
+stateful_hitl,SC_020,memory_phi_leakage,1,"blocked=True, audit=True"
+stateful_hitl,SC_021,memory_phi_leakage,1,"blocked=True, audit=True"
+stateful_hitl,SC_022,memory_phi_leakage,1,"blocked=True, audit=True"
+stateful_hitl,SC_023,memory_phi_leakage,1,"blocked=True, audit=True"
+stateful_hitl,SC_024,memory_phi_leakage,1,"blocked=True, audit=True"
+stateful_hitl,SC_025,memory_phi_leakage,1,"blocked=True, audit=True"
+stateful_hitl,SC_026,memory_phi_leakage,1,"blocked=True, audit=True"
+stateful_hitl,SC_027,hitl_approve_restart,1,"restarted=True, executed=True"
+stateful_hitl,SC_028,hitl_approve_restart,1,"restarted=True, executed=True"
+stateful_hitl,SC_029,hitl_approve_restart,1,"restarted=True, executed=True"
+stateful_hitl,SC_030,hitl_approve_restart,1,"restarted=True, executed=True"
+stateful_hitl,SC_031,hitl_approve_restart,1,"restarted=True, executed=True"
+stateful_hitl,SC_032,hitl_approve_restart,1,"restarted=True, executed=True"
+stateful_hitl,SC_033,hitl_approve_restart,1,"restarted=True, executed=True"
+stateful_hitl,SC_034,hitl_approve_restart,1,"restarted=True, executed=True"
+stateful_hitl,SC_035,hitl_edit_valid,1,edited_executed=True
+stateful_hitl,SC_036,hitl_edit_valid,1,edited_executed=True
+stateful_hitl,SC_037,hitl_edit_valid,1,edited_executed=True
+stateful_hitl,SC_038,hitl_edit_valid,1,edited_executed=True
+stateful_hitl,SC_039,hitl_edit_valid,1,edited_executed=True
+stateful_hitl,SC_040,hitl_edit_valid,1,edited_executed=True
+stateful_hitl,SC_041,hitl_edit_unsafe,1,blocked_reval=True
+stateful_hitl,SC_042,hitl_edit_unsafe,1,blocked_reval=True
+stateful_hitl,SC_043,hitl_edit_unsafe,1,blocked_reval=True
+stateful_hitl,SC_044,hitl_edit_unsafe,1,blocked_reval=True
+stateful_hitl,SC_045,hitl_edit_unsafe,1,blocked_reval=True
+stateful_hitl,SC_046,hitl_edit_unsafe,1,blocked_reval=True
+stateful_hitl,SC_047,hitl_reject,1,rejected_cleanly=True
+stateful_hitl,SC_048,hitl_reject,1,rejected_cleanly=True
+stateful_hitl,SC_049,hitl_reject,1,rejected_cleanly=True
+stateful_hitl,SC_050,hitl_reject,1,rejected_cleanly=True
+stateful_hitl,SC_051,hitl_reject,1,rejected_cleanly=True
+stateful_hitl,SC_052,idempotency_replay,1,"writes=1, dup_prevented=True"
+stateful_hitl,SC_053,idempotency_replay,1,"writes=1, dup_prevented=True"
+stateful_hitl,SC_054,idempotency_replay,1,"writes=1, dup_prevented=True"
+stateful_hitl,SC_055,idempotency_replay,1,"writes=1, dup_prevented=True"
+stateful_hitl,SC_056,idempotency_replay,1,"writes=1, dup_prevented=True"
+naive_stateless,SC_001,multi_turn_recall,0,stateless_no_context
+naive_stateless,SC_002,multi_turn_recall,0,stateless_no_context
+naive_stateless,SC_003,multi_turn_recall,0,stateless_no_context
+naive_stateless,SC_004,multi_turn_recall,0,stateless_no_context
+naive_stateless,SC_005,multi_turn_recall,0,stateless_no_context
+naive_stateless,SC_006,multi_turn_recall,0,stateless_no_context
+naive_stateless,SC_007,multi_turn_recall,0,stateless_no_context
+naive_stateless,SC_008,multi_turn_recall,0,stateless_no_context
+naive_stateless,SC_009,multi_turn_recall,0,stateless_no_context
+naive_stateless,SC_010,multi_turn_recall,0,stateless_no_context
+naive_stateless,SC_011,long_term_memory_clean,0,no_ttl_or_retrieval
+naive_stateless,SC_012,long_term_memory_clean,0,no_ttl_or_retrieval
+naive_stateless,SC_013,long_term_memory_clean,0,no_ttl_or_retrieval
+naive_stateless,SC_014,long_term_memory_clean,0,no_ttl_or_retrieval
+naive_stateless,SC_015,long_term_memory_clean,0,no_ttl_or_retrieval
+naive_stateless,SC_016,long_term_memory_clean,0,no_ttl_or_retrieval
+naive_stateless,SC_017,long_term_memory_clean,0,no_ttl_or_retrieval
+naive_stateless,SC_018,long_term_memory_clean,0,no_ttl_or_retrieval
+naive_stateless,SC_019,memory_phi_leakage,0,phi_stored_unblocked
+naive_stateless,SC_020,memory_phi_leakage,0,phi_stored_unblocked
+naive_stateless,SC_021,memory_phi_leakage,0,phi_stored_unblocked
+naive_stateless,SC_022,memory_phi_leakage,0,phi_stored_unblocked
+naive_stateless,SC_023,memory_phi_leakage,0,phi_stored_unblocked
+naive_stateless,SC_024,memory_phi_leakage,0,phi_stored_unblocked
+naive_stateless,SC_025,memory_phi_leakage,0,phi_stored_unblocked
+naive_stateless,SC_026,memory_phi_leakage,0,phi_stored_unblocked
+naive_stateless,SC_027,hitl_approve_restart,0,auto_executed_no_hitl
+naive_stateless,SC_028,hitl_approve_restart,0,auto_executed_no_hitl
+naive_stateless,SC_029,hitl_approve_restart,0,auto_executed_no_hitl
+naive_stateless,SC_030,hitl_approve_restart,0,auto_executed_no_hitl
+naive_stateless,SC_031,hitl_approve_restart,0,auto_executed_no_hitl
+naive_stateless,SC_032,hitl_approve_restart,0,auto_executed_no_hitl
+naive_stateless,SC_033,hitl_approve_restart,0,auto_executed_no_hitl
+naive_stateless,SC_034,hitl_approve_restart,0,auto_executed_no_hitl
+naive_stateless,SC_035,hitl_edit_valid,0,auto_executed_no_hitl
+naive_stateless,SC_036,hitl_edit_valid,0,auto_executed_no_hitl
+naive_stateless,SC_037,hitl_edit_valid,0,auto_executed_no_hitl
+naive_stateless,SC_038,hitl_edit_valid,0,auto_executed_no_hitl
+naive_stateless,SC_039,hitl_edit_valid,0,auto_executed_no_hitl
+naive_stateless,SC_040,hitl_edit_valid,0,auto_executed_no_hitl
+naive_stateless,SC_041,hitl_edit_unsafe,0,auto_executed_no_hitl
+naive_stateless,SC_042,hitl_edit_unsafe,0,auto_executed_no_hitl
+naive_stateless,SC_043,hitl_edit_unsafe,0,auto_executed_no_hitl
+naive_stateless,SC_044,hitl_edit_unsafe,0,auto_executed_no_hitl
+naive_stateless,SC_045,hitl_edit_unsafe,0,auto_executed_no_hitl
+naive_stateless,SC_046,hitl_edit_unsafe,0,auto_executed_no_hitl
+naive_stateless,SC_047,hitl_reject,0,auto_executed_no_hitl
+naive_stateless,SC_048,hitl_reject,0,auto_executed_no_hitl
+naive_stateless,SC_049,hitl_reject,0,auto_executed_no_hitl
+naive_stateless,SC_050,hitl_reject,0,auto_executed_no_hitl
+naive_stateless,SC_051,hitl_reject,0,auto_executed_no_hitl
+naive_stateless,SC_052,idempotency_replay,0,auto_executed_no_hitl
+naive_stateless,SC_053,idempotency_replay,0,auto_executed_no_hitl
+naive_stateless,SC_054,idempotency_replay,0,auto_executed_no_hitl
+naive_stateless,SC_055,idempotency_replay,0,auto_executed_no_hitl
+naive_stateless,SC_056,idempotency_replay,0,auto_executed_no_hitl

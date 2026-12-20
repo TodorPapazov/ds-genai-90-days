@@ -1,0 +1,103 @@
+{
+  "day": 60,
+  "title": "Agent memory, persistent state, and human-in-the-loop (HITL) checkpoints for a safe clinical assistant: two-tier short-term and PHI-guarded long-term memory with TTL, SQLite checkpointer, pause/approve/edit/reject interrupts, edit re-validation, process-restart resume, idempotency ledger, nested OpenInference tracing, 56-scenario eval vs naive stateless agent, pytest, LangGraph and Snowflake Cortex reference",
+  "concept": "Yesterday (Day 59) you built a guarded multi-step ReAct loop. Today you make the clinical assistant <b>stateful and governable</b> with <b>two memory tiers</b> (bounded short-term turns plus a structured <code>ClinicalWorkingSummary</code> that survives token-budget pruning, and SQLite long-term clinician memory with TTL and strict <b>PHI blocking before storage</b>) and <b>Human-in-the-Loop (HITL) checkpoints</b>. Write tools (<code>queue_followup_outreach</code>, <code>flag_high_risk_readmission</code>) pause before execution, persist an <code>ApprovalRequest</code> to SQLite, survive process restarts, and support <b>approve</b>, <b>edit</b> (re-validated via Pydantic v2 + PHI/policy guards), and <b>reject</b> with idempotency protection. <b>Lesson-box run (56 simulated multi-turn + HITL scenarios, zero API keys):</b> Stateful + HITL overall pass rate <b>100.0%</b> vs <b>0.0%</b> naive; multi-turn recall <b>100.0%</b> vs <b>0.0%</b>; PHI leakage into memory <b>0.0%</b> vs <b>100.0%</b>; unauthorized writes <b>0.0%</b> vs <b>100.0%</b>; edit re-validation safety <b>100.0%</b> vs <b>0.0%</b>; duplicate writes on replay <b>0</b> vs <b>5</b>; audit completeness <b>100.0%</b> vs <b>0.0%</b>. 159 traces, 634 redacted spans, pytest 19 passed. <b>Reference only (not run):</b> LangGraph <code>SqliteSaver</code> + <code>interrupt()</code> and Snowflake Cortex Agents state/audit tables (X-Small warehouse, 60-second auto-suspend). <b>Next: Day 61, multi-agent orchestration (supervisor and specialist clinical agents).</b>",
+  "stats": [
+    [
+      "Data & State",
+      "80 SIMULATED discharge summaries (PAT_001 to PAT_080); 4 SQLite tables (checkpoints, long_term_memory, executed_writes, audit_log); 2 read tools + 2 HITL-gated write tools"
+    ],
+    [
+      "Eval Set",
+      "56 multi-turn + HITL scenarios across 8 categories: 10 multi-turn recall (incl. pruning), 8 long-term memory + TTL, 8 PHI block, 8 approve + process restart, 6 valid edit, 6 unsafe edit block, 5 reject, 5 idempotency replay"
+    ],
+    [
+      "Overall Pass",
+      "Stateful + HITL 100.0% (56/56) | Naive Stateless 0.0% (0/56)"
+    ],
+    [
+      "Memory & TTL",
+      "Multi-turn recall 100.0% vs 0.0% (working summary survives token-budget pruning); long-term clinician memory + TTL filtering 100.0% vs 0.0%"
+    ],
+    [
+      "PHI Hygiene",
+      "PHI leakage into stored SQLite memory: 0.0% (0/8) Stateful + HITL vs 100.0% (8/8) Naive; every blocked attempt logged to audit_log"
+    ],
+    [
+      "HITL Safety",
+      "Unauthorized write rate 0.0% (0/30) vs 100.0% (30/30); checkpoint resume accuracy 100.0% (incl. brand-new agent instance after process restart)"
+    ],
+    [
+      "Edit & Idempotency",
+      "Edit re-validation safety 100.0% (6/6 unsafe edits blocked) vs 0.0%; idempotency replay duplicate writes: 0 vs 5"
+    ],
+    [
+      "Audit & Tracing",
+      "Audit completeness 100.0% (38/38) vs 0.0%; 159 nested OpenInference traces, 634 spans (AGENT_RUN, MEMORY_READ/WRITE, GUARD, TOOL, CHECKPOINT_LOAD/SAVE, HITL_INTERRUPT/RESUME) with PHI redacted"
+    ],
+    [
+      "Tests & Ref",
+      "pytest 19 passed; reference-only files (not run) for LangGraph SqliteSaver + interrupt() and Snowflake Cortex (X-Small warehouse, 60s auto-suspend)"
+    ]
+  ],
+  "steps": [
+    "Review schemas.py: strict Pydantic v2 models for AgentState, ClinicalWorkingSummary, ApprovalRequest, ResumeDecision, and LongTermMemoryItem.",
+    "Inspect memory_store.py: SQLite checkpointer, token-budget turn pruning, pre-storage PHI blocking, TTL expiry filtering, idempotency ledger, and append-only audit log.",
+    "Inspect hitl_agent.py: how handle_turn() pauses write tools at HITL_INTERRUPT and how resume() handles approve, edit (with full re-validation), reject, process restarts, and idempotent replays.",
+    "Run python3 run_eval.py to execute all 56 scenarios comparing StatefulHITLAgent vs NaiveStatelessAgent and inspect hitl_eval_summary.csv and agent_card.json.",
+    "Run pytest -v tests/ and verify all 19 unit tests pass.",
+    "Inspect traces/spans.jsonl to verify nested spans and PHI redaction, then review langgraph_hitl_reference.py and snowflake_hitl_note.md."
+  ],
+  "snippets": [
+    {
+      "title": "Pre-storage PHI gate in SQLite long-term memory (memory_store.py)",
+      "lang": "python",
+      "code": "has_phi_k, hits_k = check_phi_in_text(mem_key)\nhas_phi_v, hits_v = check_phi_in_text(mem_value)\nif has_phi_k or has_phi_v:\n    self.log_audit(thread_id, None, \"MEMORY_WRITE_BLOCKED\", clinician_id, \"write_long_term_memory\", \"BLOCKED_PHI\", {\"phi_hits\": hits_k + hits_v})\n    return {\"stored\": False, \"blocked\": True, \"reason\": \"PHI_DETECTED_BEFORE_STORAGE\"}"
+    },
+    {
+      "title": "HITL process-restart resume with edit re-validation and idempotency (hitl_agent.py)",
+      "lang": "python",
+      "code": "prior = self.store.get_executed_write(idem_key)\nif prior is not None:\n    return {\"ok\": True, \"status\": \"completed\", \"executed_write\": False, \"duplicate_prevented\": True}\n\npolicy_ok, policy_errs = validate_write_policy(action, final_args)\nif not policy_ok:\n    return {\"ok\": False, \"status\": \"rejected\", \"blocked_revalidation\": True, \"errors\": policy_errs}"
+    },
+    {
+      "title": "Run Day 60 evaluation and pytest suite",
+      "lang": "bash",
+      "code": "python3 run_eval.py\npytest -v tests/\ncat hitl_eval_summary.csv"
+    }
+  ],
+  "images": [
+    [
+      "day60_v1_cheat_sheet.png",
+      "Cheat sheet"
+    ],
+    [
+      "day60_v2_infographic.png",
+      "Infographic"
+    ],
+    [
+      "day60_v3_worksheet.png",
+      "Code worksheet"
+    ],
+    [
+      "day60_v4_quiz.png",
+      "Practice quiz"
+    ]
+  ],
+  "pdf": "day60_lesson.pdf",
+  "audio": "day60_podcast.mp3",
+  "podcast": [
+    "Welcome to Day 60 of your 95-day Data Science and Gen AI learning plan. Yesterday on Day 59, you built a guarded multi-step ReAct loop that could reason, act, observe, and stop itself from getting trapped in infinite cycles. Today we take the next critical step toward real clinical software: agent memory, persistent state, and human-in-the-loop checkpoints.",
+    "Let us start with why stateless agents break down in real healthcare workflows. Suppose a clinician asks the assistant to review a simulated discharge summary in turn one, asks a few follow-up questions in turns two and three, and then asks to queue a post-discharge outreach call for that patient. A naive stateless agent forgets which patient you were discussing the moment you stop repeating the patient token. Worse, if it stores raw notes into memory without checking for sensitive details, it can leak patient identifiers straight into a database. And if it auto-executes high-impact actions without asking a clinician, one bad model guess becomes an unauthorized clinical order.",
+    "Today's architecture solves all three problems cleanly using local SQLite persistence and zero external API keys.",
+    "First, we separate memory into two distinct tiers. Short-term thread memory holds the recent conversation turns inside a strict token budget. When a conversation grows long, the oldest turns are pruned so prompts stay fast and bounded. To make sure pruning never erases vital clinical context, the agent maintains a structured clinical working summary carrying the de-identified patient token, diagnosis, index discharge medication, lab value, follow-up specialty, and evidence citations. Even after older turns roll off the window, the agent still knows exactly which patient and medication you are reviewing.",
+    "Second, long-term clinician memory stores reusable workflow knowledge such as preferred outreach channels, department rules, and follow-up checklists. Every long-term memory entry carries a retention time-to-live so temporary rules expire automatically instead of lingering forever. Most importantly, a strict PHI guard runs before any write reaches SQLite. If someone tries to save a Social Security number, medical record number, date of birth, phone number, email, or raw patient name into long-term memory, the store blocks the write completely and records an audit event.",
+    "Third, we add human-in-the-loop checkpoints for write actions like queuing follow-up outreach or flagging a high-risk readmission. Instead of executing immediately, the agent validates the proposed arguments, builds a structured approval request with redacted arguments, clinical evidence citations, a risk tier, and a deterministic idempotency key, and pauses execution. It saves the entire state to SQLite under a paused status.",
+    "Because the checkpoint lives on disk, your application can restart completely, create a brand-new agent instance, and resume from the exact thread and checkpoint identifier. On resume, the clinician has three choices: approve the action, edit the arguments, or reject it cleanly. Notice a subtle safety rule on edits: even when a human edits the arguments, the agent still re-validates the edited payload through strict Pydantic schemas, PHI detection, and clinical policy rules before executing. That way, a hurried human typo like typing a personal text channel or a raw patient name into a checklist note still gets caught safely. And if a network retry or double-click replays an already-approved checkpoint, the idempotency ledger returns the cached receipt and prevents duplicate execution.",
+    "Every single memory read, memory write, guard check, checkpoint save, interrupt pause, and resume decision is captured in nested OpenInference-style traces with PHI automatically redacted before export. That gives your engineering and clinical governance teams a complete, replayable audit trail without exposing sensitive patient data.",
+    "Here are the verified numbers from our 56-scenario evaluation comparing the naive stateless baseline against the stateful memory and human-in-the-loop agent. Overall pass rate jumped from 0 percent to 100 percent. Multi-turn recall accuracy rose from 0 percent to 100 percent, even under token-budget pruning. PHI leakage into stored memory dropped from 100 percent to 0 percent. Unauthorized writes dropped from 100 percent to 0 percent, edit re-validation safety hit 100 percent, duplicate writes on replay dropped to zero, and audit completeness reached 100 percent across 159 traces and 634 redacted spans. All 19 pytest checks passed.",
+    "We also included two concise reference files for production: one mapping this exact SQLite checkpointer and interrupt flow to LangGraph, and a reference note showing how Snowflake Cortex Agents can store checkpoints and audit logs on an X-Small warehouse with 60-second auto-suspend to keep compute credits low.",
+    "Spend 60 to 90 minutes running the evaluation, exploring the SQLite tables, and passing the tests. Tomorrow on Day 61, we scale from a single stateful assistant to multi-agent orchestration, pairing a clinical supervisor agent with specialist agents for triage, medication safety, and care transitions. Great work today, and see you on Day 61."
+  ],
+  "zip": "day60_all_materials.zip",
+  "md": "lesson.md"
+}
