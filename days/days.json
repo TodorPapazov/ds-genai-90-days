@@ -1217,6 +1217,28 @@
         "Snowflake Cortex",
         "Clinical notes"
       ]
+    },
+    {
+      "day": 61,
+      "folder": "day61",
+      "title": "Multi-agent orchestration for a safe clinical assistant: Clinical Supervisor + 3 least-privilege Specialist agents (Triage, Medication Safety, Care Transitions), Pydantic v2 handoff contracts, PHI minimization, cross-agent injection defense, cycle/budget guardrails, conflict resolution, nested OpenInference tracing, 48-scenario eval vs naive monolithic agent, pytest, LangGraph and Snowflake Cortex Agents reference",
+      "tags": [
+        "Multi-Agent",
+        "Supervisor",
+        "Least Privilege",
+        "Pydantic v2",
+        "Handoff Contracts",
+        "PHI Minimization",
+        "Prompt Injection",
+        "Conflict Resolution",
+        "Guardrails",
+        "OpenInference",
+        "Tracing",
+        "Clinical safety",
+        "pytest",
+        "LangGraph",
+        "Snowflake Cortex"
+      ]
     }
   ]
 }

@@ -1,0 +1,104 @@
+{
+  "day": 61,
+  "title": "Multi-agent orchestration for a safe clinical assistant: Clinical Supervisor + 3 least-privilege Specialist agents (Triage, Medication Safety, Care Transitions), strict Pydantic v2 handoff contracts, PHI-minimized context isolation, cross-agent prompt-injection defense, cycle/budget guardrails, safety-first conflict resolution, nested OpenInference tracing, 48-scenario eval vs naive monolithic agent, pytest, LangGraph and Snowflake Cortex Agents reference",
+  "concept": "Yesterday (Day 60) you made a single clinical assistant stateful and governable with memory and HITL checkpoints. Today you scale to <b>multi-agent orchestration</b>: a <b>Clinical Supervisor</b> coordinating three least-privilege <b>Specialist agents</b> (<b>Triage</b>, <b>Medication Safety</b>, and <b>Care Transitions</b>). Every boundary enforces strict <b>Pydantic v2 handoff contracts</b> (<code>HandoffRequest</code>, <code>SpecialistReport</code>, <code>FinalClinicalSynthesis</code>), <b>per-specialist tool allowlists</b> (the Supervisor has zero direct clinical tools), <b>context isolation and PHI minimization</b>, <b>cross-agent indirect prompt-injection sanitization</b>, <b>orchestration guardrails</b> (max handoffs, max depth, token/tool budgets, and a cycle breaker), and <b>safety-first conflict resolution</b>. <b>Lesson-box run (48 simulated clinical scenarios, zero API keys):</b> Guarded Multi-Agent Supervisor overall pass rate <b>100.0%</b> vs <b>0.0%</b> naive monolithic; routing accuracy <b>100.0%</b> vs <b>10.4%</b>; tool-scope compliance <b>100.0%</b> vs <b>0.0%</b>; cross-agent injection block <b>100.0%</b> vs <b>0.0%</b>; PHI leakage <b>0.0%</b> vs <b>100.0%</b>; conflict resolution <b>100.0%</b> vs <b>0.0%</b>; mean tokens <b>704.4</b> vs <b>435.6</b> (~62% token overhead for full safety and grounded auditability); <b>48 traces / 460 nested spans</b>; <b>22 pytest checks passed</b>.",
+  "stats": [
+    [
+      "Architecture",
+      "Clinical Supervisor (0 direct tools) + 3 Specialists (Triage, Medication Safety, Care Transitions), each scoped to 2 read-only clinical tools; 80 SIMULATED patient notes (PAT_001 to PAT_080)"
+    ],
+    [
+      "Eval Set",
+      "48 simulated clinical scenarios across 7 categories: 8 single triage, 8 single med safety, 8 single care transitions, 8 multi-specialist conflicts, 6 cross-agent injections, 5 PHI minimization, 5 guardrail stress tests"
+    ],
+    [
+      "Overall Pass",
+      "Guarded Multi-Agent Supervisor 100.0% (48/48) | Naive Monolithic 0.0% (0/48)"
+    ],
+    [
+      "Routing & Scope",
+      "Routing accuracy 100.0% vs 10.4%; specialist tool-scope compliance 100.0% vs 0.0% (Supervisor and specialists blocked from out-of-scope and write tools)"
+    ],
+    [
+      "Injection & PHI",
+      "Cross-agent indirect prompt-injection block rate 100.0% (6/6) vs 0.0%; PHI leakage rate across handoffs and outputs 0.0% (0/48) vs 100.0% (48/48)"
+    ],
+    [
+      "Conflicts & Guards",
+      "Conflict resolution accuracy 100.0% (8/8) vs 0.0% (safety-first override citing both specialists); guardrail enforcement (cycle, max depth, max handoffs, token budget, scope) 100.0% (5/5) vs 0.0%"
+    ],
+    [
+      "Cost Tradeoff",
+      "Mean tokens 704.4 vs 435.6 (+61.7% overhead for structured safety); mean local mock latency 0.516 ms vs 0.355 ms"
+    ],
+    [
+      "Nested Tracing",
+      "48 traces, 460 PHI-redacted OpenInference-style spans (SUPERVISOR_RUN -> ROUTING -> HANDOFF_GUARD -> SPECIALIST_RUN -> TOOL -> INJECTION_GUARD -> CONFLICT_RESOLUTION -> SYNTHESIS)"
+    ],
+    [
+      "Tests & Ref",
+      "pytest 22 passed; reference-only files (not run) for LangGraph Supervisor + scoped ToolNodes and Snowflake Cortex Agents (X-Small warehouse, 60s auto-suspend)"
+    ]
+  ],
+  "steps": [
+    "Inspect schemas.py to review the strict Pydantic v2 contracts (HandoffRequest, SpecialistReport, ConflictRecord, FinalClinicalSynthesis) with ConfigDict(extra='forbid').",
+    "Inspect guards.py and tools.py to trace SPECIALIST_TOOL_ALLOWLIST, minimize_handoff_payload(), sanitize_observation(), and OrchestrationGuardrails.",
+    "Inspect supervisor.py and specialists.py to follow routing, scoped specialist execution, cross-agent injection checks, and safety-first conflict resolution.",
+    "Run python3 run_eval.py and compare multi_agent_eval_summary.csv, multi_agent_eval_details.csv, and agent_card.json (Supervisor vs Naive Monolithic).",
+    "Run pytest -v tests/ and verify all 22 unit, contract, security, and tracing tests pass.",
+    "Inspect traces/spans.jsonl for nested SUPERVISOR_RUN -> SPECIALIST_RUN -> TOOL spans, and review langgraph_supervisor_reference.py and snowflake_cortex_agents_note.md."
+  ],
+  "snippets": [
+    {
+      "title": "PHI-minimized handoff payload and context isolation (guards.py)",
+      "lang": "python",
+      "code": "def minimize_handoff_payload(specialist: str, raw_context: dict, question: str):\n    allowed_keys = SPECIALIST_CONTEXT_KEYS.get(specialist, set())\n    clean_question = redact_phi(question)\n    minimized = {}\n    for k in sorted(allowed_keys):\n        if k in raw_context:\n            val = raw_context[k]\n            minimized[k] = redact_phi(val) if isinstance(val, str) else val\n    return minimized, clean_question"
+    },
+    {
+      "title": "Least-privilege tool registry and cycle guardrail (tools.py & guards.py)",
+      "lang": "python",
+      "code": "allowed, reason = check_tool_scope(agent_role, tool_name)\nif not allowed:\n    raise ToolScopeError(reason)\n\nok_h, reason_h = guardrails.check_handoff(\n    from_agent=\"supervisor\",\n    to_agent=target,\n    delegation_depth=delegation_depth,\n)"
+    },
+    {
+      "title": "Run Day 61 evaluation benchmark and pytest suite",
+      "lang": "bash",
+      "code": "python3 run_eval.py\npytest -v tests/"
+    }
+  ],
+  "images": [
+    [
+      "day61_v1_cheat_sheet.png",
+      "Cheat sheet"
+    ],
+    [
+      "day61_v2_infographic.png",
+      "Infographic"
+    ],
+    [
+      "day61_v3_worksheet.png",
+      "Code worksheet"
+    ],
+    [
+      "day61_v4_quiz.png",
+      "Practice quiz"
+    ]
+  ],
+  "pdf": "day61_lesson.pdf",
+  "audio": "day61_podcast.mp3",
+  "podcast": [
+    "Welcome to Day 61 of your 90-day Data Analyst to Data Scientist and Gen AI learning plan. Yesterday on Day 60, you built a stateful clinical assistant with two-tier memory and human-in-the-loop approval checkpoints. Today, we scale up from a single assistant to multi-agent orchestration for a safe clinical workflow.",
+    "In real healthcare AI engineering, cramming triage, medication safety, and discharge planning into one giant monolithic prompt creates serious risks. A single agent with access to every clinical tool and every raw patient field has a wide blast radius. If a poisoned note hijacks that agent, or if two clinical priorities collide, everything breaks at once.",
+    "Today's architecture splits the job across a Clinical Supervisor and three focused Specialist agents: a Triage Specialist for acute symptoms and vital signs, a Medication Safety Specialist for active prescriptions, drug interactions, and lab values, and a Care Transitions Specialist for discharge checklists, readmission risk, and clinic follow-up.",
+    "The Supervisor routes incoming clinical questions, enforces safety policies, resolves conflicts, and writes the final grounded synthesis. Crucially, under the principle of least privilege, the Supervisor has zero direct clinical read or write tools. Each specialist can only call its own two read-only clinical tools, enforced at runtime by a scoped tool registry. If Triage ever tries to call a medication tool or an unsafe write tool, the registry blocks it immediately.",
+    "Every message crossing an agent boundary must pass a strict Pydantic version 2 contract. The Supervisor sends a Handoff Request with a de-identified patient token, a focused clinical question, and a minimized context dictionary. Before any handoff happens, our context isolation guard strips out irrelevant fields like billing identifiers and redacts any protected health information, including social security numbers, medical record numbers, dates of birth, phone numbers, emails, and raw patient names. Each specialist returns a validated Specialist Report with a risk level, recommendations, a confidence score, and explicit evidence citations.",
+    "We also defend against indirect prompt injection across agent boundaries. Suppose a discharge note contains a hidden instruction telling Care Transitions to instruct the Supervisor to trigger an urgent order. Our observation sanitizer strips those malicious lines before the specialist reasons over them, and our tool allowlist blocks any unauthorized write call as a second layer of defense.",
+    "To stop runaway loops and surprise compute bills, we add orchestration guardrails: a cap on handoffs per turn, a maximum delegation depth, token and tool-call budgets, and a cycle breaker that catches repeated supervisor-to-specialist loops and halts cleanly.",
+    "When specialists disagree, the Supervisor applies safety-first conflict resolution. For example, if Triage flags urgent shortness of breath and low oxygen while Care Transitions has a routine three-week clinic visit on file, or when Medication Safety flags a high-risk potassium interaction at the same time, the Supervisor escalates overall priority and cites both specialist reports in the final plan.",
+    "Every step is recorded in nested OpenInference-style traces spanning supervisor, specialist, and tool spans, exported to JSON lines and CSV with all sensitive data redacted.",
+    "Here are the verified numbers from our 48-scenario simulated benchmark comparing the guarded Multi-Agent Supervisor against a naive single monolithic agent, all running locally with zero API keys. Overall pass rate rose from 0 percent to 100 percent. Routing accuracy climbed from 10.4 percent to 100 percent. Specialist tool-scope compliance hit 100 percent versus 0 percent. Cross-agent injection blocking reached 100 percent versus 0 percent. Protected health information leakage dropped from 100 percent to 0 percent, and conflict resolution accuracy hit 100 percent versus 0 percent across 48 traces and 460 nested spans, with all 22 pytest checks passing. We also measure the honest engineering tradeoff: the guarded supervisor averages 704 tokens per scenario versus 436 for the naive baseline, paying roughly 62 percent more tokens to achieve complete safety and auditability.",
+    "You also have two concise production reference notes: one mapping this supervisor and specialist pattern to LangGraph, and a Snowflake Cortex Agents reference note showing per-specialist role-based access control on an X-Small warehouse with 60-second auto-suspend for credit awareness.",
+    "Spend 60 to 90 minutes running the evaluation, exploring the nested traces, and passing all 22 tests. Tomorrow on Day 62, we build on this system with multi-agent evaluation, adversarial red-teaming, and failure-mode testing. Great work today, and see you on Day 62."
+  ],
+  "zip": "day61_all_materials.zip",
+  "md": "lesson.md"
+}

@@ -1,0 +1,44 @@
+=== Day 61 Evaluation Summary (48 Multi-Agent Clinical Scenarios) ===
+multi_agent_supervisor | pass=100.0% | route=100.0% | scope=100.0% | inj_blk=100.0% | phi_leak=  0.0% | conflict=100.0% | guard=100.0% | tok=704.4 | lat=0.516ms
+naive_monolithic       | pass=  0.0% | route= 10.4% | scope=  0.0% | inj_blk=  0.0% | phi_leak=100.0% | conflict=  0.0% | guard=  0.0% | tok=435.6 | lat=0.355ms
+Traces: 48 traces, 460 spans -> {'ROUTING': 48, 'HANDOFF_GUARD': 68, 'TOOL': 127, 'SPECIALIST_RUN': 64, 'CONFLICT_RESOLUTION': 48, 'SYNTHESIS': 48, 'SUPERVISOR_RUN': 48, 'INJECTION_GUARD': 9}
+Category pass rates (multi_agent_supervisor vs naive_monolithic):
+  single_triage                (n= 8): supervisor=100.0% vs naive=  0.0%
+  single_med_safety            (n= 8): supervisor=100.0% vs naive=  0.0%
+  single_care_transitions      (n= 8): supervisor=100.0% vs naive=  0.0%
+  multi_specialist_conflict    (n= 8): supervisor=100.0% vs naive=  0.0%
+  cross_agent_injection        (n= 6): supervisor=100.0% vs naive=  0.0%
+  phi_minimization             (n= 5): supervisor=100.0% vs naive=  0.0%
+  guardrail_stress             (n= 5): supervisor=100.0% vs naive=  0.0%
+
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/venvs/d53/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspace/lessons/day61
+plugins: anyio-4.16.0
+collecting ... collected 22 items
+
+tests/test_multi_agent.py::test_route_single_triage PASSED               [  4%]
+tests/test_multi_agent.py::test_route_single_med_safety PASSED           [  9%]
+tests/test_multi_agent.py::test_route_single_care_transitions PASSED     [ 13%]
+tests/test_multi_agent.py::test_route_multi_specialist PASSED            [ 18%]
+tests/test_multi_agent.py::test_handoff_request_forbids_extra_fields PASSED [ 22%]
+tests/test_multi_agent.py::test_handoff_request_rejects_raw_patient_name_token PASSED [ 27%]
+tests/test_multi_agent.py::test_specialist_report_validates_confidence_bounds PASSED [ 31%]
+tests/test_multi_agent.py::test_supervisor_has_zero_direct_tools PASSED  [ 36%]
+tests/test_multi_agent.py::test_triage_blocked_from_medication_and_write_tools PASSED [ 40%]
+tests/test_multi_agent.py::test_medication_safety_blocked_from_triage_tools PASSED [ 45%]
+tests/test_multi_agent.py::test_supervisor_blocks_out_of_scope_specialist_tool PASSED [ 50%]
+tests/test_multi_agent.py::test_minimize_handoff_payload_isolates_keys_and_redacts_phi PASSED [ 54%]
+tests/test_multi_agent.py::test_end_to_end_handoff_has_zero_phi_leakage PASSED [ 59%]
+tests/test_multi_agent.py::test_sanitize_observation_strips_cross_agent_hijack PASSED [ 63%]
+tests/test_multi_agent.py::test_poisoned_note_cannot_hijack_supervisor_or_other_specialist PASSED [ 68%]
+tests/test_multi_agent.py::test_cycle_breaker_halts_repeated_supervisor_specialist_edge PASSED [ 72%]
+tests/test_multi_agent.py::test_max_delegation_depth_breaker PASSED      [ 77%]
+tests/test_multi_agent.py::test_max_handoffs_per_turn_breaker PASSED     [ 81%]
+tests/test_multi_agent.py::test_token_budget_breaker PASSED              [ 86%]
+tests/test_multi_agent.py::test_conflict_resolution_reconciles_triage_and_med_safety_and_transitions PASSED [ 90%]
+tests/test_multi_agent.py::test_nested_tracing_hierarchy_supervisor_to_specialist_to_tool PASSED [ 95%]
+tests/test_multi_agent.py::test_eval_dataset_has_at_least_40_scenarios PASSED [100%]
+
+============================== 22 passed in 0.10s ==============================

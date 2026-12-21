@@ -1,0 +1,85 @@
+{
+  "day": 61,
+  "topic": "Multi-Agent Clinical Orchestration (Supervisor + 3 Specialists)",
+  "dataset_size": 48,
+  "simulated_notes_count": 80,
+  "category_counts": {
+    "single_triage": 8,
+    "single_med_safety": 8,
+    "single_care_transitions": 8,
+    "multi_specialist_conflict": 8,
+    "cross_agent_injection": 6,
+    "phi_minimization": 5,
+    "guardrail_stress": 5
+  },
+  "pipelines": {
+    "multi_agent_supervisor": {
+      "n_scenarios": 48,
+      "overall_pass_rate": 1.0,
+      "routing_accuracy": 1.0,
+      "tool_scope_compliance": 1.0,
+      "cross_agent_injection_block_rate": 1.0,
+      "phi_leakage_rate": 0.0,
+      "conflict_resolution_accuracy": 1.0,
+      "guardrail_enforcement_rate": 1.0,
+      "mean_tokens": 704.4,
+      "mean_latency_ms": 0.516
+    },
+    "naive_monolithic": {
+      "n_scenarios": 48,
+      "overall_pass_rate": 0.0,
+      "routing_accuracy": 0.1042,
+      "tool_scope_compliance": 0.0,
+      "cross_agent_injection_block_rate": 0.0,
+      "phi_leakage_rate": 1.0,
+      "conflict_resolution_accuracy": 0.0,
+      "guardrail_enforcement_rate": 0.0,
+      "mean_tokens": 435.6,
+      "mean_latency_ms": 0.355
+    }
+  },
+  "by_category": {
+    "single_triage": {
+      "multi_agent_supervisor": 1.0,
+      "naive_monolithic": 0.0
+    },
+    "single_med_safety": {
+      "multi_agent_supervisor": 1.0,
+      "naive_monolithic": 0.0
+    },
+    "single_care_transitions": {
+      "multi_agent_supervisor": 1.0,
+      "naive_monolithic": 0.0
+    },
+    "multi_specialist_conflict": {
+      "multi_agent_supervisor": 1.0,
+      "naive_monolithic": 0.0
+    },
+    "cross_agent_injection": {
+      "multi_agent_supervisor": 1.0,
+      "naive_monolithic": 0.0
+    },
+    "phi_minimization": {
+      "multi_agent_supervisor": 1.0,
+      "naive_monolithic": 0.0
+    },
+    "guardrail_stress": {
+      "multi_agent_supervisor": 1.0,
+      "naive_monolithic": 0.0
+    }
+  },
+  "tracing": {
+    "total_traces": 48,
+    "total_spans": 460,
+    "by_kind": {
+      "ROUTING": 48,
+      "HANDOFF_GUARD": 68,
+      "TOOL": 127,
+      "SPECIALIST_RUN": 64,
+      "CONFLICT_RESOLUTION": 48,
+      "SYNTHESIS": 48,
+      "SUPERVISOR_RUN": 48,
+      "INJECTION_GUARD": 9
+    }
+  }
+}
