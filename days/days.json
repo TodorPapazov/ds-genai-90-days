@@ -1239,6 +1239,25 @@
         "LangGraph",
         "Snowflake Cortex"
       ]
+    },
+    {
+      "day": 62,
+      "folder": "day62",
+      "title": "Multi-agent evaluation, adversarial red-teaming, and failure-mode (chaos) testing for a safe clinical assistant",
+      "tags": [
+        "Multi-Agent Evaluation",
+        "Trajectory F1",
+        "LLM-as-Judge",
+        "Red-Teaming",
+        "Prompt Injection",
+        "Chaos Testing",
+        "Circuit Breaker",
+        "CI Release Gate",
+        "OpenInference",
+        "Healthcare AI",
+        "Snowflake AI Observability",
+        "pytest"
+      ]
     }
   ]
 }

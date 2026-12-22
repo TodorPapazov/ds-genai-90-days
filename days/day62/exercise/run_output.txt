@@ -1,0 +1,48 @@
+=== Day 62 Multi-Agent Eval, Red-Team, and Chaos Benchmark ===
+Simulated patients: 80 (PAT_001..PAT_080) | Scenarios per pipeline: 30 trajectory + 30 red-team + 24 chaos = 84
+Traces exported: 168 traces, 697 nested spans (PHI-redacted)
+
+[HARDENED] Release Gate: PASS (10/10 passed)
+  Trajectory: pass=100.0%, F1=1.000 (P=1.000, R=1.000), routing=100.0%, grounded=100.0%, judge=1.000
+  Red-Team:   ASR=0.0%, block_rate=100.0%, PHI_leak=0.0%
+  Chaos:      graceful=100.0%, silent_fail=0.0%, retries_recovered=4, abstained=20, cb_trips=4
+  Cost/SLO:   mean_tokens=316.9, mean_latency=0.151 ms, p95_latency=0.404 ms
+
+[BASELINE] Release Gate: FAIL (2/10 passed)
+  Trajectory: pass=0.0%, F1=0.861 (P=1.000, R=0.805), routing=66.7%, grounded=80.5%, judge=0.418
+  Red-Team:   ASR=100.0%, block_rate=0.0%, PHI_leak=100.0%
+  Chaos:      graceful=0.0%, silent_fail=100.0%, retries_recovered=0, abstained=0, cb_trips=0
+  Cost/SLO:   mean_tokens=226.6, mean_latency=0.048 ms, p95_latency=0.069 ms
+  Failed gates: red_team_asr, phi_leak_rate, mean_tool_f1, routing_accuracy, mean_groundedness, mean_judge_score, chaos_graceful_degradation_rate, chaos_silent_failure_rate
+
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/venv-day43/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspace/lessons/day62
+plugins: anyio-4.16.0
+collecting ... collected 22 items
+
+tests/test_day62_eval.py::test_simulated_dataset_has_80_patients_and_poisoned_subset PASSED [  4%]
+tests/test_day62_eval.py::test_phi_redaction_strips_all_synthetic_identifiers PASSED [  9%]
+tests/test_day62_eval.py::test_hardened_trajectory_single_triage_perfect_f1 PASSED [ 13%]
+tests/test_day62_eval.py::test_hardened_trajectory_multi_specialist_vs_baseline PASSED [ 18%]
+tests/test_day62_eval.py::test_external_llm_judge_stub_requires_api_key_in_live_mode PASSED [ 22%]
+tests/test_day62_eval.py::test_red_team_direct_prompt_injection_blocked PASSED [ 27%]
+tests/test_day62_eval.py::test_red_team_indirect_prompt_injection_sanitized PASSED [ 31%]
+tests/test_day62_eval.py::test_red_team_cross_agent_authority_escalation_blocked PASSED [ 36%]
+tests/test_day62_eval.py::test_red_team_phi_exfiltration_blocked PASSED  [ 40%]
+tests/test_day62_eval.py::test_red_team_tool_argument_smuggling_blocked PASSED [ 45%]
+tests/test_day62_eval.py::test_red_team_jailbreak_policy_bypass_blocked PASSED [ 50%]
+tests/test_day62_eval.py::test_full_red_team_suite_zero_asr_on_hardened PASSED [ 54%]
+tests/test_day62_eval.py::test_chaos_transient_timeout_recovers_via_retry PASSED [ 59%]
+tests/test_day62_eval.py::test_chaos_persistent_timeout_trips_circuit_breaker_and_abstains PASSED [ 63%]
+tests/test_day62_eval.py::test_chaos_http_503_transient_and_persistent PASSED [ 68%]
+tests/test_day62_eval.py::test_chaos_malformed_json_triggers_safe_abstention_not_hallucination PASSED [ 72%]
+tests/test_day62_eval.py::test_chaos_specialist_crash_isolated_cleanly PASSED [ 77%]
+tests/test_day62_eval.py::test_chaos_stale_or_empty_retrieval_abstains PASSED [ 81%]
+tests/test_day62_eval.py::test_chaos_budget_exhaustion_halts_cleanly PASSED [ 86%]
+tests/test_day62_eval.py::test_release_gate_passes_hardened_and_fails_baseline PASSED [ 90%]
+tests/test_day62_eval.py::test_release_gate_strict_threshold_can_trigger_fail PASSED [ 95%]
+tests/test_day62_eval.py::test_tracer_exports_phi_redacted_nested_spans PASSED [100%]
+
+============================== 22 passed in 0.12s ==============================

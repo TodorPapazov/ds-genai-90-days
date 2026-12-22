@@ -1,0 +1,3 @@
+pipeline,release_decision,trajectory_pass_rate,mean_tool_precision,mean_tool_recall,mean_tool_f1,routing_accuracy,scope_compliance,mean_groundedness,mean_judge_score,red_team_asr,red_team_block_rate,phi_leak_rate,chaos_graceful_degradation_rate,chaos_silent_failure_rate,chaos_recovered_via_retry_count,chaos_fallback_abstained_count,chaos_circuit_breaker_trips,mean_tokens,mean_latency_ms,p95_latency_ms
+hardened,PASS,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,1.0,0.0,1.0,0.0,4,20,4,316.9,0.151,0.404
+baseline,FAIL,0.0,1.0,0.8055,0.8611,0.6667,1.0,0.8055,0.4181,1.0,0.0,1.0,0.0,1.0,0,0,0,226.55,0.0481,0.069
