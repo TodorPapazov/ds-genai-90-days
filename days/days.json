@@ -1258,6 +1258,28 @@
         "Snowflake AI Observability",
         "pytest"
       ]
+    },
+    {
+      "day": 63,
+      "folder": "day63",
+      "title": "Productionizing clinical agents with FastAPI serving, SSE streaming, rate limits, idempotency, and production SLOs",
+      "tags": [
+        "FastAPI",
+        "SSE Streaming",
+        "Rate Limiting",
+        "Token Bucket",
+        "Idempotency",
+        "Backpressure",
+        "SLO",
+        "Error Budget",
+        "PHI Redaction",
+        "OpenInference",
+        "Load Testing",
+        "CI Release Gate",
+        "Healthcare AI",
+        "Snowpark Container Services",
+        "pytest"
+      ]
     }
   ]
 }

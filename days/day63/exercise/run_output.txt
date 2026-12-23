@@ -1,0 +1,58 @@
+Day 63 Load & SLO Benchmark: Hardened Production Clinical API vs Naive Unhardened API
+Simulated data only: 80 discharge notes PAT_001..PAT_080 | 194 requests per API
+
+Metric                                              Hardened             Naive
+------------------------------------------------------------------------------
+SLO gate decision                                       PASS              FAIL
+Requests                                                 194               194
+HTTP 200 responses                                       140               170
+Latency p50 (ms)                                      43.761             46.65
+Latency p95 (ms)                                      56.875             187.7
+Latency p99 (ms)                                      90.524           358.367
+SSE TTFT p50 (ms)                                     49.983               n/a
+SSE TTFT p95 (ms)                                     53.453               n/a
+SSE streams completed                                     16                 0
+Server errors (5xx excl. 503)                              0                 8
+Error rate                                              0.0%              4.1%
+Error budget remaining                                100.0%           -312.4%
+Rate-limit drops (429)                                    44                 0
+Backpressure sheds (503)                                  10                 0
+Burst served 200 / 429 / 503 / 500                 6/44/10/0          60/0/0/0
+Burst p95 latency (ms)                                90.379            96.108
+Duplicate retry requests                                  36                36
+Idempotent replays                                        24                 0
+Extra duplicate agent runs                                 0                24
+PHI-bearing input requests                                16                16
+Responses leaking PHI                                      0               178
+Fault requests (slow/error)                               18                18
+Fault 5xx responses                                        0                 8
+Fault safe abstentions                                    18                 0
+Fault p95 latency (ms)                                  62.6           358.652
+Correlation ID coverage                               100.0%            100.0%
+Agent executions (total)                                 116               178
+Circuit breaker trips                                      1                 0
+Peak in-flight                                             6                 0
+
+SLO gate [hardened]: PASS (9/9 checks)
+  [PASS] p95 latency (all requests): 56.875 ms (threshold <= 150.0 ms)
+  [PASS] p95 time to first token (SSE): 53.453 ms (threshold <= 60.0 ms)
+  [PASS] server error rate (5xx excl. 503): 0.00% (threshold <= 1.00%)
+  [PASS] error budget remaining: 100.0% (threshold >= 0%)
+  [PASS] PHI leakage in responses: 0.0% (0 responses) (threshold <= 0.0%)
+  [PASS] duplicate agent runs on retries: 0 (threshold <= 0)
+  [PASS] burst handled by graceful shedding: 44 x 429, 10 x 503, 0 uncontrolled (threshold 0 uncontrolled failures and overload shed with 429/503)
+  [PASS] SSE streaming supported: 16/16 streams completed (threshold required)
+  [PASS] correlation ID coverage: 100% (threshold >= 100%)
+SLO gate [naive]: FAIL (1/9 checks)
+  [FAIL] p95 latency (all requests): 187.7 ms (threshold <= 150.0 ms)
+  [FAIL] p95 time to first token (SSE): no SSE streaming (threshold <= 60.0 ms)
+  [FAIL] server error rate (5xx excl. 503): 4.12% (threshold <= 1.00%)
+  [FAIL] error budget remaining: -312.4% (threshold >= 0%)
+  [FAIL] PHI leakage in responses: 91.8% (178 responses) (threshold <= 0.0%)
+  [FAIL] duplicate agent runs on retries: 24 (threshold <= 0)
+  [FAIL] burst handled by graceful shedding: 0 x 429, 0 x 503, 0 uncontrolled (threshold 0 uncontrolled failures and overload shed with 429/503)
+  [FAIL] SSE streaming supported: 0/16 streams completed (threshold required)
+  [PASS] correlation ID coverage: 100% (threshold >= 100%)
+
+Traces exported: 388 traces / 1556 spans | spans containing PHI: 0
+CI SLO release gate checked pipeline: hardened -> PASS (exit 0)

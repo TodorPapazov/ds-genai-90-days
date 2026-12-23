@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/venvs/d63/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/lessons/day63/exercise
+plugins: anyio-4.16.0
+collecting ... collected 35 items
+
+tests/test_day63_api.py::test_simulated_dataset_has_80_patients PASSED   [  2%]
+tests/test_day63_api.py::test_healthz_liveness PASSED                    [  5%]
+tests/test_day63_api.py::test_readyz_reports_dependencies_and_circuit_status PASSED [  8%]
+tests/test_day63_api.py::test_correlation_id_is_echoed_or_generated PASSED [ 11%]
+tests/test_day63_api.py::test_missing_api_key_returns_401 PASSED         [ 14%]
+tests/test_day63_api.py::test_invalid_api_key_returns_401_on_stream PASSED [ 17%]
+tests/test_day63_api.py::test_sync_query_returns_structured_redacted_answer PASSED [ 20%]
+tests/test_day63_api.py::test_invalid_patient_id_pattern_returns_422 PASSED [ 22%]
+tests/test_day63_api.py::test_unknown_patient_returns_404 PASSED         [ 25%]
+tests/test_day63_api.py::test_sse_stream_emits_status_tool_call_token_final_in_order PASSED [ 28%]
+tests/test_day63_api.py::test_naive_api_has_no_sse_streaming PASSED      [ 31%]
+tests/test_day63_api.py::test_token_bucket_exhausts_and_reports_retry_after PASSED [ 34%]
+tests/test_day63_api.py::test_rate_limiter_is_per_caller PASSED          [ 37%]
+tests/test_day63_api.py::test_burst_returns_429_with_retry_after_and_remaining_headers PASSED [ 40%]
+tests/test_day63_api.py::test_naive_api_never_rate_limits PASSED         [ 42%]
+tests/test_day63_api.py::test_concurrency_limit_sheds_with_503 PASSED    [ 45%]
+tests/test_day63_api.py::test_slow_tool_times_out_into_safe_abstention PASSED [ 48%]
+tests/test_day63_api.py::test_naive_slow_tool_has_no_timeout PASSED      [ 51%]
+tests/test_day63_api.py::test_tool_error_abstains_hardened_but_500_leaks_phi_in_naive PASSED [ 54%]
+tests/test_day63_api.py::test_circuit_breaker_opens_after_repeated_tool_errors_and_readyz_reports_it PASSED [ 57%]
+tests/test_day63_api.py::test_stream_timeout_ends_with_abstained_final_event PASSED [ 60%]
+tests/test_day63_api.py::test_idempotency_key_replays_cached_response_without_rerunning_agent PASSED [ 62%]
+tests/test_day63_api.py::test_idempotency_key_reuse_with_different_body_returns_422 PASSED [ 65%]
+tests/test_day63_api.py::test_idempotency_keys_are_scoped_per_caller PASSED [ 68%]
+tests/test_day63_api.py::test_naive_api_reruns_agent_on_duplicate_retries PASSED [ 71%]
+tests/test_day63_api.py::test_idempotency_cache_expires_entries PASSED   [ 74%]
+tests/test_day63_api.py::test_phi_bearing_question_is_redacted_in_hardened_response PASSED [ 77%]
+tests/test_day63_api.py::test_validation_error_payload_is_scrubbed PASSED [ 80%]
+tests/test_day63_api.py::test_redactor_covers_all_identifier_types PASSED [ 82%]
+tests/test_day63_api.py::test_traces_are_phi_redacted PASSED             [ 85%]
+tests/test_day63_api.py::test_metrics_requires_auth_and_reports_slo_fields PASSED [ 88%]
+tests/test_day63_api.py::test_gate_logic_passes_good_and_fails_bad_summary PASSED [ 91%]
+tests/test_day63_api.py::test_load_benchmark_hardened_passes_gate_exit_0 PASSED [ 94%]
+tests/test_day63_api.py::test_load_benchmark_naive_fails_gate_exit_1 PASSED [ 97%]
+tests/test_day63_api.py::test_benchmark_outputs_and_traces_exist_and_are_clean PASSED [100%]
+
+======================== 35 passed in 92.58s (0:01:32) =========================

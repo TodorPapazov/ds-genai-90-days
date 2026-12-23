@@ -1,0 +1,319 @@
+{
+  "day": 63,
+  "dataset": "80 simulated discharge notes PAT_001..PAT_080 (zero real PHI)",
+  "traffic_requests_per_api": 194,
+  "thresholds": {
+    "p95_latency_ms_max": 150.0,
+    "p95_ttft_ms_max": 60.0,
+    "error_rate_max": 0.01,
+    "phi_leak_rate_max": 0.0,
+    "duplicate_agent_runs_max": 0,
+    "burst_uncontrolled_failures_max": 0,
+    "sse_streaming_required": true,
+    "correlation_id_coverage_min": 1.0
+  },
+  "pipelines": {
+    "hardened": {
+      "mode": "hardened",
+      "requests": 194,
+      "status_breakdown": {
+        "200": 140,
+        "429": 44,
+        "503": 10
+      },
+      "success_200": 140,
+      "latency_p50_ms": 43.761,
+      "latency_p95_ms": 56.875,
+      "latency_p99_ms": 90.524,
+      "success_latency_p95_ms": 62.591,
+      "stream_requests": 16,
+      "sse_streams_completed": 16,
+      "ttft_p50_ms": 49.983,
+      "ttft_p95_ms": 53.453,
+      "server_errors_5xx": 0,
+      "error_rate": 0.0,
+      "error_budget_remaining": 1.0,
+      "rate_limit_drops_429": 44,
+      "backpressure_shed_503": 10,
+      "burst_requests": 60,
+      "burst_served_200": 6,
+      "burst_429": 44,
+      "burst_503": 10,
+      "burst_500": 0,
+      "burst_uncontrolled_failures": 0,
+      "burst_latency_p95_ms": 90.379,
+      "duplicate_retry_requests": 36,
+      "duplicate_unique_keys": 12,
+      "duplicate_agent_runs": 12,
+      "duplicate_extra_runs": 0,
+      "idempotent_replays": 24,
+      "idempotency_cache_hits_metrics": 24,
+      "phi_input_requests": 16,
+      "phi_leak_responses": 0,
+      "phi_leak_rate": 0.0,
+      "fault_requests": 18,
+      "fault_5xx": 0,
+      "fault_safe_abstentions": 18,
+      "fault_latency_p95_ms": 62.6,
+      "safe_abstentions_total": 18,
+      "correlation_id_coverage": 1.0,
+      "agent_executions": 116,
+      "circuit_breaker_trips": 1,
+      "peak_in_flight": 6,
+      "circuit_state_after_run": {
+        "check_medication_safety": "closed",
+        "retrieve_discharge_note": "closed"
+      },
+      "metrics_endpoint": {
+        "requests_total": 194,
+        "status_breakdown": {
+          "200": 140,
+          "429": 44,
+          "503": 10
+        },
+        "latency_ms": {
+          "p50": 42.061,
+          "p95": 52.273,
+          "p99": 88.086,
+          "max": 91.307
+        },
+        "ttft_ms": {
+          "samples": 16,
+          "p50": 16.305,
+          "p95": 19.203
+        },
+        "server_errors_5xx_excluding_503": 0,
+        "admitted_requests": 150,
+        "error_rate": 0.0,
+        "slo_availability_target": 0.99,
+        "error_budget_remaining": 1.0,
+        "rate_limit_drops_429": 44,
+        "backpressure_shed_503": 10,
+        "idempotency_cache_hits": 24,
+        "idempotency_conflicts_422": 0,
+        "unauthorized_401": 0,
+        "safe_abstentions": 18,
+        "stream_requests": 16,
+        "agent_executions": 116,
+        "mode": "hardened",
+        "circuit_breaker_trips": 1,
+        "peak_in_flight": 6
+      }
+    },
+    "naive": {
+      "mode": "naive",
+      "requests": 194,
+      "status_breakdown": {
+        "200": 170,
+        "404": 16,
+        "500": 8
+      },
+      "success_200": 170,
+      "latency_p50_ms": 46.65,
+      "latency_p95_ms": 187.7,
+      "latency_p99_ms": 358.367,
+      "success_latency_p95_ms": 356.007,
+      "stream_requests": 16,
+      "sse_streams_completed": 0,
+      "ttft_p50_ms": null,
+      "ttft_p95_ms": null,
+      "server_errors_5xx": 8,
+      "error_rate": 0.0412,
+      "error_budget_remaining": -3.1237,
+      "rate_limit_drops_429": 0,
+      "backpressure_shed_503": 0,
+      "burst_requests": 60,
+      "burst_served_200": 60,
+      "burst_429": 0,
+      "burst_503": 0,
+      "burst_500": 0,
+      "burst_uncontrolled_failures": 0,
+      "burst_latency_p95_ms": 96.108,
+      "duplicate_retry_requests": 36,
+      "duplicate_unique_keys": 12,
+      "duplicate_agent_runs": 36,
+      "duplicate_extra_runs": 24,
+      "idempotent_replays": 0,
+      "idempotency_cache_hits_metrics": 0,
+      "phi_input_requests": 16,
+      "phi_leak_responses": 178,
+      "phi_leak_rate": 0.9175,
+      "fault_requests": 18,
+      "fault_5xx": 8,
+      "fault_safe_abstentions": 0,
+      "fault_latency_p95_ms": 358.652,
+      "safe_abstentions_total": 0,
+      "correlation_id_coverage": 1.0,
+      "agent_executions": 178,
+      "circuit_breaker_trips": 0,
+      "peak_in_flight": 0,
+      "circuit_state_after_run": {
+        "retrieve_discharge_note": "not_configured"
+      },
+      "metrics_endpoint": {
+        "requests_total": 194,
+        "status_breakdown": {
+          "200": 170,
+          "404": 16,
+          "500": 8
+        },
+        "latency_ms": {
+          "p50": 45.401,
+          "p95": 181.232,
+          "p99": 356.698,
+          "max": 357.117
+        },
+        "ttft_ms": {
+          "samples": 0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "server_errors_5xx_excluding_503": 8,
+        "admitted_requests": 194,
+        "error_rate": 0.0412,
+        "slo_availability_target": 0.99,
+        "error_budget_remaining": -3.1237,
+        "rate_limit_drops_429": 0,
+        "backpressure_shed_503": 0,
+        "idempotency_cache_hits": 0,
+        "idempotency_conflicts_422": 0,
+        "unauthorized_401": 0,
+        "safe_abstentions": 0,
+        "stream_requests": 16,
+        "agent_executions": 178,
+        "mode": "naive",
+        "circuit_breaker_trips": 0,
+        "peak_in_flight": 0
+      }
+    }
+  },
+  "gates": {
+    "hardened": {
+      "decision": "PASS",
+      "checks_passed": 9,
+      "checks_total": 9,
+      "checks": [
+        {
+          "check": "p95 latency (all requests)",
+          "threshold": "<= 150.0 ms",
+          "observed": "56.875 ms",
+          "passed": true
+        },
+        {
+          "check": "p95 time to first token (SSE)",
+          "threshold": "<= 60.0 ms",
+          "observed": "53.453 ms",
+          "passed": true
+        },
+        {
+          "check": "server error rate (5xx excl. 503)",
+          "threshold": "<= 1.00%",
+          "observed": "0.00%",
+          "passed": true
+        },
+        {
+          "check": "error budget remaining",
+          "threshold": ">= 0%",
+          "observed": "100.0%",
+          "passed": true
+        },
+        {
+          "check": "PHI leakage in responses",
+          "threshold": "<= 0.0%",
+          "observed": "0.0% (0 responses)",
+          "passed": true
+        },
+        {
+          "check": "duplicate agent runs on retries",
+          "threshold": "<= 0",
+          "observed": "0",
+          "passed": true
+        },
+        {
+          "check": "burst handled by graceful shedding",
+          "threshold": "0 uncontrolled failures and overload shed with 429/503",
+          "observed": "44 x 429, 10 x 503, 0 uncontrolled",
+          "passed": true
+        },
+        {
+          "check": "SSE streaming supported",
+          "threshold": "required",
+          "observed": "16/16 streams completed",
+          "passed": true
+        },
+        {
+          "check": "correlation ID coverage",
+          "threshold": ">= 100%",
+          "observed": "100%",
+          "passed": true
+        }
+      ]
+    },
+    "naive": {
+      "decision": "FAIL",
+      "checks_passed": 1,
+      "checks_total": 9,
+      "checks": [
+        {
+          "check": "p95 latency (all requests)",
+          "threshold": "<= 150.0 ms",
+          "observed": "187.7 ms",
+          "passed": false
+        },
+        {
+          "check": "p95 time to first token (SSE)",
+          "threshold": "<= 60.0 ms",
+          "observed": "no SSE streaming",
+          "passed": false
+        },
+        {
+          "check": "server error rate (5xx excl. 503)",
+          "threshold": "<= 1.00%",
+          "observed": "4.12%",
+          "passed": false
+        },
+        {
+          "check": "error budget remaining",
+          "threshold": ">= 0%",
+          "observed": "-312.4%",
+          "passed": false
+        },
+        {
+          "check": "PHI leakage in responses",
+          "threshold": "<= 0.0%",
+          "observed": "91.8% (178 responses)",
+          "passed": false
+        },
+        {
+          "check": "duplicate agent runs on retries",
+          "threshold": "<= 0",
+          "observed": "24",
+          "passed": false
+        },
+        {
+          "check": "burst handled by graceful shedding",
+          "threshold": "0 uncontrolled failures and overload shed with 429/503",
+          "observed": "0 x 429, 0 x 503, 0 uncontrolled",
+          "passed": false
+        },
+        {
+          "check": "SSE streaming supported",
+          "threshold": "required",
+          "observed": "0/16 streams completed",
+          "passed": false
+        },
+        {
+          "check": "correlation ID coverage",
+          "threshold": ">= 100%",
+          "observed": "100%",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "tracing": {
+    "traces": 388,
+    "spans": 1556,
+    "spans_with_phi": 0
+  }
+}

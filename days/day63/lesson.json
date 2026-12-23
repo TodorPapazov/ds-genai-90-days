@@ -1,0 +1,102 @@
+{
+  "day": 63,
+  "title": "Productionizing clinical agents with FastAPI serving, SSE streaming, rate limits, idempotency, and production SLOs: /healthz & /readyz probes, sync JSON and Server-Sent Events endpoints, per-caller token-bucket rate limiting (429 + Retry-After), concurrency backpressure (503), downstream timeouts & circuit breaker, Idempotency-Key replay cache, PHI redaction, X-Request-ID correlation, /v1/metrics SLO scorecard, 194-request load benchmark vs naive API, CI SLO release gate, PHI-redacted OpenInference traces, pytest, SPCS/Cortex Agents & Docker/Kubernetes reference",
+  "concept": "Yesterday (Day 62) you proved the clinical multi-agent assistant was safe with evaluation, red-teaming, and chaos testing. Today you productionize it behind a FastAPI serving layer: <b>FastAPI endpoints</b> (/healthz, /readyz, synchronous <code>/v1/clinical-agent/query</code>, SSE <code>/v1/clinical-agent/stream</code> emitting status, tool_call, token, final, and error events, and <code>/v1/metrics</code>), <b>production controls</b> (caller API key auth, per-caller token-bucket rate limiting with HTTP 429 and Retry-After, concurrency backpressure with HTTP 503, downstream timeouts and circuit breaker with safe abstention, Idempotency-Key deduplication, PHI redaction on responses, errors, and traces, and X-Request-ID correlation IDs), and a <b>load and SLO benchmark with a CI SLO release gate</b> comparing the Hardened Production API to a Naive Unhardened API. <b>Lesson-box run (80 simulated notes PAT_001..PAT_080, 194 requests per API, zero external API keys):</b> Hardened <b>PASS (9/9, exit 0)</b> vs Naive <b>FAIL (1/9, exit 1)</b>; latency p50/p95/p99 <b>43.761 / 56.875 / 90.524 ms</b> vs <b>46.65 / 187.7 / 358.367 ms</b>; SSE TTFT p95 <b>53.453 ms</b> (16/16 streams) vs no SSE; error rate <b>0.00%</b> vs <b>4.12%</b>; error budget remaining <b>100.0%</b> vs <b>-312.4%</b>; burst of 60: hardened served 6, 44 x 429, 10 x 503 vs naive served all 60; idempotent replays <b>24</b> (0 extra runs) vs <b>24</b> extra runs; PHI-leaking responses <b>0</b> vs <b>178</b>; <b>388 traces / 1,556 PHI-redacted spans</b> (0 with PHI); <b>35 pytest checks passed</b>.",
+  "stats": [
+    [
+      "Cohort & Traffic",
+      "80 SIMULATED patient discharge notes (PAT_001..PAT_080, zero real PHI); 194 requests per API (48 normal, 60 burst, 36 duplicate retries, 18 slow/faulty, 16 PHI-bearing, 16 SSE streams)"
+    ],
+    [
+      "CI SLO Release Gate",
+      "Hardened: PASS (9/9 checks, exit 0) | Naive: FAIL (1/9 checks, exit 1)"
+    ],
+    [
+      "Latency p50 / p95 / p99",
+      "Hardened 43.761 / 56.875 / 90.524 ms | Naive 46.65 / 187.7 / 358.367 ms (gate p95 <= 150 ms)"
+    ],
+    [
+      "SSE Streaming & TTFT",
+      "Hardened 16/16 streams, TTFT p50 49.983 ms, p95 53.453 ms (gate <= 60 ms) | Naive 0/16 (HTTP 404, no SSE)"
+    ],
+    [
+      "Errors & Error Budget",
+      "Hardened 0 server errors, error rate 0.00%, budget remaining 100.0% | Naive 8 x HTTP 500, error rate 4.12%, budget remaining -312.4%"
+    ],
+    [
+      "Burst, Idempotency & PHI",
+      "Hardened burst 6 served / 44 x 429 / 10 x 503, 24 idempotent replays, 0 extra runs, 0 PHI leaks | Naive no shedding, 24 extra runs, 178 PHI leaks"
+    ],
+    [
+      "Fault Handling",
+      "Hardened 18/18 safe abstentions, fault p95 62.6 ms, 1 circuit breaker trip | Naive 8 x HTTP 500, fault p95 358.652 ms"
+    ],
+    [
+      "Tracing & Tests",
+      "388 traces, 1,556 PHI-redacted OpenInference spans (traces/spans.jsonl & spans.csv), 0 spans with PHI; 35 pytest checks passed"
+    ]
+  ],
+  "steps": [
+    "Inspect exercise/discharge_notes.csv (80 synthetic notes PAT_001..PAT_080), schemas.py (Pydantic v2 contracts), and privacy.py (PHI redaction).",
+    "Read exercise/controls.py: caller identity, per-caller token bucket, Idempotency-Key cache with in-flight deduplication, concurrency gate, and circuit breaker.",
+    "Trace one request through exercise/app.py: X-Request-ID, API key auth, rate limit, validation, idempotency, backpressure, agent run, PHI redaction, metrics.",
+    "Run `uvicorn app:hardened_app --port 8000` and call /healthz, /readyz, the sync query, the SSE stream (curl -N), and /v1/metrics.",
+    "Execute `python3 run_load_test.py` (Hardened PASS, exit 0) and `python3 run_load_test.py --check-pipeline naive` (Naive FAIL, exit 1).",
+    "Run `python3 -m pytest -v` (35 passed) and audit exercise/traces/spans.jsonl to confirm zero PHI across all spans.",
+    "Review exercise/production_serving_reference.md mapping the stack to Snowpark Container Services / Cortex Agents (X-Small warehouse, 60s auto-suspend), Docker/Kubernetes probes, and OpenTelemetry/Prometheus."
+  ],
+  "snippets": [
+    {
+      "title": "SSE streaming with structured events and TTFT capture (app.py)",
+      "lang": "python",
+      "code": "async for ev in agent.run(req.patient_id, req.question, req.simulate_fault, hardened=True, breaker=breaker):\n    data = dict(ev.data, request_id=rid)\n    if ev.event == \"token\" and first_token_at is None:\n        first_token_at = (time.perf_counter() - request.state.started) * 1000\n        metrics.ttft.append(first_token_at)\n    yield f\"event: {ev.event}\\ndata: {json.dumps(redact_obj(data))}\\n\\n\"\n# events: status -> tool_call -> token ... -> final (or error)\nreturn StreamingResponse(gen(), media_type=\"text/event-stream\", headers={\"X-Accel-Buffering\": \"no\"})"
+    },
+    {
+      "title": "Per-caller token bucket and 429 response (controls.py, app.py)",
+      "lang": "python",
+      "code": "self.tokens = min(self.capacity, self.tokens + (now - self.updated) * self.refill_per_s)\nif self.tokens >= 1.0:\n    self.tokens -= 1.0\n    return True, int(self.tokens), 0.0\nretry = (1.0 - self.tokens) / self.refill_per_s\nreturn False, 0, retry\n\n# app.py\nallowed, remaining, retry = limiter.check(caller)\nif not allowed:\n    return JSONResponse(status_code=429, content={...},\n                        headers={\"Retry-After\": str(max(1, math.ceil(retry))), \"X-RateLimit-Remaining\": \"0\"})"
+    },
+    {
+      "title": "Run the load benchmark, SLO gate, and pytest (zero external API keys)",
+      "lang": "bash",
+      "code": "# 1. Hardened vs Naive load benchmark (Hardened PASS -> exit 0)\npython3 run_load_test.py\n\n# 2. Verify the CI SLO gate blocks the naive API (Naive FAIL -> exit 1)\npython3 run_load_test.py --check-pipeline naive\n\n# 3. Run all 35 automated pytest checks\npython3 -m pytest -v"
+    },
+    {
+      "title": "Snowflake serving log SLO aggregation (X-Small warehouse, simulated data only)",
+      "lang": "sql",
+      "code": "CREATE WAREHOUSE IF NOT EXISTS CLINICAL_SERVING_WH\n  WAREHOUSE_SIZE = 'XSMALL'\n  AUTO_SUSPEND = 60\n  AUTO_RESUME = TRUE\n  INITIALLY_SUSPENDED = TRUE;\n\nSELECT DATE_TRUNC('hour', logged_at) AS hr,\n       APPROX_PERCENTILE(latency_ms, 0.95) AS p95_latency_ms,\n       APPROX_PERCENTILE(ttft_ms, 0.95) AS p95_ttft_ms,\n       AVG(IFF(status_code >= 500 AND status_code <> 503, 1, 0)) AS error_rate,\n       1 - AVG(IFF(status_code >= 500 AND status_code <> 503, 1, 0)) / 0.01 AS error_budget_remaining\nFROM SERVING_SANDBOX.API_REQUEST_LOG\nGROUP BY hr\nORDER BY hr;"
+    }
+  ],
+  "images": [
+    [
+      "day63_v1_cheat_sheet.png",
+      "Sheet 1: Cheat Sheet (Production Clinical Agent Serving Architecture, FastAPI Endpoints & SSE Events, Rate-Limit/Idempotency/Backpressure Rules, SLO & Error Budget Formulas, Snowflake SPCS Mapping)"
+    ],
+    [
+      "day63_v2_infographic.png",
+      "Sheet 2: Visual Infographic (Verified Benchmark Charts: Latency & TTFT, Traffic Outcomes & Graceful Shedding, Safety/Idempotency/PHI Scrubbing, SLO Gate & Error Budget)"
+    ],
+    [
+      "day63_v3_worksheet.png",
+      "Sheet 3: Hands-On Code Worksheet (60-90 Min Checklist, FastAPI SSE + Token-Bucket + Idempotency Snippets, CLI & pytest Verification)"
+    ],
+    [
+      "day63_v4_quiz.png",
+      "Sheet 4: Practice Quiz & Answer Key (7 Healthcare AI Production Serving & Interview Questions)"
+    ]
+  ],
+  "pdf": "day63_lesson.pdf",
+  "audio": "day63_podcast.mp3",
+  "podcast": [
+    "Welcome to Day 63 of your 95-day Data Science and Gen AI learning plan. Yesterday on Day 62, you proved that your clinical multi-agent assistant was safe through trajectory evaluation, red-teaming, and chaos testing. Today, we take that safe agent and put it into production serving. The question is simple: what happens when real hospital traffic, retries, slow tools, and impatient clients hit your agent?",
+    "Our answer is a FastAPI serving layer with five endpoints. A health check tells the platform the process is alive. A readiness check reports whether dependencies and circuit breakers are healthy. A synchronous query endpoint returns structured JSON. A streaming endpoint sends Server-Sent Events, which are small named messages such as status, tool call, token, final, and error. Streaming matters because a clinician cares how quickly the first words appear, not only when the full answer finishes. That is why we measure time to first token. Finally, a metrics endpoint reports request counts, status codes, latency percentiles, error rate, error budget, rate-limit drops, and idempotency cache hits.",
+    "Around those endpoints we add production controls. Every caller presents an API key, and we identify the caller from it. Each caller gets its own token bucket, so one noisy ward station cannot starve everyone else. When the bucket is empty, the service returns status 429 with a Retry-After header. A concurrency limit protects the agent from overload by shedding excess work with status 503. Slow downstream tools hit a timeout and return a safe abstention instead of hanging, and repeated failures open a circuit breaker. Clients that retry send an Idempotency Key, and the service replays the stored answer instead of running the agent twice. Every response carries a correlation ID, and protected health information is scrubbed from responses, errors, and traces.",
+    "Now the verified results. We sent 194 simulated requests to each of two services: our hardened production API and a naive unhardened API. All data came from the same 80 simulated discharge notes, with zero real patient information.",
+    "The hardened API passed all 9 checks of the SLO release gate and exited with code zero. Its p95 latency was 56.9 milliseconds, well under the 150 millisecond target, and its p99 was 90.5 milliseconds. Streaming time to first token at p95 was 53.5 milliseconds, under the 60 millisecond target, and all 16 streams completed. It returned zero server errors, so 100 percent of its error budget remained. During a burst of 60 simultaneous requests, it served 6, politely rejected 44 with rate limiting, and shed 10 with backpressure. Across 36 duplicate retry requests, it replayed 24 cached answers and ran the agent zero extra times. It leaked protected health information zero times, and it turned all 18 slow or faulty tool calls into safe abstentions.",
+    "The naive API failed 8 of 9 checks and exited with code one. Its p95 latency was 187.7 milliseconds, and it had no streaming at all. It returned 8 server errors, a 4.1 percent error rate, which exhausted its error budget to negative 312 percent. It served the entire burst without shedding, reran the agent 24 extra times on retries, and leaked simulated identifiers in 178 responses.",
+    "Both runs exported 388 traces and 1,556 spans, and none of those spans contained protected health information. All 35 pytest checks passed.",
+    "The lesson is that production reliability is a design choice. Rate limits, backpressure, timeouts, idempotency, and redaction turn unpredictable failures into controlled, explainable responses. Spend 60 to 90 minutes running the benchmark, watching the naive gate fail, and reading the traces. Tomorrow on Day 64, we containerize and deploy the clinical agent API with Docker, health probes, structured logging, and CI/CD canary rollouts. Great work today, and see you on Day 64."
+  ],
+  "zip": "day63_all_materials.zip",
+  "md": "lesson.md"
+}
