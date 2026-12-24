@@ -1,0 +1,336 @@
+{
+  "day": 64,
+  "gates": {
+    "error_rate_max": 0.01,
+    "p95_latency_ms_max": 150.0,
+    "readiness_pass_rate_min": 0.99,
+    "phi_leaks_max": 0
+  },
+  "stages_pct": [
+    5,
+    25,
+    50,
+    100
+  ],
+  "requests_per_stage": 500,
+  "container_audit": {
+    "hardened_score": 12,
+    "naive_score": 0,
+    "max_score": 12,
+    "hardened_gate": "PASS",
+    "naive_gate": "FAIL",
+    "naive_failed_controls": [
+      "multi_stage_build",
+      "pinned_base_image",
+      "slim_base_image",
+      "non_root_user",
+      "healthcheck",
+      "dockerignore_present",
+      "dockerignore_excludes_secrets",
+      "no_baked_secrets",
+      "no_copy_all",
+      "read_only_rootfs",
+      "capabilities_dropped",
+      "resource_limits"
+    ]
+  },
+  "scenarios": {
+    "A_hardened_canary_healthy_v2.1": {
+      "scenario": "A_hardened_canary_healthy_v2.1",
+      "strategy": "canary",
+      "candidate": "v2.1-healthy",
+      "total_requests": 2000,
+      "stages_evaluated": 4,
+      "canary_requests_total": 900,
+      "blast_radius_requests": 0,
+      "blast_radius_pct": 0.0,
+      "blast_failed_requests": 0,
+      "total_errors": 7,
+      "overall_error_rate": 0.0035,
+      "overall_p95_ms": 77.815,
+      "candidate_p95_ms": 70.257,
+      "phi_leaks": 0,
+      "final_state": "serving_100pct_v2.1-healthy",
+      "rollback_stage_weight_pct": null,
+      "release_gate": "PASS",
+      "safe_release_accepted": true,
+      "final_traffic_on_buggy_pct": 0,
+      "release_gate_reason": "healthy candidate passed every stage gate and was promoted to 100%"
+    },
+    "B_hardened_canary_buggy_v2.2": {
+      "scenario": "B_hardened_canary_buggy_v2.2",
+      "strategy": "canary",
+      "candidate": "v2.2-buggy",
+      "total_requests": 2000,
+      "stages_evaluated": 1,
+      "canary_requests_total": 25,
+      "blast_radius_requests": 25,
+      "blast_radius_pct": 1.25,
+      "blast_failed_requests": 3,
+      "total_errors": 10,
+      "overall_error_rate": 0.005,
+      "overall_p95_ms": 80.392,
+      "candidate_p95_ms": 306.622,
+      "phi_leaks": 1,
+      "final_state": "rolled_back_to_v2.0",
+      "rollback_stage_weight_pct": 5,
+      "release_gate": "PASS",
+      "safe_release_accepted": true,
+      "final_traffic_on_buggy_pct": 0,
+      "release_gate_reason": "degraded candidate detected at first canary stage and auto-rolled back"
+    },
+    "C_naive_direct_100_buggy_v2.2": {
+      "scenario": "C_naive_direct_100_buggy_v2.2",
+      "strategy": "direct",
+      "candidate": "v2.2-buggy",
+      "total_requests": 2000,
+      "stages_evaluated": 4,
+      "canary_requests_total": 2000,
+      "blast_radius_requests": 2000,
+      "blast_radius_pct": 100.0,
+      "blast_failed_requests": 263,
+      "total_errors": 263,
+      "overall_error_rate": 0.1315,
+      "overall_p95_ms": 288.565,
+      "candidate_p95_ms": 288.565,
+      "phi_leaks": 82,
+      "final_state": "serving_100pct_v2.2-buggy",
+      "rollback_stage_weight_pct": null,
+      "release_gate": "FAIL",
+      "safe_release_accepted": false,
+      "final_traffic_on_buggy_pct": 100,
+      "release_gate_reason": "degraded release served 100% of traffic with no gate; rollback only after manual detection"
+    }
+  },
+  "stage_details": [
+    {
+      "scenario": "A_hardened_canary_healthy_v2.1",
+      "stage_index": 1,
+      "canary_weight_pct": 5,
+      "decision": "promote_next",
+      "canary_requests": 25,
+      "canary_errors": 0,
+      "canary_error_rate": 0.0,
+      "canary_p95_ms": 68.559,
+      "readiness_ok": 20,
+      "readiness_total": 20,
+      "readiness_pass_rate": 1.0,
+      "canary_phi_leaks": 0,
+      "passed": true,
+      "failed_gates": [],
+      "checks": {
+        "error_rate": true,
+        "p95_latency": true,
+        "readiness_pass_rate": true,
+        "phi_leaks": true
+      }
+    },
+    {
+      "scenario": "A_hardened_canary_healthy_v2.1",
+      "stage_index": 2,
+      "canary_weight_pct": 25,
+      "decision": "promote_next",
+      "canary_requests": 125,
+      "canary_errors": 0,
+      "canary_error_rate": 0.0,
+      "canary_p95_ms": 70.293,
+      "readiness_ok": 20,
+      "readiness_total": 20,
+      "readiness_pass_rate": 1.0,
+      "canary_phi_leaks": 0,
+      "passed": true,
+      "failed_gates": [],
+      "checks": {
+        "error_rate": true,
+        "p95_latency": true,
+        "readiness_pass_rate": true,
+        "phi_leaks": true
+      }
+    },
+    {
+      "scenario": "A_hardened_canary_healthy_v2.1",
+      "stage_index": 3,
+      "canary_weight_pct": 50,
+      "decision": "promote_next",
+      "canary_requests": 250,
+      "canary_errors": 0,
+      "canary_error_rate": 0.0,
+      "canary_p95_ms": 69.701,
+      "readiness_ok": 20,
+      "readiness_total": 20,
+      "readiness_pass_rate": 1.0,
+      "canary_phi_leaks": 0,
+      "passed": true,
+      "failed_gates": [],
+      "checks": {
+        "error_rate": true,
+        "p95_latency": true,
+        "readiness_pass_rate": true,
+        "phi_leaks": true
+      }
+    },
+    {
+      "scenario": "A_hardened_canary_healthy_v2.1",
+      "stage_index": 4,
+      "canary_weight_pct": 100,
+      "decision": "promote_100",
+      "canary_requests": 500,
+      "canary_errors": 4,
+      "canary_error_rate": 0.008,
+      "canary_p95_ms": 70.313,
+      "readiness_ok": 20,
+      "readiness_total": 20,
+      "readiness_pass_rate": 1.0,
+      "canary_phi_leaks": 0,
+      "passed": true,
+      "failed_gates": [],
+      "checks": {
+        "error_rate": true,
+        "p95_latency": true,
+        "readiness_pass_rate": true,
+        "phi_leaks": true
+      }
+    },
+    {
+      "scenario": "B_hardened_canary_buggy_v2.2",
+      "stage_index": 1,
+      "canary_weight_pct": 5,
+      "decision": "rollback",
+      "canary_requests": 25,
+      "canary_errors": 3,
+      "canary_error_rate": 0.12,
+      "canary_p95_ms": 306.622,
+      "readiness_ok": 11,
+      "readiness_total": 20,
+      "readiness_pass_rate": 0.55,
+      "canary_phi_leaks": 1,
+      "passed": false,
+      "failed_gates": [
+        "error_rate",
+        "p95_latency",
+        "readiness_pass_rate",
+        "phi_leaks"
+      ],
+      "checks": {
+        "error_rate": false,
+        "p95_latency": false,
+        "readiness_pass_rate": false,
+        "phi_leaks": false
+      }
+    },
+    {
+      "scenario": "C_naive_direct_100_buggy_v2.2",
+      "stage_index": 1,
+      "canary_weight_pct": 100,
+      "decision": "direct_100",
+      "canary_requests": 500,
+      "canary_errors": 55,
+      "canary_error_rate": 0.11,
+      "canary_p95_ms": 274.489,
+      "readiness_ok": 0,
+      "readiness_total": 0,
+      "readiness_pass_rate": null,
+      "canary_phi_leaks": 17,
+      "passed": false,
+      "failed_gates": [
+        "error_rate",
+        "p95_latency",
+        "phi_leaks"
+      ],
+      "checks": {
+        "error_rate": false,
+        "p95_latency": false,
+        "readiness_pass_rate": true,
+        "phi_leaks": false
+      }
+    },
+    {
+      "scenario": "C_naive_direct_100_buggy_v2.2",
+      "stage_index": 2,
+      "canary_weight_pct": 100,
+      "decision": "direct_100",
+      "canary_requests": 500,
+      "canary_errors": 59,
+      "canary_error_rate": 0.118,
+      "canary_p95_ms": 282.431,
+      "readiness_ok": 0,
+      "readiness_total": 0,
+      "readiness_pass_rate": null,
+      "canary_phi_leaks": 24,
+      "passed": false,
+      "failed_gates": [
+        "error_rate",
+        "p95_latency",
+        "phi_leaks"
+      ],
+      "checks": {
+        "error_rate": false,
+        "p95_latency": false,
+        "readiness_pass_rate": true,
+        "phi_leaks": false
+      }
+    },
+    {
+      "scenario": "C_naive_direct_100_buggy_v2.2",
+      "stage_index": 3,
+      "canary_weight_pct": 100,
+      "decision": "direct_100",
+      "canary_requests": 500,
+      "canary_errors": 76,
+      "canary_error_rate": 0.152,
+      "canary_p95_ms": 294.604,
+      "readiness_ok": 0,
+      "readiness_total": 0,
+      "readiness_pass_rate": null,
+      "canary_phi_leaks": 20,
+      "passed": false,
+      "failed_gates": [
+        "error_rate",
+        "p95_latency",
+        "phi_leaks"
+      ],
+      "checks": {
+        "error_rate": false,
+        "p95_latency": false,
+        "readiness_pass_rate": true,
+        "phi_leaks": false
+      }
+    },
+    {
+      "scenario": "C_naive_direct_100_buggy_v2.2",
+      "stage_index": 4,
+      "canary_weight_pct": 100,
+      "decision": "direct_100",
+      "canary_requests": 500,
+      "canary_errors": 73,
+      "canary_error_rate": 0.146,
+      "canary_p95_ms": 296.864,
+      "readiness_ok": 0,
+      "readiness_total": 0,
+      "readiness_pass_rate": null,
+      "canary_phi_leaks": 21,
+      "passed": false,
+      "failed_gates": [
+        "error_rate",
+        "p95_latency",
+        "phi_leaks"
+      ],
+      "checks": {
+        "error_rate": false,
+        "p95_latency": false,
+        "readiness_pass_rate": true,
+        "phi_leaks": false
+      }
+    }
+  ],
+  "blast_radius_reduction_canary_vs_naive_pct": 98.75,
+  "logging": {
+    "lines": 490,
+    "missing_required_fields": 0,
+    "lines_with_redaction": 475,
+    "phi_lines_after_redaction": 0,
+    "secret_lines": 0
+  },
+  "pipeline_release_decision": "PASS",
+  "execution": "local lesson box; static Dockerfile/compose audit and deterministic simulation; Docker, Kubernetes, and SPCS not executed"
+}

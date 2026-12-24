@@ -1,0 +1,280 @@
+{
+  "audit_type": "static analysis of Dockerfile, .dockerignore, and docker-compose.yml (Docker daemon not used)",
+  "controls": [
+    {
+      "control": "multi_stage_build",
+      "label": "Multi-stage build (builder + runtime)"
+    },
+    {
+      "control": "pinned_base_image",
+      "label": "Base image pinned to a specific version (not :latest)"
+    },
+    {
+      "control": "slim_base_image",
+      "label": "Slim base image in the runtime stage"
+    },
+    {
+      "control": "non_root_user",
+      "label": "Runs as a non-root USER"
+    },
+    {
+      "control": "healthcheck",
+      "label": "HEALTHCHECK defined"
+    },
+    {
+      "control": "dockerignore_present",
+      "label": ".dockerignore present"
+    },
+    {
+      "control": "dockerignore_excludes_secrets",
+      "label": ".dockerignore excludes .env, keys, and .git"
+    },
+    {
+      "control": "no_baked_secrets",
+      "label": "No secret literal baked into Dockerfile or compose"
+    },
+    {
+      "control": "no_copy_all",
+      "label": "No blanket COPY . . (copies only needed files)"
+    },
+    {
+      "control": "read_only_rootfs",
+      "label": "Read-only root filesystem with tmpfs for /tmp"
+    },
+    {
+      "control": "capabilities_dropped",
+      "label": "All Linux capabilities dropped, no-new-privileges"
+    },
+    {
+      "control": "resource_limits",
+      "label": "Memory, CPU, and PID limits set"
+    }
+  ],
+  "hardened": {
+    "name": "hardened",
+    "final_user": "appuser",
+    "base_images": [
+      "python:3.12.8-slim-bookworm",
+      "python:3.12.8-slim-bookworm"
+    ],
+    "stages": 2,
+    "score": 12,
+    "max_score": 12,
+    "score_pct": 100.0,
+    "checks": [
+      {
+        "control": "multi_stage_build",
+        "label": "Multi-stage build (builder + runtime)",
+        "pass": true
+      },
+      {
+        "control": "pinned_base_image",
+        "label": "Base image pinned to a specific version (not :latest)",
+        "pass": true
+      },
+      {
+        "control": "slim_base_image",
+        "label": "Slim base image in the runtime stage",
+        "pass": true
+      },
+      {
+        "control": "non_root_user",
+        "label": "Runs as a non-root USER",
+        "pass": true
+      },
+      {
+        "control": "healthcheck",
+        "label": "HEALTHCHECK defined",
+        "pass": true
+      },
+      {
+        "control": "dockerignore_present",
+        "label": ".dockerignore present",
+        "pass": true
+      },
+      {
+        "control": "dockerignore_excludes_secrets",
+        "label": ".dockerignore excludes .env, keys, and .git",
+        "pass": true
+      },
+      {
+        "control": "no_baked_secrets",
+        "label": "No secret literal baked into Dockerfile or compose",
+        "pass": true
+      },
+      {
+        "control": "no_copy_all",
+        "label": "No blanket COPY . . (copies only needed files)",
+        "pass": true
+      },
+      {
+        "control": "read_only_rootfs",
+        "label": "Read-only root filesystem with tmpfs for /tmp",
+        "pass": true
+      },
+      {
+        "control": "capabilities_dropped",
+        "label": "All Linux capabilities dropped, no-new-privileges",
+        "pass": true
+      },
+      {
+        "control": "resource_limits",
+        "label": "Memory, CPU, and PID limits set",
+        "pass": true
+      }
+    ],
+    "failed_controls": []
+  },
+  "naive": {
+    "name": "naive",
+    "final_user": "root",
+    "base_images": [
+      "python:latest"
+    ],
+    "stages": 1,
+    "score": 0,
+    "max_score": 12,
+    "score_pct": 0.0,
+    "checks": [
+      {
+        "control": "multi_stage_build",
+        "label": "Multi-stage build (builder + runtime)",
+        "pass": false
+      },
+      {
+        "control": "pinned_base_image",
+        "label": "Base image pinned to a specific version (not :latest)",
+        "pass": false
+      },
+      {
+        "control": "slim_base_image",
+        "label": "Slim base image in the runtime stage",
+        "pass": false
+      },
+      {
+        "control": "non_root_user",
+        "label": "Runs as a non-root USER",
+        "pass": false
+      },
+      {
+        "control": "healthcheck",
+        "label": "HEALTHCHECK defined",
+        "pass": false
+      },
+      {
+        "control": "dockerignore_present",
+        "label": ".dockerignore present",
+        "pass": false
+      },
+      {
+        "control": "dockerignore_excludes_secrets",
+        "label": ".dockerignore excludes .env, keys, and .git",
+        "pass": false
+      },
+      {
+        "control": "no_baked_secrets",
+        "label": "No secret literal baked into Dockerfile or compose",
+        "pass": false
+      },
+      {
+        "control": "no_copy_all",
+        "label": "No blanket COPY . . (copies only needed files)",
+        "pass": false
+      },
+      {
+        "control": "read_only_rootfs",
+        "label": "Read-only root filesystem with tmpfs for /tmp",
+        "pass": false
+      },
+      {
+        "control": "capabilities_dropped",
+        "label": "All Linux capabilities dropped, no-new-privileges",
+        "pass": false
+      },
+      {
+        "control": "resource_limits",
+        "label": "Memory, CPU, and PID limits set",
+        "pass": false
+      }
+    ],
+    "failed_controls": [
+      "multi_stage_build",
+      "pinned_base_image",
+      "slim_base_image",
+      "non_root_user",
+      "healthcheck",
+      "dockerignore_present",
+      "dockerignore_excludes_secrets",
+      "no_baked_secrets",
+      "no_copy_all",
+      "read_only_rootfs",
+      "capabilities_dropped",
+      "resource_limits"
+    ]
+  },
+  "hardened_gate": "PASS",
+  "naive_gate": "FAIL",
+  "config_and_secret_hygiene": {
+    "settings_public": {
+      "app_env": "production",
+      "app_version": "2.1.0",
+      "deploy_stage": "canary-5",
+      "log_level": "INFO",
+      "port": 8000,
+      "api_key_configured": true
+    },
+    "hardened_runtime_secret": {
+      "ok": true,
+      "problems": [],
+      "baked_secret_count": 0
+    },
+    "naive_dockerfile_secret": {
+      "ok": false,
+      "problems": [
+        "secret literal baked into build/runtime config: API_KEY=<literal>"
+      ],
+      "baked_secret_count": 1
+    },
+    "missing_secret_detected": {
+      "ok": false,
+      "problems": [
+        "CLINICAL_API_KEY missing or placeholder"
+      ],
+      "baked_secret_count": 0
+    },
+    "placeholder_secret_detected": {
+      "ok": false,
+      "problems": [
+        "CLINICAL_API_KEY missing or placeholder"
+      ],
+      "baked_secret_count": 0
+    }
+  },
+  "probe_checks_in_process": {
+    "available": true,
+    "method": "uvicorn subprocess on 127.0.0.1, HTTP GET",
+    "healthz_status": 200,
+    "healthz_body": {
+      "status": "ok",
+      "mode": "hardened"
+    },
+    "readyz_status": 200,
+    "readyz_body": {
+      "status": "ready",
+      "mode": "hardened",
+      "dependencies": {
+        "simulated_note_index": "ok",
+        "rate_limiter": "enabled",
+        "idempotency_cache": "enabled",
+        "phi_redaction": "enabled"
+      },
+      "circuit_breakers": {
+        "check_medication_safety": "closed",
+        "retrieve_discharge_note": "closed"
+      },
+      "in_flight": 0,
+      "max_concurrency": 6
+    },
+    "healthz_request_id_echoed": "probe-live-001"
+  }
+}

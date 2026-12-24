@@ -1,0 +1,107 @@
+{
+  "day": 64,
+  "title": "Containerizing and deploying the clinical agent API with Docker, health probes, structured logging, and CI/CD canary rollouts: multi-stage Dockerfile, non-root hardening, .dockerignore, docker-compose limits, liveness/readiness probes, PHI-redacted JSON logs, 12-factor config and secret hygiene, 12-control container audit (hardened vs naive), canary 5% -> 25% -> 50% -> 100% with rollback gates, pytest, SPCS/Kubernetes/GitHub Actions reference",
+  "concept": "Yesterday (Day 63) you productionized the clinical agent behind a FastAPI serving layer. Today you containerize and deploy it safely: a <b>multi-stage pinned Dockerfile</b>, <b>non-root hardening</b> (UID 10001, read-only root filesystem, dropped capabilities, resource limits), <b>liveness and readiness probes</b>, <b>PHI-redacted structured JSON logs</b> with request_id, version, and stage, <b>12-factor config and secret hygiene</b>, and <b>canary rollouts</b> (5% -> 25% -> 50% -> 100%) with rollback gates on error rate, p95 latency, readiness pass rate, and PHI leaks. <b>Lesson-box run (static audit, live uvicorn probes, deterministic simulation, 2,000 simulated requests per scenario; Docker, Kubernetes, and SPCS not executed):</b> hardened image audit <b>12/12 PASS</b> vs naive <b>0/12 FAIL</b>; A healthy canary promoted to 100%, blast radius <b>0</b>; B buggy canary auto-rolled back at 5%, blast radius <b>25/2,000 (1.25%)</b>; C naive direct-to-100% buggy deploy, blast radius <b>2,000/2,000 (100.0%)</b>, 263 failed requests, <b>release gate FAIL</b>; canary blast radius reduction <b>98.75%</b>; 490 JSON log lines, <b>0 with PHI</b>; <b>47 pytest checks passed</b>.",
+  "stats": [
+    [
+      "Execution",
+      "Local lesson box: static Dockerfile/compose audit (no Docker daemon), live /healthz and /readyz over HTTP on the Day 63 FastAPI app, deterministic rollout simulation (seed 64); Docker, Kubernetes, GitHub Actions, and SPCS are reference only"
+    ],
+    [
+      "Container Audit (12 controls)",
+      "Hardened 12/12 (100.0%) PASS, USER appuser | Naive 0/12 (0.0%) FAIL, USER root, 1 baked secret literal"
+    ],
+    [
+      "Live Probes",
+      "/healthz 200, /readyz 200, X-Request-ID echoed"
+    ],
+    [
+      "A: Hardened Canary, Healthy v2.1",
+      "Promoted 5% -> 25% -> 50% -> 100%; blast radius 0/2,000 (0.0%); overall error rate 0.35%; overall p95 77.815 ms; release gate PASS"
+    ],
+    [
+      "B: Hardened Canary, Buggy v2.2",
+      "Rolled back at 5% (canary error rate 12.00%, p95 306.622 ms, readiness 55%, 1 PHI leak attempt); blast radius 25/2,000 (1.25%); overall error rate 0.50%; overall p95 80.392 ms; release gate PASS"
+    ],
+    [
+      "C: Naive Direct 100%, Buggy v2.2",
+      "Blast radius 2,000/2,000 (100.0%); 263 failed requests; overall error rate 13.15%; overall p95 288.565 ms; 82 PHI leak attempts; release gate FAIL"
+    ],
+    [
+      "Blast Radius Reduction",
+      "98.75% (canary vs naive direct deploy, buggy v2.2)"
+    ],
+    [
+      "Logging & Tests",
+      "490 structured JSON log lines, 475 redacted, 0 with PHI after redaction, 0 with secrets; 47 pytest checks passed"
+    ]
+  ],
+  "steps": [
+    "Compare exercise/Dockerfile (multi-stage, pinned, non-root, HEALTHCHECK) with exercise/naive_Dockerfile and list every hardening difference.",
+    "Review exercise/.dockerignore and exercise/docker-compose.yml: non-root user, read-only root filesystem, tmpfs, cap_drop ALL, no-new-privileges, resource limits, readiness healthcheck, secret from host environment.",
+    "Study exercise/config.py (12-factor settings and secret hygiene validator) and exercise/logging_utils.py (PHI-redacted JSON logs with request_id, version, stage).",
+    "Run `python3 container_audit.py` (hardened 12/12, exit 0) and `python3 run_day64_pipeline.py` (audit, live probes, three rollout scenarios).",
+    "Inspect container_audit.json, canary_rollout_log.csv, canary_summary.csv, release_gate.json, structured_logs.jsonl, and run_output.txt.",
+    "Run `python3 -m pytest -v` (47 passed).",
+    "Review exercise/deployment_reference.md and exercise/workflows/ci_cd_canary.yml for SPCS (CPU_X64_XS, AUTO_SUSPEND_SECS = 60), Kubernetes probes and canary weights, and GitHub Actions canary promotion."
+  ],
+  "snippets": [
+    {
+      "title": "Hardened multi-stage runtime stage (Dockerfile)",
+      "lang": "bash",
+      "code": "FROM python:3.12.8-slim-bookworm AS runtime\nRUN groupadd --system --gid 10001 appgroup \\\n    && useradd --system --uid 10001 --gid appgroup --no-create-home appuser\nCOPY --from=builder /opt/venv /opt/venv\nCOPY --chown=appuser:appgroup app.py config.py logging_utils.py ./\nUSER appuser\nHEALTHCHECK --interval=15s --timeout=3s --retries=3 \\\n    CMD [\"python\", \"-c\", \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2).status == 200 else 1)\"]"
+    },
+    {
+      "title": "PHI-safe structured JSON log record (logging_utils.py)",
+      "lang": "python",
+      "code": "rec = {\n    \"timestamp\": datetime.now(timezone.utc).isoformat(timespec=\"milliseconds\"),\n    \"level\": level.upper(),\n    \"message\": redact_phi(message),\n    \"request_id\": request_id or \"-\",   # from X-Request-ID\n    \"version\": self.version,\n    \"stage\": self.stage,               # e.g. canary-5\n}\nstream.write(json.dumps(rec) + \"\\n\")"
+    },
+    {
+      "title": "Canary rollback gates (canary_rollout.py)",
+      "lang": "python",
+      "code": "checks = {\n    \"error_rate\": err_rate <= 0.01,\n    \"p95_latency\": p95 <= 150.0,\n    \"readiness_pass_rate\": ready_rate >= 0.99,\n    \"phi_leaks\": leaks == 0,\n}\nif not all(checks.values()):\n    decision = \"rollback\"          # shift 100% back to stable\nelif weight == 100:\n    decision = \"promote_100\"\nelse:\n    decision = \"promote_next\"      # 5% -> 25% -> 50% -> 100%"
+    },
+    {
+      "title": "Run the audit, pipeline, and tests",
+      "lang": "bash",
+      "code": "python3 container_audit.py        # hardened 12/12, exit 0\npython3 run_day64_pipeline.py     # audit + probes + 3 scenarios, exit 0\npython3 -m pytest -v              # 47 passed"
+    },
+    {
+      "title": "Snowpark Container Services reference (credit-aware, not executed on the lesson box)",
+      "lang": "sql",
+      "code": "CREATE COMPUTE POOL IF NOT EXISTS CLINICAL_API_POOL\n  MIN_NODES = 1\n  MAX_NODES = 1\n  INSTANCE_FAMILY = CPU_X64_XS\n  AUTO_SUSPEND_SECS = 60\n  AUTO_RESUME = TRUE\n  INITIALLY_SUSPENDED = TRUE;\n\nCREATE WAREHOUSE IF NOT EXISTS CLINICAL_DEPLOY_WH\n  WAREHOUSE_SIZE = 'XSMALL'\n  AUTO_SUSPEND = 60\n  AUTO_RESUME = TRUE\n  INITIALLY_SUSPENDED = TRUE;\n\n-- CREATE SERVICE CLINICAL_AGENT_API IN COMPUTE POOL CLINICAL_API_POOL\n--   FROM SPECIFICATION $$ ... readinessProbe: {path: /readyz, port: 8000} ... $$;\n-- Compute pools consume credits while active; suspend the service and pool after testing."
+    }
+  ],
+  "images": [
+    [
+      "day64_v1_cheat_sheet.png",
+      "Sheet 1: Cheat Sheet (Multi-Stage Docker, Non-Root Hardening, Health Probes & PHI-Safe JSON Logs, Canary Stages & Rollback Gates, SPCS Quick Reference, Verified Scorecard)"
+    ],
+    [
+      "day64_v2_infographic.png",
+      "Sheet 2: Visual Infographic (Verified Charts: Traffic per Stage, Blast Radius by Strategy, Container Audit Scorecard, Rollback Gates Error Rate vs p95)"
+    ],
+    [
+      "day64_v3_worksheet.png",
+      "Sheet 3: Hands-On Code Worksheet (60-90 Min Checklist, Dockerfile + JSON Logging + Canary Gate Snippets, CLI Verification)"
+    ],
+    [
+      "day64_v4_quiz.png",
+      "Sheet 4: Practice Quiz & Answer Key (7 Practical Questions with Lesson-Box Evidence)"
+    ]
+  ],
+  "pdf": "day64_lesson.pdf",
+  "audio": "day64_podcast.mp3",
+  "podcast": [
+    "Welcome to Day 64 of your 95-day Data Science and Gen AI learning plan. Yesterday, on Day 63, you put the clinical agent behind a FastAPI serving layer with streaming, rate limits, idempotency, and production service level objectives. Today, we package that service so it runs the same way everywhere, and we release new versions safely. The question for today is simple: how do you ship a new version of a clinical agent API without exposing every user to a bad release?",
+    "We start with containers. A Docker image bundles the application, its dependencies, and its startup command into one unit. Our hardened image uses a multi-stage build. The first stage, called the builder, installs the Python dependencies into a virtual environment. The second stage, a slim runtime, copies only that virtual environment and the application files. Build tools and caches stay behind, so the final image is smaller and has less that could be attacked. We pin the base image to a specific version instead of using the latest tag, so builds are repeatable. We add a dockerignore file so secrets, environment files, and Git history never enter the build context.",
+    "Next comes hardening. The container runs as a non-root user with user ID 10001. The compose file makes the root filesystem read-only, adds a small temporary folder, drops all Linux capabilities, blocks privilege escalation, and sets memory, CPU, and process limits. Secrets such as the API key are injected at runtime from the environment, following twelve-factor configuration. They are never written into the Dockerfile. For comparison, we also keep a naive Dockerfile that uses the latest tag, runs as root, copies everything, bakes in a placeholder secret, and has no health check.",
+    "Health probes tell the platform what to do. The liveness probe calls the health endpoint, and if it fails, the container is restarted. The readiness probe calls the ready endpoint, and if it fails, traffic stops going to that container without restarting it. On the lesson box, we started the Day 63 FastAPI app with uvicorn and both probes returned status 200.",
+    "Logging matters just as much. Every log line is a single JSON object with a timestamp, level, message, request ID, version, and deployment stage. That lets you compare the canary and the stable version during a rollout. Before anything is written, simulated patient identifiers, record numbers, phone numbers, emails, and dates are redacted.",
+    "Then we deploy with a canary rollout. Instead of switching everyone at once, the new version receives 5 percent of traffic, then 25 percent, then 50 percent, then 100 percent. After each stage, the controller checks only the canary's own requests. The error rate must be at most 1 percent, the p95 latency at most 150 milliseconds, the readiness probe pass rate at least 99 percent, and there must be zero PHI leaks. If any gate fails, traffic goes back to the stable version automatically.",
+    "Here are the verified results. Each scenario used 2,000 simulated requests. Docker is not installed on the lesson box, so the container audit analyzed the files as text, and the rollout was a deterministic simulation. The hardened image passed all 12 audit controls, while the naive image passed none. In scenario A, a healthy version 2.1 canary passed every stage and was promoted to 100 percent, with zero blast radius. In scenario B, a buggy version 2.2 canary failed all four gates at the 5 percent stage, with a 12 percent error rate, a p95 latency of about 307 milliseconds, and readiness at 55 percent. It was rolled back automatically, and only 25 requests, or 1.25 percent, were exposed. In scenario C, the same buggy version was deployed straight to 100 percent with no gates. All 2,000 requests were exposed, 263 of them failed, the overall error rate was 13.15 percent, and there were 82 PHI leak attempts in the raw debug output, all redacted before writing. The canary reduced the blast radius by 98.75 percent compared with the naive deploy. Across 490 structured log lines, none contained PHI after redaction, and all 47 pytest checks passed.",
+    "The lesson is that safe deployment is designed, not hoped for. Hardened images, probes, clean logs, and staged rollouts with automatic rollback keep failures small and recoverable. Spend 60 to 90 minutes comparing the Dockerfiles, running the audit and the three scenarios, and reading the deployment reference for Snowpark Container Services and Kubernetes. Tomorrow, on Day 65, we cover Agent Security, RBAC, Audit Trails, and Healthcare Compliance Controls. Great work today, and see you on Day 65."
+  ],
+  "zip": "day64_all_materials.zip",
+  "md": "lesson.md"
+}

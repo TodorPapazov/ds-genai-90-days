@@ -1,0 +1,42 @@
+Day 64: Containerizing and deploying the clinical agent API
+Local run on the lesson box: static container audit + deterministic rollout simulation (no Docker daemon).
+
+Container security audit (12 controls):
+  Hardened multi-stage image: 12/12 (100.0%), gate PASS, final USER appuser
+  Naive single-stage image:   0/12 (0.0%), gate FAIL, final USER root
+  Naive failed controls: multi_stage_build, pinned_base_image, slim_base_image, non_root_user, healthcheck, dockerignore_present, dockerignore_excludes_secrets, no_baked_secrets, no_copy_all, read_only_rootfs, capabilities_dropped, resource_limits
+  Secret hygiene: hardened Dockerfile+compose baked secrets = 0; naive Dockerfile baked secrets = 1
+  Missing secret detected: True; placeholder secret detected: True
+  Live HTTP probes on Day 63 FastAPI app (uvicorn): /healthz 200, /readyz 200, X-Request-ID echoed: probe-live-001
+
+Rollout scenarios (stages 5% -> 25% -> 50% -> 100%, 500 simulated requests per stage):
+  Gates: canary error rate <= 1.0%, canary p95 <= 150 ms, readiness probe pass >= 99%, PHI leaks == 0
+
+  Scenario A_hardened_canary_healthy_v2.1 (candidate v2.1-healthy, strategy canary):
+    stage 1 weight   5%: candidate reqs   25, errors   0 (0.00%), p95 68.559 ms, readiness 100%, PHI leak attempts 0 -> promote_next
+    stage 2 weight  25%: candidate reqs  125, errors   0 (0.00%), p95 70.293 ms, readiness 100%, PHI leak attempts 0 -> promote_next
+    stage 3 weight  50%: candidate reqs  250, errors   0 (0.00%), p95 69.701 ms, readiness 100%, PHI leak attempts 0 -> promote_next
+    stage 4 weight 100%: candidate reqs  500, errors   4 (0.80%), p95 70.313 ms, readiness 100%, PHI leak attempts 0 -> promote_100
+    => blast radius 0/2000 requests (0.0%), failed requests on buggy version 0, overall error rate 0.35%, overall p95 77.815 ms, PHI leak attempts 0
+    => final state serving_100pct_v2.1-healthy; release gate PASS (healthy candidate passed every stage gate and was promoted to 100%)
+
+  Scenario B_hardened_canary_buggy_v2.2 (candidate v2.2-buggy, strategy canary):
+    stage 1 weight   5%: candidate reqs   25, errors   3 (12.00%), p95 306.622 ms, readiness 55%, PHI leak attempts 1 -> rollback (failed: error_rate, p95_latency, readiness_pass_rate, phi_leaks)
+    stage 2: stable v2.0 serves 100% after rollback
+    stage 3: stable v2.0 serves 100% after rollback
+    stage 4: stable v2.0 serves 100% after rollback
+    => blast radius 25/2000 requests (1.25%), failed requests on buggy version 3, overall error rate 0.50%, overall p95 80.392 ms, PHI leak attempts 1
+    => final state rolled_back_to_v2.0; release gate PASS (degraded candidate detected at first canary stage and auto-rolled back)
+
+  Scenario C_naive_direct_100_buggy_v2.2 (candidate v2.2-buggy, strategy direct):
+    stage 1 weight 100%: candidate reqs  500, errors  55 (11.00%), p95 274.489 ms, readiness n/a, PHI leak attempts 17 -> direct_100 (failed: error_rate, p95_latency, phi_leaks)
+    stage 2 weight 100%: candidate reqs  500, errors  59 (11.80%), p95 282.431 ms, readiness n/a, PHI leak attempts 24 -> direct_100 (failed: error_rate, p95_latency, phi_leaks)
+    stage 3 weight 100%: candidate reqs  500, errors  76 (15.20%), p95 294.604 ms, readiness n/a, PHI leak attempts 20 -> direct_100 (failed: error_rate, p95_latency, phi_leaks)
+    stage 4 weight 100%: candidate reqs  500, errors  73 (14.60%), p95 296.864 ms, readiness n/a, PHI leak attempts 21 -> direct_100 (failed: error_rate, p95_latency, phi_leaks)
+    => blast radius 2000/2000 requests (100.0%), failed requests on buggy version 263, overall error rate 13.15%, overall p95 288.565 ms, PHI leak attempts 82
+    => final state serving_100pct_v2.2-buggy; release gate FAIL (degraded release served 100% of traffic with no gate; rollback only after manual detection)
+
+Structured JSON logs: 490 lines, 0 missing required fields, 475 lines with redaction tokens, 0 lines containing PHI after redaction, 0 lines containing secrets
+
+Blast radius reduction, hardened canary vs naive direct deploy (buggy v2.2): 98.75%
+Pipeline release decision: PASS

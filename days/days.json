@@ -1280,6 +1280,31 @@
         "Snowpark Container Services",
         "pytest"
       ]
+    },
+    {
+      "day": 64,
+      "folder": "day64",
+      "title": "Containerizing and deploying the clinical agent API with Docker, health probes, structured logging, and CI/CD canary rollouts",
+      "tags": [
+        "Docker",
+        "Multi-Stage Build",
+        "Non-Root Container",
+        "Health Probes",
+        "Liveness",
+        "Readiness",
+        "Structured Logging",
+        "PHI Redaction",
+        "12-Factor Config",
+        "Secret Hygiene",
+        "Canary Rollout",
+        "Rollback Gates",
+        "Blast Radius",
+        "CI/CD",
+        "GitHub Actions",
+        "Kubernetes",
+        "Snowpark Container Services",
+        "pytest"
+      ]
     }
   ]
 }

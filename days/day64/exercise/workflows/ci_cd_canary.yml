@@ -1,0 +1,58 @@
+# Reference GitHub Actions CI/CD workflow for canary rollouts of the clinical agent API.
+# Stored under exercise/workflows/ (not .github/workflows/) so it never triggers in the docs repo.
+# Secrets are referenced from GitHub Actions secrets; none are written here.
+name: clinical-agent-ci-cd-canary
+
+on:
+  push:
+    branches: [main]
+    paths: ["service/**"]
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/example-org/clinical-agent-api
+
+jobs:
+  test-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest httpx
+      - run: python -m pytest -v
+      - run: python container_audit.py
+      - run: docker build -t "$IMAGE:${{ github.sha }}" -f Dockerfile .
+      - name: Build-time container scan
+        run: docker scout cves "$IMAGE:${{ github.sha }}" --exit-code --only-severity critical,high
+
+  deploy-canary:
+    needs: test-and-audit
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Push immutable image
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push "$IMAGE:${{ github.sha }}"
+      - name: Deploy canary at 5 percent
+        run: ./deploy/set_canary_weight.sh 5 "$IMAGE:${{ github.sha }}"
+      - name: Gate stage 5 percent
+        run: python canary_rollout.py --evaluate-stage 5 || ./deploy/rollback.sh
+      - name: Promote 25, 50, 100 percent with gates
+        run: |
+          for w in 25 50 100; do
+            ./deploy/set_canary_weight.sh "$w" "$IMAGE:${{ github.sha }}"
+            if ! python canary_rollout.py --evaluate-stage "$w"; then
+              ./deploy/rollback.sh
+              exit 1
+            fi
+          done
+      - name: Record release decision
+        if: always()
+        run: python canary_rollout.py --write-release-gate

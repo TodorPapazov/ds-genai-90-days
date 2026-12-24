@@ -1,0 +1,4 @@
+scenario,strategy,candidate,total_requests,stages_evaluated,canary_requests_total,blast_radius_requests,blast_radius_pct,blast_failed_requests,total_errors,overall_error_rate,overall_p95_ms,candidate_p95_ms,phi_leaks,final_state,rollback_stage_weight_pct,release_gate,safe_release_accepted,final_traffic_on_buggy_pct,release_gate_reason
+A_hardened_canary_healthy_v2.1,canary,v2.1-healthy,2000,4,900,0,0.0,0,7,0.0035,77.815,70.257,0,serving_100pct_v2.1-healthy,,PASS,True,0,healthy candidate passed every stage gate and was promoted to 100%
+B_hardened_canary_buggy_v2.2,canary,v2.2-buggy,2000,1,25,25,1.25,3,10,0.005,80.392,306.622,1,rolled_back_to_v2.0,5,PASS,True,0,degraded candidate detected at first canary stage and auto-rolled back
+C_naive_direct_100_buggy_v2.2,direct,v2.2-buggy,2000,4,2000,2000,100.0,263,263,0.1315,288.565,288.565,82,serving_100pct_v2.2-buggy,,FAIL,False,100,degraded release served 100% of traffic with no gate; rollback only after manual detection

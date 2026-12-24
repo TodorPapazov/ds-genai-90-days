@@ -1,0 +1,20 @@
+# Keep the build context small and keep secrets and local artifacts out of the image
+.git
+.gitignore
+.env
+.env.*
+*.pem
+*.key
+secrets/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+traces/
+*.csv
+*.jsonl
+tests/
+workflows/
+README.md
+deployment_reference.md

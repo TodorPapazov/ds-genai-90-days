@@ -1,0 +1,11 @@
+# Naive single-stage Dockerfile used ONLY for the side-by-side security audit.
+# It intentionally shows common mistakes: floating tag, runs as root, copies
+# everything (including .env), bakes a secret, no health check.
+# The API_KEY value below is a fake placeholder, not a real credential.
+FROM python:latest
+WORKDIR /app
+COPY . .
+ENV API_KEY=demo-placeholder-not-a-real-secret
+RUN pip install -r requirements.txt
+EXPOSE 8000
+CMD ["uvicorn", "app:hardened_app", "--host", "0.0.0.0", "--port", "8000"]
