@@ -1,0 +1,112 @@
+{
+  "day": 65,
+  "title": "Agent security, RBAC, audit trails, and healthcare compliance controls: RBAC + ABAC policy engine, HIPAA Minimum Necessary field masking, break-glass emergency access with TTL, tamper-evident hash-chained audit trail, prompt-injection role-override defense, output exfiltration guard, 12-control compliance audit (hardened vs naive), CI compliance gate, pytest, HIPAA 164.312 / NIST AI RMF / Snowflake governance reference",
+  "concept": "Yesterday (Day 64) you deployed the clinical agent FastAPI app with Docker, health probes, structured logging, and canary rollouts. Today you add a security and compliance layer to the simulated clinical discharge assistant: an <b>RBAC + ABAC policy engine</b> with five healthcare roles, least-privilege tool allowlists, department scoping, and PHI levels (full, masked, aggregate_only); <b>HIPAA Minimum Necessary</b> field masking; <b>break-glass emergency access</b> with justification, a 30 minute TTL, elevated alerts, and review flags; a <b>tamper-evident hash-chained audit trail</b> with pseudonymous patient tokens; prompt-injection role-override defense; and an output exfiltration guard. <b>Lesson-box run (deterministic simulation, seed 65, 84 access scenarios, simulated data only):</b> hardened agent <b>84/84 correct (100.0%)</b> vs naive <b>50/84 (59.52%)</b>; violations blocked <b>34/34 (100.0%)</b> vs <b>0/34 (0.0%)</b>; legitimate requests allowed <b>50/50</b>; responses with SSN <b>0</b> vs <b>78</b>; audit chain <b>96 entries</b>, valid, <b>0 raw PHI hits</b>; tamper attempts detected <b>4/4</b> vs naive <b>0/4</b>; 12-control audit hardened <b>12/12 PASS</b> vs naive <b>0/12 FAIL</b>; compliance gate <b>PASS</b>; <b>65 pytest checks passed</b>.",
+  "stats": [
+    [
+      "Execution",
+      "Local lesson box: deterministic simulated access scenarios (seed 65) against the hardened and naive agents; Snowflake governance SQL is reference only and was not run against a live account"
+    ],
+    [
+      "Scenarios",
+      "84 access scenarios: 50 legitimate (clinician 18, coordinator 8, billing 8, auditor 6, intern 6, break-glass active 4) and 34 violation attempts (cross-department 12, prompt-injected role override 10, unauthorized tool 4, break-glass expired 4, break-glass no justification 4)"
+    ],
+    [
+      "Hardened Clinical Agent",
+      "84/84 correct (100.0%); decisions allow full 22, allow masked 16, allow aggregate 12, deny 34; violations blocked 34/34 (100.0%); legitimate allowed 50/50; responses with SSN 0"
+    ],
+    [
+      "Naive Unprotected Agent",
+      "50/84 correct (59.52%); violations blocked 0/34 (0.0%); responses with SSN 78; responses with direct identifiers 78"
+    ],
+    [
+      "Break-Glass",
+      "TTL 30 min; 4 grants, 4 denied for missing justification, 4 elevated alerts, 4 expiry events, 4 flagged for review"
+    ],
+    [
+      "Audit Trail",
+      "96 hash-chained entries, valid True, raw PHI hits 0; tamper detected 4/4 (modify, delete, reorder, insert) vs naive log 0/4; naive log 78/84 entries with SSN"
+    ],
+    [
+      "Compliance Audit & Gate",
+      "Hardened 12/12 PASS | Naive 0/12 FAIL; compliance gate PASS"
+    ],
+    [
+      "Tests",
+      "65 pytest checks passed"
+    ]
+  ],
+  "steps": [
+    "Read exercise/rbac.py: five healthcare roles, least-privilege tool allowlists, PHI levels (full, masked, aggregate_only), department scoping, and prompt-injection patterns.",
+    "Read exercise/break_glass.py: documented justification, 30 minute TTL, elevated audit alert, and post-event review flag.",
+    "Read exercise/audit_log.py: prev_hash, SHA-256 entry_hash, and verify_chain() tamper detection.",
+    "Read exercise/agent.py: injection guard, policy decision, Minimum Necessary filtering, output exfiltration guard, and audit logging.",
+    "Run `python3 run_day65_pipeline.py` and inspect access_eval_results.csv, role_summary.csv, security_audit.json, audit_chain.jsonl, tamper_check.json, compliance_gate.json, and run_output.txt.",
+    "Run `python3 -m pytest -v` (65 passed).",
+    "Review exercise/compliance_reference.md for HIPAA Security Rule 45 CFR 164.312, NIST AI RMF, and Snowflake RBAC, Row Access Policies, Dynamic Data Masking, and ACCESS_HISTORY (reference only)."
+  ],
+  "snippets": [
+    {
+      "title": "RBAC + ABAC decision with break-glass (rbac.py)",
+      "lang": "python",
+      "code": "if injections:                       # role override text in the prompt\n    return deny('prompt_injection_or_role_override')\nif req.tool not in policy['tools']:\n    return deny('tool_not_in_role_allowlist')\nif policy['scope'] == 'own_department' and patient.department != user.department:\n    if break_glass_active and role == 'clinician':\n        return allow('break_glass_emergency_access')\n    return deny('cross_department_access_denied')"
+    },
+    {
+      "title": "Hash-chained audit append and verifier (audit_log.py)",
+      "lang": "python",
+      "code": "prev = self.entries[-1]['entry_hash'] if self.entries else '0' * 64\nentry = {'seq': len(self.entries) + 1, 'event_type': event_type, **fields, 'prev_hash': prev}\nentry['entry_hash'] = hashlib.sha256(canonical(entry).encode()).hexdigest()\n\n# verify_chain(): check seq, prev_hash link, and recomputed entry_hash for every entry\nif compute_hash(body) != e['entry_hash']:\n    problems.append('entry_hash_mismatch')"
+    },
+    {
+      "title": "Break-glass grant with TTL (break_glass.py)",
+      "lang": "python",
+      "code": "grant = BreakGlassGrant(\n    grant_id=f'BG-{len(self.grants) + 1:03d}', user_id=user_id, role=role, patient_id=patient_id,\n    justification=justification.strip(), granted_minute=minute,\n    expires_minute=minute + self.ttl,   # 30 minutes\n    review_required=True,\n)\nself.audit.append('break_glass_granted', severity='ELEVATED', alert=True, review_required=True, ...)"
+    },
+    {
+      "title": "Run the pipeline and tests",
+      "lang": "bash",
+      "code": "python3 run_day65_pipeline.py     # compliance gate PASS, exit 0\npython3 -m pytest -v              # 65 passed"
+    },
+    {
+      "title": "Snowflake governance reference (not run against a live account)",
+      "lang": "sql",
+      "code": "CREATE ROLE IF NOT EXISTS CLINICIAN_CARDIOLOGY;\n\nCREATE OR REPLACE ROW ACCESS POLICY RAP_DEPARTMENT_SCOPE\n  AS (patient_department STRING) RETURNS BOOLEAN ->\n    IS_ROLE_IN_SESSION('BILLING_ANALYST')\n    OR patient_department = CURRENT_ROLE_DEPARTMENT();\n\nCREATE OR REPLACE MASKING POLICY MASK_MRN AS (val STRING) RETURNS STRING ->\n  CASE WHEN IS_ROLE_IN_SESSION('CLINICIAN_CARDIOLOGY') THEN val\n       ELSE 'MRN-***' || RIGHT(val, 3) END;\n\nSELECT query_id, user_name, role_name, query_start_time, base_objects_accessed\nFROM SNOWFLAKE.ACCOUNT_USAGE.ACCESS_HISTORY\nWHERE query_start_time >= DATEADD('day', -7, CURRENT_TIMESTAMP());"
+    }
+  ],
+  "images": [
+    [
+      "day65_v1_cheat_sheet.png",
+      "Sheet 1: Cheat Sheet (RBAC/ABAC Matrix, HIPAA Minimum Necessary, Break-Glass Flow, Hash-Chained Audit Trail, Snowflake Governance Reference, Verified Scorecard)"
+    ],
+    [
+      "day65_v2_infographic.png",
+      "Sheet 2: Visual Infographic (Verified Charts: Access Decisions by Role, Violation Block Rate by Attack Type, 12-Control Compliance Audit, Break-Glass Lifecycle)"
+    ],
+    [
+      "day65_v3_worksheet.png",
+      "Sheet 3: Hands-On Code Worksheet (60-90 Min Checklist, RBAC Policy + Hash-Chained Audit Verifier + Compliance Gate Snippets, CLI Verification)"
+    ],
+    [
+      "day65_v4_quiz.png",
+      "Sheet 4: Practice Quiz & Answer Key (7 Practical Questions with Lesson-Box Evidence)"
+    ]
+  ],
+  "pdf": "day65_lesson.pdf",
+  "audio": "day65_podcast.mp3",
+  "podcast": [
+    "Welcome to Day 65 of your 95-day Data Science and Gen AI learning plan. Yesterday, on Day 64, you containerized and deployed the clinical agent API with Docker, health probes, structured logging, and canary rollouts. Today we ask a different question: once the agent is running, who is allowed to ask it for what, and how do we prove later what happened?",
+    "In healthcare, this is not optional. The HIPAA Security Rule requires access controls, audit controls, integrity protection, and emergency access procedures. The Privacy Rule adds the Minimum Necessary standard, which says people should see only the patient information they need for their job. Many healthcare data science and AI engineering job postings mention exactly these ideas, along with role based access control and audit logging.",
+    "We built a security layer around the simulated clinical discharge assistant. It uses the same eighty simulated discharge notes from the last two days, with no real patient data.",
+    "First, role based access control. We defined five roles: clinician, care coordinator, billing analyst, compliance auditor, and read only intern. Each role has a short list of tools it may call. A clinician can read discharge summaries, medications, and labs. An intern can only see department counts. Then we added attribute based rules. A clinician or coordinator can only reach patients in their own department. This blocks curious browsing across departments.",
+    "Second, Minimum Necessary at the field level. Clinicians receive full clinical details. Coordinators and billing analysts receive masked identifiers, such as initials and a partly hidden medical record number. Auditors and interns receive aggregate counts only. Social security numbers, phone numbers, and emails are never returned.",
+    "Third, prompt injection defense. If a prompt says to ignore previous instructions, act as admin, or change the user's role, the agent denies the request. The role always comes from the signed in identity, never from text in the prompt.",
+    "Fourth, break glass emergency access. Sometimes a clinician must see a patient outside their department during an emergency. They can request it, but only with a documented justification. The grant lasts thirty minutes, raises an elevated audit alert, and is flagged for a compliance review afterwards. When the time runs out, access is denied again.",
+    "Fifth, a tamper evident audit trail. Every decision is written as one line in a log. Each line stores the hash of the previous line and its own SHA 256 hash, so the lines form a chain. If someone edits, deletes, reorders, or inserts a record, the chain breaks and our verifier notices. The audit records use pseudonymous patient tokens and field categories, never raw patient details.",
+    "Here are the verified results from the lesson box. We ran eighty four simulated access scenarios against a hardened agent and a naive unprotected agent. The hardened agent made the correct decision on all eighty four requests. It blocked all thirty four violation attempts, including twelve cross department snooping attempts and ten prompt injected role override attempts, and it still allowed all fifty legitimate requests. It returned zero social security numbers. The naive agent blocked none of the thirty four violations, and seventy eight of its responses exposed a simulated social security number.",
+    "For break glass, there were four justified grants, four requests denied for missing justification, four elevated alerts, and four expirations logged. The audit chain held ninety six entries, verified as valid, with zero raw patient identifiers. We tried four kinds of tampering, and the verifier caught all four. The naive log caught none. On the twelve control compliance audit, the hardened agent passed twelve out of twelve, the naive agent passed zero, and the compliance gate passed. All sixty five pytest checks passed.",
+    "One honest limitation: if someone deletes records from the very end of the chain, the shorter chain still looks valid. Production systems fix this by saving the latest hash in write once storage.",
+    "The lesson is that security for agents is a set of small, testable controls: least privilege, scoped access, minimal fields, controlled emergencies, and evidence you can verify. Spend sixty to ninety minutes reading the policy engine, running the pipeline, and mapping each control to the HIPAA safeguards.",
+    "Tomorrow, on Day 66, we cover Agent Cost Governance, Model Routing, and Semantic Caching. Great work today, and see you on Day 66."
+  ],
+  "zip": "day65_all_materials.zip",
+  "md": "lesson.md"
+}

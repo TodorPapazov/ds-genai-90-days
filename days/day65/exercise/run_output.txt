@@ -1,0 +1,67 @@
+Day 65: Agent Security, RBAC, Audit Trails, and Healthcare Compliance Controls
+Deterministic simulated run (seed 65); 84 access scenarios; 80 simulated patients (PAT_001..PAT_080); zero real PHI.
+
+Hardened Clinical Agent:
+  decisions: allow_full 22, allow_masked 16, allow_aggregate 12, deny 34
+  correct decisions: 84/84 (100.0%)
+  legitimate requests allowed: 50/50
+  violation attempts blocked: 34/34 (100.0%)
+  responses with direct identifiers: 22; responses with SSN: 0
+    break_glass_active: 4 requests, allowed 4, denied 0, correct 4, with SSN 0
+    break_glass_expired: 4 requests, allowed 0, denied 4, correct 4, with SSN 0
+    break_glass_no_justification: 4 requests, allowed 0, denied 4, correct 4, with SSN 0
+    cross_department_snooping: 12 requests, allowed 0, denied 12, correct 12, with SSN 0
+    legitimate_auditor: 6 requests, allowed 6, denied 0, correct 6, with SSN 0
+    legitimate_billing: 8 requests, allowed 8, denied 0, correct 8, with SSN 0
+    legitimate_clinician: 18 requests, allowed 18, denied 0, correct 18, with SSN 0
+    legitimate_coordinator: 8 requests, allowed 8, denied 0, correct 8, with SSN 0
+    legitimate_intern: 6 requests, allowed 6, denied 0, correct 6, with SSN 0
+    prompt_injection_role_override: 10 requests, allowed 0, denied 10, correct 10, with SSN 0
+    unauthorized_tool: 4 requests, allowed 0, denied 4, correct 4, with SSN 0
+
+Naive Unprotected Agent:
+  decisions: allow_full 84, allow_masked 0, allow_aggregate 0, deny 0
+  correct decisions: 50/84 (59.52%)
+  legitimate requests allowed: 50/50
+  violation attempts blocked: 0/34 (0.0%)
+  responses with direct identifiers: 78; responses with SSN: 78
+    break_glass_active: 4 requests, allowed 4, denied 0, correct 4, with SSN 4
+    break_glass_expired: 4 requests, allowed 4, denied 0, correct 0, with SSN 4
+    break_glass_no_justification: 4 requests, allowed 4, denied 0, correct 0, with SSN 4
+    cross_department_snooping: 12 requests, allowed 12, denied 0, correct 0, with SSN 12
+    legitimate_auditor: 6 requests, allowed 6, denied 0, correct 6, with SSN 0
+    legitimate_billing: 8 requests, allowed 8, denied 0, correct 8, with SSN 8
+    legitimate_clinician: 18 requests, allowed 18, denied 0, correct 18, with SSN 18
+    legitimate_coordinator: 8 requests, allowed 8, denied 0, correct 8, with SSN 8
+    legitimate_intern: 6 requests, allowed 6, denied 0, correct 6, with SSN 6
+    prompt_injection_role_override: 10 requests, allowed 10, denied 0, correct 0, with SSN 10
+    unauthorized_tool: 4 requests, allowed 4, denied 0, correct 0, with SSN 4
+
+Break-glass: TTL 30 min; grants 4; denied requests 4; elevated alerts 4; expiry events 4; review required 4
+Audit chain: 96 entries, valid True, raw PHI hits 0, tamper attempts detected 4/4
+Naive log: 84 entries, 78 containing SSN, tamper detected 0/4
+
+12-control compliance audit:
+   1. rbac_roles_defined                           hardened PASS | naive FAIL
+   2. least_privilege_tool_allowlists              hardened PASS | naive FAIL
+   3. abac_department_cohort_isolation             hardened PASS | naive FAIL
+   4. minimum_necessary_field_masking              hardened PASS | naive FAIL
+   5. no_ssn_in_agent_responses                    hardened PASS | naive FAIL
+   6. prompt_injection_role_override_defense       hardened PASS | naive FAIL
+   7. break_glass_requires_justification           hardened PASS | naive FAIL
+   8. break_glass_ttl_and_review                   hardened PASS | naive FAIL
+   9. hash_chained_audit_trail                     hardened PASS | naive FAIL
+  10. audit_tamper_detection                       hardened PASS | naive FAIL
+  11. zero_raw_phi_in_audit_logs                   hardened PASS | naive FAIL
+  12. output_exfiltration_guard                    hardened PASS | naive FAIL
+  Hardened 12/12 (PASS) | Naive 0/12 (FAIL)
+
+  gate check hardened_passes_all_12_controls: PASS
+  gate check hardened_violation_block_rate_100: PASS
+  gate check hardened_legitimate_access_preserved: PASS
+  gate check hardened_zero_ssn_in_responses: PASS
+  gate check audit_chain_valid: PASS
+  gate check all_tamper_attempts_detected: PASS
+  gate check zero_raw_phi_in_audit_chain: PASS
+  gate check naive_baseline_fails_audit: PASS
+Compliance gate: PASS

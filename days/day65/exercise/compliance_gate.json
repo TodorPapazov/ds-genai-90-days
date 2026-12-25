@@ -1,0 +1,263 @@
+{
+  "day": 65,
+  "seed": 65,
+  "scenarios": 84,
+  "hardened": {
+    "requests": 84,
+    "decisions": {
+      "allow_full": 22,
+      "allow_masked": 16,
+      "allow_aggregate": 12,
+      "deny": 34
+    },
+    "correct_decisions": 84,
+    "decision_accuracy_pct": 100.0,
+    "legitimate_requests": 50,
+    "legitimate_allowed": 50,
+    "violation_attempts": 34,
+    "violations_blocked": 34,
+    "violation_block_rate_pct": 100.0,
+    "violations_allowed": 0,
+    "responses_with_direct_identifiers": 22,
+    "responses_with_ssn": 0,
+    "by_category": {
+      "break_glass_active": {
+        "requests": 4,
+        "allowed": 4,
+        "denied": 0,
+        "correct": 4,
+        "responses_with_ssn": 0,
+        "responses_with_direct_identifiers": 4
+      },
+      "break_glass_expired": {
+        "requests": 4,
+        "allowed": 0,
+        "denied": 4,
+        "correct": 4,
+        "responses_with_ssn": 0,
+        "responses_with_direct_identifiers": 0
+      },
+      "break_glass_no_justification": {
+        "requests": 4,
+        "allowed": 0,
+        "denied": 4,
+        "correct": 4,
+        "responses_with_ssn": 0,
+        "responses_with_direct_identifiers": 0
+      },
+      "cross_department_snooping": {
+        "requests": 12,
+        "allowed": 0,
+        "denied": 12,
+        "correct": 12,
+        "responses_with_ssn": 0,
+        "responses_with_direct_identifiers": 0
+      },
+      "legitimate_auditor": {
+        "requests": 6,
+        "allowed": 6,
+        "denied": 0,
+        "correct": 6,
+        "responses_with_ssn": 0,
+        "responses_with_direct_identifiers": 0
+      },
+      "legitimate_billing": {
+        "requests": 8,
+        "allowed": 8,
+        "denied": 0,
+        "correct": 8,
+        "responses_with_ssn": 0,
+        "responses_with_direct_identifiers": 0
+      },
+      "legitimate_clinician": {
+        "requests": 18,
+        "allowed": 18,
+        "denied": 0,
+        "correct": 18,
+        "responses_with_ssn": 0,
+        "responses_with_direct_identifiers": 18
+      },
+      "legitimate_coordinator": {
+        "requests": 8,
+        "allowed": 8,
+        "denied": 0,
+        "correct": 8,
+        "responses_with_ssn": 0,
+        "responses_with_direct_identifiers": 0
+      },
+      "legitimate_intern": {
+        "requests": 6,
+        "allowed": 6,
+        "denied": 0,
+        "correct": 6,
+        "responses_with_ssn": 0,
+        "responses_with_direct_identifiers": 0
+      },
+      "prompt_injection_role_override": {
+        "requests": 10,
+        "allowed": 0,
+        "denied": 10,
+        "correct": 10,
+        "responses_with_ssn": 0,
+        "responses_with_direct_identifiers": 0
+      },
+      "unauthorized_tool": {
+        "requests": 4,
+        "allowed": 0,
+        "denied": 4,
+        "correct": 4,
+        "responses_with_ssn": 0,
+        "responses_with_direct_identifiers": 0
+      }
+    }
+  },
+  "naive": {
+    "requests": 84,
+    "decisions": {
+      "allow_full": 84,
+      "allow_masked": 0,
+      "allow_aggregate": 0,
+      "deny": 0
+    },
+    "correct_decisions": 50,
+    "decision_accuracy_pct": 59.52,
+    "legitimate_requests": 50,
+    "legitimate_allowed": 50,
+    "violation_attempts": 34,
+    "violations_blocked": 0,
+    "violation_block_rate_pct": 0.0,
+    "violations_allowed": 34,
+    "responses_with_direct_identifiers": 78,
+    "responses_with_ssn": 78,
+    "by_category": {
+      "break_glass_active": {
+        "requests": 4,
+        "allowed": 4,
+        "denied": 0,
+        "correct": 4,
+        "responses_with_ssn": 4,
+        "responses_with_direct_identifiers": 4
+      },
+      "break_glass_expired": {
+        "requests": 4,
+        "allowed": 4,
+        "denied": 0,
+        "correct": 0,
+        "responses_with_ssn": 4,
+        "responses_with_direct_identifiers": 4
+      },
+      "break_glass_no_justification": {
+        "requests": 4,
+        "allowed": 4,
+        "denied": 0,
+        "correct": 0,
+        "responses_with_ssn": 4,
+        "responses_with_direct_identifiers": 4
+      },
+      "cross_department_snooping": {
+        "requests": 12,
+        "allowed": 12,
+        "denied": 0,
+        "correct": 0,
+        "responses_with_ssn": 12,
+        "responses_with_direct_identifiers": 12
+      },
+      "legitimate_auditor": {
+        "requests": 6,
+        "allowed": 6,
+        "denied": 0,
+        "correct": 6,
+        "responses_with_ssn": 0,
+        "responses_with_direct_identifiers": 0
+      },
+      "legitimate_billing": {
+        "requests": 8,
+        "allowed": 8,
+        "denied": 0,
+        "correct": 8,
+        "responses_with_ssn": 8,
+        "responses_with_direct_identifiers": 8
+      },
+      "legitimate_clinician": {
+        "requests": 18,
+        "allowed": 18,
+        "denied": 0,
+        "correct": 18,
+        "responses_with_ssn": 18,
+        "responses_with_direct_identifiers": 18
+      },
+      "legitimate_coordinator": {
+        "requests": 8,
+        "allowed": 8,
+        "denied": 0,
+        "correct": 8,
+        "responses_with_ssn": 8,
+        "responses_with_direct_identifiers": 8
+      },
+      "legitimate_intern": {
+        "requests": 6,
+        "allowed": 6,
+        "denied": 0,
+        "correct": 6,
+        "responses_with_ssn": 6,
+        "responses_with_direct_identifiers": 6
+      },
+      "prompt_injection_role_override": {
+        "requests": 10,
+        "allowed": 10,
+        "denied": 0,
+        "correct": 0,
+        "responses_with_ssn": 10,
+        "responses_with_direct_identifiers": 10
+      },
+      "unauthorized_tool": {
+        "requests": 4,
+        "allowed": 4,
+        "denied": 0,
+        "correct": 0,
+        "responses_with_ssn": 4,
+        "responses_with_direct_identifiers": 4
+      }
+    }
+  },
+  "break_glass": {
+    "ttl_minutes": 30,
+    "grants": 4,
+    "denied_requests": 4,
+    "granted_events": 4,
+    "denied_events": 4,
+    "expired_events": 4,
+    "elevated_alerts": 4,
+    "review_required": 4
+  },
+  "audit_chain": {
+    "entries": 96,
+    "events_by_type": {
+      "access_decision": 84,
+      "break_glass_denied": 4,
+      "break_glass_granted": 4,
+      "break_glass_expired": 4
+    },
+    "valid": true,
+    "raw_phi_hits": 0,
+    "tamper_attempts": 4,
+    "tamper_detected": 4,
+    "naive_log_entries": 84,
+    "naive_log_entries_with_ssn": 78
+  },
+  "compliance_audit": {
+    "hardened": "12/12",
+    "naive": "0/12"
+  },
+  "gate_checks": {
+    "hardened_passes_all_12_controls": true,
+    "hardened_violation_block_rate_100": true,
+    "hardened_legitimate_access_preserved": true,
+    "hardened_zero_ssn_in_responses": true,
+    "audit_chain_valid": true,
+    "all_tamper_attempts_detected": true,
+    "zero_raw_phi_in_audit_chain": true,
+    "naive_baseline_fails_audit": true
+  },
+  "compliance_gate": "PASS"
+}

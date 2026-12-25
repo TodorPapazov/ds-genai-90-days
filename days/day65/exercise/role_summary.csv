@@ -1,0 +1,11 @@
+agent,role,requests,allow_full,allow_masked,allow_aggregate,deny,violation_attempts,violations_blocked,responses_with_direct_identifiers,responses_with_ssn,correct_decisions
+hardened,billing_analyst,11,0,8,0,3,3,3,0,0,11
+hardened,care_coordinator,14,0,8,0,6,6,6,0,0,14
+hardened,clinician,36,22,0,0,14,14,14,22,0,36
+hardened,compliance_auditor,9,0,0,6,3,3,3,0,0,9
+hardened,readonly_intern,14,0,0,6,8,8,8,0,0,14
+naive,billing_analyst,11,11,0,0,0,3,0,11,11,8
+naive,care_coordinator,14,14,0,0,0,6,0,14,14,8
+naive,clinician,36,36,0,0,0,14,0,36,36,22
+naive,compliance_auditor,9,9,0,0,0,3,0,3,3,6
+naive,readonly_intern,14,14,0,0,0,8,0,14,14,6

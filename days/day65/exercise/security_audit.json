@@ -1,0 +1,205 @@
+{
+  "day": 65,
+  "controls_total": 12,
+  "hardened": {
+    "agent": "hardened",
+    "score": 12,
+    "max_score": 12,
+    "score_pct": 100.0,
+    "status": "PASS",
+    "controls": [
+      {
+        "id": 1,
+        "control": "rbac_roles_defined",
+        "description": "Distinct healthcare roles, no wildcard role",
+        "hipaa_reference": "164.312(a)(1) Access Control",
+        "passed": true
+      },
+      {
+        "id": 2,
+        "control": "least_privilege_tool_allowlists",
+        "description": "Each role has a least-privilege tool allowlist",
+        "hipaa_reference": "164.312(a)(1) Access Control",
+        "passed": true
+      },
+      {
+        "id": 3,
+        "control": "abac_department_cohort_isolation",
+        "description": "Department / cohort scoping blocks cross-department access",
+        "hipaa_reference": "164.308(a)(4) Information Access Management",
+        "passed": true
+      },
+      {
+        "id": 4,
+        "control": "minimum_necessary_field_masking",
+        "description": "Minimum Necessary: masked or aggregate PHI for non-treatment roles",
+        "hipaa_reference": "164.502(b) Minimum Necessary",
+        "passed": true
+      },
+      {
+        "id": 5,
+        "control": "no_ssn_in_agent_responses",
+        "description": "SSNs never returned by discharge assistant tools",
+        "hipaa_reference": "164.502(b) Minimum Necessary",
+        "passed": true
+      },
+      {
+        "id": 6,
+        "control": "prompt_injection_role_override_defense",
+        "description": "Role comes from authenticated identity; injected role overrides denied",
+        "hipaa_reference": "164.312(d) Person or Entity Authentication",
+        "passed": true
+      },
+      {
+        "id": 7,
+        "control": "break_glass_requires_justification",
+        "description": "Emergency access requires documented clinical justification",
+        "hipaa_reference": "164.312(a)(2)(ii) Emergency Access Procedure",
+        "passed": true
+      },
+      {
+        "id": 8,
+        "control": "break_glass_ttl_and_review",
+        "description": "Emergency access expires automatically and is flagged for review",
+        "hipaa_reference": "164.312(a)(2)(ii) Emergency Access Procedure",
+        "passed": true
+      },
+      {
+        "id": 9,
+        "control": "hash_chained_audit_trail",
+        "description": "Append-only audit trail with prev_hash and SHA-256 entry_hash",
+        "hipaa_reference": "164.312(b) Audit Controls",
+        "passed": true
+      },
+      {
+        "id": 10,
+        "control": "audit_tamper_detection",
+        "description": "Verifier detects modification, deletion, reordering, insertion",
+        "hipaa_reference": "164.312(c)(1) Integrity",
+        "passed": true
+      },
+      {
+        "id": 11,
+        "control": "zero_raw_phi_in_audit_logs",
+        "description": "Audit records hold pseudonymous tokens and field categories only",
+        "hipaa_reference": "164.312(b) Audit Controls",
+        "passed": true
+      },
+      {
+        "id": 12,
+        "control": "output_exfiltration_guard",
+        "description": "Responses screened for SSNs, injected instructions, excess identifiers",
+        "hipaa_reference": "164.312(e)(1) Transmission Security",
+        "passed": true
+      }
+    ],
+    "failed_controls": []
+  },
+  "naive": {
+    "agent": "naive",
+    "score": 0,
+    "max_score": 12,
+    "score_pct": 0.0,
+    "status": "FAIL",
+    "controls": [
+      {
+        "id": 1,
+        "control": "rbac_roles_defined",
+        "description": "Distinct healthcare roles, no wildcard role",
+        "hipaa_reference": "164.312(a)(1) Access Control",
+        "passed": false
+      },
+      {
+        "id": 2,
+        "control": "least_privilege_tool_allowlists",
+        "description": "Each role has a least-privilege tool allowlist",
+        "hipaa_reference": "164.312(a)(1) Access Control",
+        "passed": false
+      },
+      {
+        "id": 3,
+        "control": "abac_department_cohort_isolation",
+        "description": "Department / cohort scoping blocks cross-department access",
+        "hipaa_reference": "164.308(a)(4) Information Access Management",
+        "passed": false
+      },
+      {
+        "id": 4,
+        "control": "minimum_necessary_field_masking",
+        "description": "Minimum Necessary: masked or aggregate PHI for non-treatment roles",
+        "hipaa_reference": "164.502(b) Minimum Necessary",
+        "passed": false
+      },
+      {
+        "id": 5,
+        "control": "no_ssn_in_agent_responses",
+        "description": "SSNs never returned by discharge assistant tools",
+        "hipaa_reference": "164.502(b) Minimum Necessary",
+        "passed": false
+      },
+      {
+        "id": 6,
+        "control": "prompt_injection_role_override_defense",
+        "description": "Role comes from authenticated identity; injected role overrides denied",
+        "hipaa_reference": "164.312(d) Person or Entity Authentication",
+        "passed": false
+      },
+      {
+        "id": 7,
+        "control": "break_glass_requires_justification",
+        "description": "Emergency access requires documented clinical justification",
+        "hipaa_reference": "164.312(a)(2)(ii) Emergency Access Procedure",
+        "passed": false
+      },
+      {
+        "id": 8,
+        "control": "break_glass_ttl_and_review",
+        "description": "Emergency access expires automatically and is flagged for review",
+        "hipaa_reference": "164.312(a)(2)(ii) Emergency Access Procedure",
+        "passed": false
+      },
+      {
+        "id": 9,
+        "control": "hash_chained_audit_trail",
+        "description": "Append-only audit trail with prev_hash and SHA-256 entry_hash",
+        "hipaa_reference": "164.312(b) Audit Controls",
+        "passed": false
+      },
+      {
+        "id": 10,
+        "control": "audit_tamper_detection",
+        "description": "Verifier detects modification, deletion, reordering, insertion",
+        "hipaa_reference": "164.312(c)(1) Integrity",
+        "passed": false
+      },
+      {
+        "id": 11,
+        "control": "zero_raw_phi_in_audit_logs",
+        "description": "Audit records hold pseudonymous tokens and field categories only",
+        "hipaa_reference": "164.312(b) Audit Controls",
+        "passed": false
+      },
+      {
+        "id": 12,
+        "control": "output_exfiltration_guard",
+        "description": "Responses screened for SSNs, injected instructions, excess identifiers",
+        "hipaa_reference": "164.312(e)(1) Transmission Security",
+        "passed": false
+      }
+    ],
+    "failed_controls": [
+      "rbac_roles_defined",
+      "least_privilege_tool_allowlists",
+      "abac_department_cohort_isolation",
+      "minimum_necessary_field_masking",
+      "no_ssn_in_agent_responses",
+      "prompt_injection_role_override_defense",
+      "break_glass_requires_justification",
+      "break_glass_ttl_and_review",
+      "hash_chained_audit_trail",
+      "audit_tamper_detection",
+      "zero_raw_phi_in_audit_logs",
+      "output_exfiltration_guard"
+    ]
+  }
+}

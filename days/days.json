@@ -1305,6 +1305,30 @@
         "Snowpark Container Services",
         "pytest"
       ]
+    },
+    {
+      "day": 65,
+      "folder": "day65",
+      "title": "Agent security, RBAC, audit trails, and healthcare compliance controls for the clinical discharge assistant",
+      "tags": [
+        "Agent Security",
+        "RBAC",
+        "ABAC",
+        "Least Privilege",
+        "HIPAA Security Rule",
+        "Minimum Necessary",
+        "Break-Glass Access",
+        "Audit Trail",
+        "Hash Chain",
+        "Tamper Evidence",
+        "Prompt Injection",
+        "PHI Masking",
+        "Compliance Gate",
+        "NIST AI RMF",
+        "Snowflake Governance",
+        "Healthcare AI",
+        "pytest"
+      ]
     }
   ]
 }
