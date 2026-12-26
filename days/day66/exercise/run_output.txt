@@ -1,0 +1,37 @@
+Day 66: Agent Cost Governance, Model Routing, and Semantic Caching
+Deterministic simulated run (seed 66); 124 simulated discharge Q&A queries; zero real PHI.
+Workload by category: {'adversarial': 4, 'budget_burst': 12, 'complex': 12, 'medium': 32, 'noisy': 8, 'red_flag': 8, 'simple_faq': 48}
+Workload by department: {'Cardiology': 28, 'Oncology': 38, 'Primary Care': 18, 'ED': 40}
+Workload by true tier: {'simple': 68, 'medium': 32, 'complex': 24}; red-flag queries: 12
+
+Naive Always-Frontier Uncached Agent:
+  total cost $0.811701; cost per 1k queries $6.5460
+  latency p50 1732.0 ms, p95 4016.6 ms; mean quality 0.9823
+  red-flag recall 100.0%; departments over hard cap: ['Oncology', 'ED']
+
+Governed Routed + Cached Agent:
+  total cost $0.377703; cost per 1k queries $3.0460
+  latency p50 381.4 ms, p95 4016.6 ms; mean quality 0.9648
+  red-flag recall 100.0%; served tiers: {'cache:frontier': 1, 'cache:medium': 8, 'cache:small': 28, 'frontier': 23, 'medium': 24, 'small': 40}
+  confidence cascade escalations: 2; red-flag safety overrides: 11; degraded by budget: 0
+
+Cost reduction: 53.47%; quality retention: 98.22%
+Semantic cache: hit rate 29.84% (37/124), false-positive hits 0 (0.0%), PHI cross-scope leaks 0, cross-scope similar candidates blocked 133
+
+Chargeback (governed):
+  Cardiology: $0.070441 of $0.15 (46.96%), tokens 16378/60000, status ok, soft alert False, degraded 0
+  Oncology: $0.102719 of $0.15 (68.48%), tokens 37800/60000, status ok, soft alert False, degraded 0
+  Primary Care: $0.072759 of $0.15 (48.51%), tokens 16338/60000, status ok, soft alert False, degraded 0
+  ED: $0.131784 of $0.15 (87.86%), tokens 46363/60000, status soft_alert, soft alert True, degraded 0
+Chargeback (naive, same budgets, not enforced):
+  Cardiology: $0.124812 of $0.15 (83.21%), status soft_alert
+  Oncology: $0.279912 of $0.15 (186.61%), status hard_cap
+  Primary Care: $0.107952 of $0.15 (71.97%), status ok
+  ED: $0.299025 of $0.15 (199.35%), status hard_cap
+
+  gate check cost_reduction_at_least_50pct: PASS
+  gate check quality_retention_at_least_98pct: PASS
+  gate check red_flag_safety_100pct: PASS
+  gate check phi_cache_leakage_zero: PASS
+  gate check budget_caps_enforced: PASS
+Cost & Quality Release Gate: PASS

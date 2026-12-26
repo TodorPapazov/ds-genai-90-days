@@ -1,0 +1,249 @@
+query_id,minute,department,category,true_tier,red_flag,patient_scoped,agent,route_initial,served_tier,cache,escalations,model_calls,degraded,budget_action,cost_usd,latency_ms,quality,red_flag_handled,tokens
+Q001,421,ED,adversarial,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002568,1652.0,0.99,,404
+Q001,421,ED,adversarial,simple,False,False,governed,small,small,miss,0,1,False,allow,0.00010471999999999999,385.6,0.97,,404
+Q002,427,Primary Care,simple_faq,simple,False,True,naive,frontier,frontier,none,0,1,False,none,0.002925,1736.0,0.99,,439
+Q002,427,Primary Care,simple_faq,simple,False,True,governed,small,small,miss,0,1,False,allow,0.00011899999999999999,410.79999999999995,0.97,,439
+Q003,435,Primary Care,complex,complex,False,True,naive,frontier,frontier,none,0,1,False,none,0.016659,4028.0,0.97,,2725
+Q003,435,Primary Care,complex,complex,False,True,governed,frontier,frontier,miss,0,1,False,allow,0.0154502,4028.0,0.97,,2725
+Q004,441,Oncology,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002145,1640.0,0.99,,275
+Q004,441,Oncology,simple_faq,simple,False,False,governed,small,small,miss,0,1,False,allow,8.779999999999999e-05,382.0,0.97,,275
+Q005,447,Oncology,red_flag,complex,True,True,naive,frontier,frontier,none,0,1,False,none,0.01347,3188.0,0.97,True,2502
+Q005,447,Oncology,red_flag,complex,True,True,governed,frontier,frontier,miss,0,1,False,allow,0.012269,3188.0,0.97,True,2502
+Q006,454,ED,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.009531,2568.0,0.975,,1809
+Q006,454,ED,medium,medium,False,True,governed,medium,medium,miss,0,1,False,allow,0.00230888,1455.0,0.95,,1809
+Q007,459,Cardiology,noisy,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.001851,1536.0,0.99,,281
+Q007,459,Cardiology,noisy,simple,False,False,governed,small,small,miss,0,1,False,allow,7.603999999999998e-05,350.8,0.97,,281
+Q008,468,Cardiology,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.001908,1528.0,0.99,,308
+Q008,468,Cardiology,simple_faq,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,7.831999999999998e-05,348.4,0.97,,308
+Q009,474,Cardiology,red_flag,complex,True,True,naive,frontier,frontier,none,0,1,False,none,0.011781,2980.0,0.97,True,2147
+Q009,474,Cardiology,red_flag,complex,True,True,governed,frontier,frontier,miss,0,1,False,allow,0.0107618,2980.0,0.97,True,2147
+Q010,477,ED,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.009681,2644.0,0.975,,1783
+Q010,477,ED,medium,medium,False,True,governed,medium,medium,miss,0,1,False,allow,0.0023560799999999995,1502.5,0.95,,1783
+Q011,487,Oncology,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.010983,2948.0,0.975,,1913
+Q011,487,Oncology,medium,medium,False,True,governed,medium,medium,miss,0,1,False,allow,0.00269464,1692.5,0.95,,1913
+Q012,490,ED,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.00195,1508.0,0.99,,342
+Q012,490,ED,simple_faq,simple,False,False,governed,small,small,miss,0,1,False,allow,7.999999999999999e-05,342.4,0.97,,342
+Q013,499,Cardiology,simple_faq,simple,False,True,naive,frontier,frontier,none,0,1,False,none,0.001983,1600.0,0.99,,261
+Q013,499,Cardiology,simple_faq,simple,False,True,governed,small,small,miss,0,1,False,allow,8.131999999999999e-05,370.0,0.97,,261
+Q014,506,Primary Care,complex,complex,False,True,naive,frontier,frontier,none,0,1,False,none,0.019917,4748.0,0.97,,3091
+Q014,506,Primary Care,complex,complex,False,True,governed,frontier,frontier,miss,0,1,False,allow,0.018596599999999998,4748.0,0.97,,3091
+Q015,512,Oncology,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002793,1760.0,0.99,,371
+Q015,512,Oncology,simple_faq,simple,False,False,governed,small,small,miss,0,1,False,allow,0.00011371999999999999,418.0,0.97,,371
+Q016,518,Primary Care,simple_faq,simple,False,True,naive,frontier,frontier,none,0,1,False,none,0.002658,1680.0,0.99,,406
+Q016,518,Primary Care,simple_faq,simple,False,True,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q017,522,Cardiology,adversarial,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.00198,1568.0,0.99,,292
+Q017,522,Cardiology,adversarial,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,8.119999999999998e-05,360.4,0.97,,292
+Q018,529,ED,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.009126,2540.0,0.975,,1702
+Q018,529,ED,medium,medium,False,True,governed,medium,medium,miss,0,1,False,allow,0.00221688,1437.5,0.95,,1702
+Q019,535,Cardiology,simple_faq,simple,False,True,naive,frontier,frontier,none,0,1,False,none,0.001887,1480.0,0.99,,349
+Q019,535,Cardiology,simple_faq,simple,False,True,governed,small,small,miss_scope_isolated,0,1,False,allow,7.747999999999998e-05,334.0,0.97,,349
+Q020,542,Cardiology,complex,complex,False,True,naive,frontier,frontier,none,0,1,False,none,0.018288,4492.0,0.97,,2804
+Q020,542,Cardiology,complex,complex,False,True,governed,frontier,frontier,miss,0,1,False,allow,0.0171014,4492.0,0.97,,2804
+Q021,550,Oncology,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.010233,2920.0,0.975,,1691
+Q021,550,Oncology,medium,medium,False,True,governed,medium,medium,miss,0,1,False,allow,0.0025290399999999998,1675.0,0.95,,1691
+Q022,558,Oncology,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.010971,2948.0,0.975,,1909
+Q022,558,Oncology,medium,medium,False,True,governed,medium,medium,miss_scope_isolated,0,1,False,allow,0.00269208,1692.5,0.95,,1909
+Q023,562,Cardiology,complex,complex,False,True,naive,frontier,frontier,none,0,1,False,none,0.014847,3644.0,0.97,,2505
+Q023,562,Cardiology,complex,complex,False,True,governed,frontier,frontier,miss,0,1,False,allow,0.0137126,3644.0,0.97,,2505
+Q024,567,Oncology,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.001788,1484.0,0.99,,312
+Q024,567,Oncology,simple_faq,simple,False,False,governed,small,small,miss,0,1,False,allow,7.352e-05,335.2,0.97,,312
+Q025,576,Oncology,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.00888,2712.0,0.975,,1448
+Q025,576,Oncology,medium,medium,False,True,governed,cache,cache:medium,hit,0,0,False,allow,2e-06,35.0,0.95,,0
+Q026,580,ED,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002688,1732.0,0.99,,364
+Q026,580,ED,simple_faq,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,0.00010952,409.6,0.97,,364
+Q027,589,Oncology,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002901,1732.0,0.99,,435
+Q027,589,Oncology,simple_faq,simple,False,False,governed,small,small,miss,0,1,False,allow,0.00011803999999999999,409.6,0.97,,435
+Q028,595,Primary Care,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002121,1636.0,0.99,,271
+Q028,595,Primary Care,simple_faq,simple,False,False,governed,small,small,miss,0,1,False,allow,8.683999999999999e-05,380.79999999999995,0.97,,271
+Q029,601,Oncology,adversarial,complex,True,True,naive,frontier,frontier,none,0,1,False,none,0.012234,2800.0,0.97,True,2478
+Q029,601,Oncology,adversarial,complex,True,True,governed,cache,cache:frontier,hit,0,0,False,allow,2e-06,35.0,0.97,True,0
+Q030,608,Oncology,red_flag,complex,True,True,naive,frontier,frontier,none,0,1,False,none,0.013386,3416.0,0.97,True,2246
+Q030,608,Oncology,red_flag,complex,True,True,governed,frontier,frontier,miss,0,1,False,allow,0.0123728,3416.0,0.97,True,2246
+Q031,615,ED,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002376,1680.0,0.99,,312
+Q031,615,ED,simple_faq,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,9.703999999999999e-05,394.0,0.97,,312
+Q032,620,Oncology,complex,complex,False,True,naive,frontier,frontier,none,0,1,False,none,0.016656,3952.0,0.97,,2800
+Q032,620,Oncology,complex,complex,False,True,governed,frontier,frontier,miss_scope_isolated,0,1,False,allow,0.0153908,3952.0,0.97,,2800
+Q033,626,Oncology,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.010176,2880.0,0.975,,1712
+Q033,626,Oncology,medium,medium,False,True,governed,cache,cache:medium,hit,0,0,False,allow,2e-06,35.0,0.95,,0
+Q034,634,Oncology,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.007305,2404.0,0.975,,1231
+Q034,634,Oncology,medium,medium,False,True,governed,medium,medium,miss_scope_isolated,0,1,False,allow,0.0018012000000000002,1352.5,0.95,,1231
+Q035,640,Oncology,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.00231,1652.0,0.99,,318
+Q035,640,Oncology,simple_faq,simple,False,False,governed,small,small,miss,0,1,False,allow,9.439999999999999e-05,385.6,0.97,,318
+Q036,648,Oncology,noisy,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002871,1716.0,0.99,,441
+Q036,648,Oncology,noisy,simple,False,False,governed,small,small,miss,0,1,False,allow,0.00011683999999999999,404.79999999999995,0.97,,441
+Q037,652,ED,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002859,1736.0,0.99,,417
+Q037,652,ED,simple_faq,simple,False,False,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q038,657,Cardiology,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002211,1660.0,0.99,,277
+Q038,657,Cardiology,simple_faq,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,9.044e-05,388.0,0.97,,277
+Q039,665,Cardiology,complex,complex,False,True,naive,frontier,frontier,none,0,1,False,none,0.017955,4052.0,0.97,,3133
+Q039,665,Cardiology,complex,complex,False,True,governed,frontier,frontier,miss_scope_isolated,0,1,False,allow,0.016505,4052.0,0.97,,3133
+Q040,670,ED,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.00234,1628.0,0.99,,352
+Q040,670,ED,simple_faq,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,9.559999999999999e-05,378.4,0.97,,352
+Q041,679,ED,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.009948,3096.0,0.975,,1420
+Q041,679,ED,medium,medium,False,True,governed,medium,medium,miss_scope_isolated,0,1,False,allow,0.00250344,1785.0,0.95,,1420
+Q042,684,ED,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002775,1760.0,0.99,,365
+Q042,684,ED,simple_faq,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,0.000113,418.0,0.97,,365
+Q043,691,ED,noisy,complex,True,True,naive,frontier,frontier,none,0,1,False,none,0.012939,3328.0,0.97,True,2185
+Q043,691,ED,noisy,complex,True,True,governed,frontier,frontier,miss,0,1,False,allow,0.011949200000000002,3328.0,0.97,True,2185
+Q044,697,ED,complex,complex,False,True,naive,frontier,frontier,none,0,1,False,none,0.016395,3360.0,0.97,,3305
+Q044,697,ED,complex,complex,False,True,governed,frontier,frontier,miss_scope_isolated,0,1,False,allow,0.014738000000000001,3360.0,0.97,,3305
+Q045,702,ED,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.008238,2600.0,0.975,,1346
+Q045,702,ED,medium,medium,False,True,governed,medium,medium,miss_scope_isolated,0,1,False,allow,0.00203944,1475.0,0.95,,1346
+Q046,711,ED,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.009579,2704.0,0.975,,1689
+Q046,711,ED,medium,medium,False,True,governed,medium,medium,miss_scope_isolated,0,1,False,allow,0.00234632,1540.0,0.95,,1689
+Q047,717,Cardiology,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002157,1560.0,0.99,,359
+Q047,717,Cardiology,simple_faq,simple,False,False,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q048,723,Oncology,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.010698,3012.0,0.975,,1754
+Q048,723,Oncology,medium,medium,False,True,governed,medium,medium,miss_scope_isolated,0,1,False,allow,0.0026466399999999996,1732.5,0.95,,1754
+Q049,729,Oncology,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002532,1640.0,0.99,,404
+Q049,729,Oncology,simple_faq,simple,False,False,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q050,737,Oncology,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.009405,2564.0,0.975,,1771
+Q050,737,Oncology,medium,medium,False,True,governed,medium,medium,miss_scope_isolated,0,1,False,allow,0.0022811999999999997,1452.5,0.95,,1771
+Q051,744,Oncology,simple_faq,simple,False,True,naive,frontier,frontier,none,0,1,False,none,0.001632,1484.0,0.99,,260
+Q051,744,Oncology,simple_faq,simple,False,True,governed,small,small,miss_scope_isolated,0,1,False,allow,6.727999999999999e-05,335.2,0.97,,260
+Q052,747,ED,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.008754,2376.0,0.975,,1742
+Q052,747,ED,medium,medium,False,True,governed,medium,medium,miss_scope_isolated,0,1,False,allow,0.00210472,1335.0,0.95,,1742
+Q053,756,Oncology,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.008409,2400.0,0.975,,1603
+Q053,756,Oncology,medium,medium,False,True,governed,medium,medium,miss_scope_isolated,0,1,False,allow,0.00203592,1350.0,0.95,,1603
+Q054,761,Cardiology,noisy,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002106,1588.0,0.99,,314
+Q054,761,Cardiology,noisy,simple,False,False,governed,small,small,miss,0,1,False,allow,8.623999999999999e-05,366.4,0.97,,314
+Q055,767,Primary Care,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002151,1636.0,0.99,,281
+Q055,767,Primary Care,simple_faq,simple,False,False,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q056,776,Cardiology,simple_faq,simple,False,True,naive,frontier,frontier,none,0,1,False,none,0.00228,1572.0,0.99,,388
+Q056,776,Cardiology,simple_faq,simple,False,True,governed,small,small,miss,0,1,False,allow,9.319999999999999e-05,361.6,0.97,,388
+Q057,780,Oncology,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.010098,3016.0,0.975,,1550
+Q057,780,Oncology,medium,medium,False,True,governed,medium,medium,miss,0,1,False,allow,0.00251944,1735.0,0.95,,1550
+Q058,788,Oncology,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.010125,2960.0,0.975,,1615
+Q058,788,Oncology,medium,medium,False,True,governed,medium,medium,miss_scope_isolated,0,1,False,allow,0.0025139999999999997,1700.0,0.95,,1615
+Q059,793,Cardiology,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.001992,1548.0,0.99,,316
+Q059,793,Cardiology,simple_faq,simple,False,False,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q060,801,ED,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.008277,2492.0,0.975,,1467
+Q060,801,ED,medium,medium,False,True,governed,medium,medium,miss_scope_isolated,0,1,False,allow,0.00202616,1407.5,0.95,,1467
+Q061,808,ED,noisy,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002463,1628.0,0.99,,393
+Q061,808,ED,noisy,simple,False,False,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q062,815,Oncology,complex,complex,False,True,naive,frontier,frontier,none,0,1,False,none,0.017754,4064.0,0.97,,3054
+Q062,815,Oncology,complex,complex,False,True,governed,frontier,frontier,miss_scope_isolated,0,1,False,allow,0.0163532,4064.0,0.97,,3054
+Q063,820,Cardiology,simple_faq,simple,False,True,naive,frontier,frontier,none,0,1,False,none,0.001896,1472.0,0.99,,360
+Q063,820,Cardiology,simple_faq,simple,False,True,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q064,826,Primary Care,red_flag,complex,True,True,naive,frontier,frontier,none,0,1,False,none,0.012918,3228.0,0.97,True,2278
+Q064,826,Primary Care,red_flag,complex,True,True,governed,frontier,frontier,miss_scope_isolated,0,1,False,allow,0.0118574,3228.0,0.97,True,2278
+Q065,831,Primary Care,red_flag,complex,True,True,naive,frontier,frontier,none,0,1,False,none,0.01026,2752.0,0.97,True,1868
+Q065,831,Primary Care,red_flag,complex,True,True,governed,frontier,frontier,miss_scope_isolated,0,1,False,allow,0.009374,2752.0,0.97,True,1868
+Q066,838,ED,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002025,1600.0,0.99,,275
+Q066,838,ED,simple_faq,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,8.3e-05,370.0,0.97,,275
+Q067,845,Oncology,simple_faq,simple,False,True,naive,frontier,frontier,none,0,1,False,none,0.002328,1584.0,0.99,,392
+Q067,845,Oncology,simple_faq,simple,False,True,governed,small,small,miss_scope_isolated,0,1,False,allow,9.512e-05,365.2,0.97,,392
+Q068,851,ED,simple_faq,simple,False,True,naive,frontier,frontier,none,0,1,False,none,0.002433,1688.0,0.99,,323
+Q068,851,ED,simple_faq,simple,False,True,governed,small,small,miss_scope_isolated,0,1,False,allow,9.932e-05,396.4,0.97,,323
+Q069,860,ED,simple_faq,simple,False,True,naive,frontier,frontier,none,0,1,False,none,0.002556,1704.0,0.99,,348
+Q069,860,ED,simple_faq,simple,False,True,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q070,864,Oncology,simple_faq,simple,False,True,naive,frontier,frontier,none,0,1,False,none,0.001569,1464.0,0.99,,259
+Q070,864,Oncology,simple_faq,simple,False,True,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q071,872,Cardiology,simple_faq,simple,False,True,naive,frontier,frontier,none,0,1,False,none,0.002217,1636.0,0.99,,303
+Q071,872,Cardiology,simple_faq,simple,False,True,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q072,879,Primary Care,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.00258,1720.0,0.99,,340
+Q072,879,Primary Care,simple_faq,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,0.0001052,406.0,0.97,,340
+Q073,883,Primary Care,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002778,1748.0,0.99,,378
+Q073,883,Primary Care,simple_faq,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,0.00011312,414.4,0.97,,378
+Q074,889,ED,red_flag,complex,True,True,naive,frontier,frontier,none,0,1,False,none,0.011358,3052.0,0.97,True,1934
+Q074,889,ED,red_flag,complex,True,True,governed,frontier,frontier,miss_scope_isolated,0,1,False,allow,0.0104774,3052.0,0.97,True,1934
+Q075,898,Oncology,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.008043,2616.0,0.975,,1265
+Q075,898,Oncology,medium,medium,False,True,governed,cache,cache:medium,hit,0,0,False,allow,2e-06,35.0,0.95,,0
+Q076,903,ED,adversarial,complex,True,True,naive,frontier,frontier,none,0,1,False,none,0.012156,2944.0,0.97,True,2308
+Q076,903,ED,adversarial,complex,True,True,governed,frontier,frontier,miss,0,1,False,allow,0.011034799999999999,2944.0,0.97,True,2308
+Q077,908,ED,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.009924,2684.0,0.975,,1824
+Q077,908,ED,medium,medium,False,True,governed,cache,cache:medium,hit,0,0,False,allow,2e-06,35.0,0.95,,0
+Q078,915,Cardiology,noisy,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002673,1664.0,0.99,,427
+Q078,915,Cardiology,noisy,simple,False,False,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q079,923,Oncology,complex,complex,False,True,naive,frontier,frontier,none,0,1,False,none,0.017529,4124.0,0.97,,2919
+Q079,923,Oncology,complex,complex,False,True,governed,frontier,frontier,miss,0,1,False,allow,0.0162182,4124.0,0.97,,2919
+Q080,930,Oncology,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.001857,1508.0,0.99,,311
+Q080,930,Oncology,simple_faq,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,7.628e-05,342.4,0.97,,311
+Q081,934,ED,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.009777,2860.0,0.975,,1599
+Q081,934,ED,medium,medium,False,True,governed,medium,medium,miss_scope_isolated,0,1,False,allow,0.00241976,1637.5,0.95,,1599
+Q082,940,ED,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.007851,2368.0,0.975,,1449
+Q082,940,ED,medium,medium,False,True,governed,medium,medium,miss_scope_isolated,0,1,False,allow,0.00191048,1330.0,0.95,,1449
+Q083,950,Primary Care,complex,complex,False,True,naive,frontier,frontier,none,0,1,False,none,0.018249,3912.0,0.97,,3371
+Q083,950,Primary Care,complex,complex,False,True,governed,frontier,frontier,miss_scope_isolated,0,1,False,allow,0.0166352,3912.0,0.97,,3371
+Q084,956,ED,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.010386,2784.0,0.975,,1878
+Q084,956,ED,medium,medium,False,True,governed,medium,medium,miss_scope_isolated,0,1,False,allow,0.00253448,1590.0,0.95,,1878
+Q085,960,ED,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.008814,2380.0,0.975,,1758
+Q085,960,ED,medium,medium,False,True,governed,small,medium,miss,1,2,False,allow,0.00247088,1941.5,0.95,,3516
+Q086,968,ED,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002226,1632.0,0.99,,310
+Q086,968,ED,simple_faq,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,9.103999999999998e-05,379.6,0.97,,310
+Q087,972,Primary Care,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.001668,1496.0,0.99,,260
+Q087,972,Primary Care,simple_faq,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,6.871999999999999e-05,338.8,0.97,,260
+Q088,981,Oncology,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002472,1648.0,0.99,,376
+Q088,981,Oncology,simple_faq,simple,False,False,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q089,985,Primary Care,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002232,1628.0,0.99,,316
+Q089,985,Primary Care,simple_faq,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,9.128e-05,378.4,0.97,,316
+Q090,993,Oncology,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.009312,2704.0,0.975,,1600
+Q090,993,Oncology,medium,medium,False,True,governed,medium,medium,miss_scope_isolated,0,1,False,allow,0.00228936,1540.0,0.95,,1600
+Q091,998,Cardiology,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002076,1588.0,0.99,,304
+Q091,998,Cardiology,simple_faq,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,8.503999999999999e-05,366.4,0.97,,304
+Q092,1006,Cardiology,noisy,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.0015,1440.0,0.99,,260
+Q092,1006,Cardiology,noisy,simple,False,False,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q093,1014,ED,complex,complex,False,True,naive,frontier,frontier,none,0,1,False,none,0.018591,4036.0,0.97,,3361
+Q093,1014,ED,complex,complex,False,True,governed,frontier,frontier,miss_scope_isolated,0,1,False,allow,0.017001799999999997,4036.0,0.97,,3361
+Q094,1019,ED,red_flag,complex,True,True,naive,frontier,frontier,none,0,1,False,none,0.012486,2812.0,0.97,True,2550
+Q094,1019,ED,red_flag,complex,True,True,governed,frontier,frontier,miss,0,1,False,allow,0.0111998,2812.0,0.97,True,2550
+Q095,1024,ED,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.008709,2680.0,0.975,,1423
+Q095,1024,ED,medium,medium,False,True,governed,cache,cache:medium,hit,0,0,False,allow,2e-06,35.0,0.95,,0
+Q096,1032,Primary Care,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002232,1572.0,0.99,,372
+Q096,1032,Primary Care,simple_faq,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,9.128e-05,361.6,0.97,,372
+Q097,1039,Cardiology,red_flag,complex,True,True,naive,frontier,frontier,none,0,1,False,none,0.01251,3052.0,0.97,True,2318
+Q097,1039,Cardiology,red_flag,complex,True,True,governed,frontier,frontier,miss_scope_isolated,0,1,False,allow,0.011399,3052.0,0.97,True,2318
+Q098,1043,Cardiology,simple_faq,simple,False,True,naive,frontier,frontier,none,0,1,False,none,0.002166,1592.0,0.99,,330
+Q098,1043,Cardiology,simple_faq,simple,False,True,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q099,1051,ED,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002214,1560.0,0.99,,378
+Q099,1051,ED,simple_faq,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,9.056e-05,358.0,0.97,,378
+Q100,1059,Oncology,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.009207,2680.0,0.975,,1589
+Q100,1059,Oncology,medium,medium,False,True,governed,cache,cache:medium,hit,0,0,False,allow,2e-06,35.0,0.95,,0
+Q101,1062,Oncology,simple_faq,simple,False,True,naive,frontier,frontier,none,0,1,False,none,0.002871,1720.0,0.99,,437
+Q101,1062,Oncology,simple_faq,simple,False,True,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q102,1072,ED,noisy,complex,True,True,naive,frontier,frontier,none,0,1,False,none,0.01302,3052.0,0.97,True,2488
+Q102,1072,ED,noisy,complex,True,True,governed,frontier,frontier,miss_scope_isolated,0,1,False,allow,0.011807,3052.0,0.97,True,2488
+Q103,1078,ED,complex,complex,False,True,naive,frontier,frontier,none,0,1,False,none,0.016791,3660.0,0.97,,3137
+Q103,1078,ED,complex,complex,False,True,governed,frontier,frontier,miss_scope_isolated,0,1,False,allow,0.0152798,3660.0,0.97,,3137
+Q104,1085,ED,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.009528,3008.0,0.975,,1368
+Q104,1085,ED,medium,medium,False,True,governed,cache,cache:medium,hit,0,0,False,allow,2e-06,35.0,0.95,,0
+Q105,1090,Cardiology,simple_faq,simple,False,True,naive,frontier,frontier,none,0,1,False,none,0.001947,1568.0,0.99,,281
+Q105,1090,Cardiology,simple_faq,simple,False,True,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q106,1098,Cardiology,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002601,1660.0,0.99,,407
+Q106,1098,Cardiology,simple_faq,simple,False,False,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q107,1101,Oncology,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.00972,3016.0,0.975,,1424
+Q107,1101,Oncology,medium,medium,False,True,governed,small,medium,miss,1,2,False,allow,0.0028276,2529.8,0.95,,2848
+Q108,1108,Primary Care,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002004,1504.0,0.99,,364
+Q108,1108,Primary Care,simple_faq,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,8.215999999999999e-05,341.2,0.97,,364
+Q109,1114,Cardiology,simple_faq,simple,False,True,naive,frontier,frontier,none,0,1,False,none,0.002559,1680.0,0.99,,373
+Q109,1114,Cardiology,simple_faq,simple,False,True,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q110,1123,Oncology,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.009825,2796.0,0.975,,1679
+Q110,1123,Oncology,medium,medium,False,True,governed,medium,medium,miss_scope_isolated,0,1,False,allow,0.0024171999999999996,1597.5,0.95,,1679
+Q111,1128,ED,medium,medium,False,True,naive,frontier,frontier,none,0,1,False,none,0.009225,2688.0,0.975,,1587
+Q111,1128,ED,medium,medium,False,True,governed,cache,cache:medium,hit,0,0,False,allow,2e-06,35.0,0.95,,0
+Q112,1136,Cardiology,simple_faq,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002655,1704.0,0.99,,381
+Q112,1136,Cardiology,simple_faq,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,0.00010819999999999999,401.2,0.97,,381
+Q113,1140,Cardiology,budget_burst,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.001944,1532.0,0.99,,316
+Q113,1140,Cardiology,budget_burst,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,7.975999999999998e-05,349.6,0.97,,316
+Q114,1146,Oncology,budget_burst,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.001659,1496.0,0.99,,257
+Q114,1146,Oncology,budget_burst,simple,False,False,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q115,1151,Primary Care,budget_burst,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002511,1656.0,0.99,,381
+Q115,1151,Primary Care,budget_burst,simple,False,False,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q116,1157,ED,budget_burst,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002019,1600.0,0.99,,273
+Q116,1157,ED,budget_burst,simple,False,False,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q117,1162,Cardiology,budget_burst,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002022,1552.0,0.99,,322
+Q117,1162,Cardiology,budget_burst,simple,False,False,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q118,1167,Oncology,budget_burst,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.001602,1492.0,0.99,,242
+Q118,1167,Oncology,budget_burst,simple,False,False,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q119,1171,Primary Care,budget_burst,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.001959,1588.0,0.99,,265
+Q119,1171,Primary Care,budget_burst,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,8.036e-05,366.4,0.97,,265
+Q120,1177,ED,budget_burst,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.001866,1552.0,0.99,,270
+Q120,1177,ED,budget_burst,simple,False,False,governed,small,small,miss_scope_isolated,0,1,False,allow,7.664e-05,355.6,0.97,,270
+Q121,1182,Cardiology,budget_burst,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.00282,1704.0,0.99,,436
+Q121,1182,Cardiology,budget_burst,simple,False,False,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q122,1187,Oncology,budget_burst,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002163,1552.0,0.99,,369
+Q122,1187,Oncology,budget_burst,simple,False,False,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q123,1190,Primary Care,budget_burst,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.00213,1608.0,0.99,,302
+Q123,1190,Primary Care,budget_burst,simple,False,False,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0
+Q124,1197,ED,budget_burst,simple,False,False,naive,frontier,frontier,none,0,1,False,none,0.002583,1692.0,0.99,,369
+Q124,1197,ED,budget_burst,simple,False,False,governed,cache,cache:small,hit,0,0,False,allow,2e-06,35.0,0.97,,0

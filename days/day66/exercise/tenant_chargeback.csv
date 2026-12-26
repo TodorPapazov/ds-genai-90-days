@@ -1,0 +1,9 @@
+department,queries,usd_spent,usd_budget,usd_utilization_pct,tokens_used,token_budget,token_utilization_pct,share_of_total_cost_pct,soft_alert,hard_cap_exceeded,degraded_queries,safety_overrides_over_cap,status,agent
+Cardiology,28,0.124812,0.15,83.21,20552,60000,34.25,15.38,True,False,0,0,soft_alert,naive
+Oncology,38,0.279912,0.15,186.61,47212,60000,78.69,34.48,True,True,0,0,hard_cap,naive
+Primary Care,18,0.107952,0.15,71.97,17708,60000,29.51,13.3,False,False,0,0,ok,naive
+ED,40,0.299025,0.15,199.35,52607,60000,87.68,36.84,True,True,0,0,hard_cap,naive
+Cardiology,28,0.070441,0.15,46.96,16378,60000,27.3,18.65,False,False,0,0,ok,governed
+Oncology,38,0.102719,0.15,68.48,37800,60000,63.0,27.2,False,False,0,0,ok,governed
+Primary Care,18,0.072759,0.15,48.51,16338,60000,27.23,19.26,False,False,0,0,ok,governed
+ED,40,0.131784,0.15,87.86,46363,60000,77.27,34.89,True,False,0,0,soft_alert,governed

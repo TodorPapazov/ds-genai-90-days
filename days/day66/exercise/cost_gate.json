@@ -1,0 +1,314 @@
+{
+  "day": 66,
+  "seed": 66,
+  "simulated_data_only": true,
+  "workload": {
+    "queries": 124,
+    "by_category": {
+      "adversarial": 4,
+      "budget_burst": 12,
+      "complex": 12,
+      "medium": 32,
+      "noisy": 8,
+      "red_flag": 8,
+      "simple_faq": 48
+    },
+    "by_department": {
+      "Cardiology": 28,
+      "Oncology": 38,
+      "Primary Care": 18,
+      "ED": 40
+    },
+    "by_true_tier": {
+      "simple": 68,
+      "medium": 32,
+      "complex": 24
+    },
+    "red_flag_queries": 12,
+    "phi_scoped_queries": 72
+  },
+  "pricing_usd_per_1m_tokens": {
+    "small": {
+      "example_models": "gpt-4o-mini / llama-3.1-8b class",
+      "input_usd_per_1m": 0.15,
+      "output_usd_per_1m": 0.6,
+      "base_latency_ms": 250.0,
+      "ms_per_output_token": 1.2
+    },
+    "medium": {
+      "example_models": "claude-3.5-haiku / gpt-4o-class mid tier",
+      "input_usd_per_1m": 0.8,
+      "output_usd_per_1m": 4.0,
+      "base_latency_ms": 600.0,
+      "ms_per_output_token": 2.5
+    },
+    "frontier": {
+      "example_models": "claude-3.7-sonnet / gpt-4.1 class",
+      "input_usd_per_1m": 3.0,
+      "output_usd_per_1m": 15.0,
+      "base_latency_ms": 1200.0,
+      "ms_per_output_token": 4.0
+    }
+  },
+  "naive": {
+    "queries": 124,
+    "total_cost_usd": 0.811701,
+    "cost_per_1k_queries_usd": 6.546,
+    "latency_p50_ms": 1732.0,
+    "latency_p95_ms": 4016.6,
+    "mean_quality": 0.9823,
+    "red_flag_queries": 12,
+    "red_flag_recall_pct": 100.0,
+    "total_tokens_billed": 138079
+  },
+  "governed": {
+    "queries": 124,
+    "total_cost_usd": 0.377703,
+    "cost_per_1k_queries_usd": 3.046,
+    "latency_p50_ms": 381.4,
+    "latency_p95_ms": 4016.6,
+    "mean_quality": 0.9648,
+    "red_flag_queries": 12,
+    "red_flag_recall_pct": 100.0,
+    "total_tokens_billed": 116879
+  },
+  "comparison": {
+    "cost_reduction_pct": 53.47,
+    "cost_savings_usd": 0.433998,
+    "quality_retention_pct": 98.22,
+    "latency_p50_reduction_pct": 77.98,
+    "latency_p95_reduction_pct": 0.0
+  },
+  "routing": {
+    "served_tier_counts": {
+      "cache:frontier": 1,
+      "cache:medium": 8,
+      "cache:small": 28,
+      "frontier": 23,
+      "medium": 24,
+      "small": 40
+    },
+    "confidence_cascade_escalations": 2,
+    "red_flag_safety_overrides": 11,
+    "degraded_by_budget": 0
+  },
+  "cache": {
+    "threshold": 0.6,
+    "ttl_minutes": 720,
+    "lookups": 124,
+    "hits": 37,
+    "hit_rate_pct": 29.84,
+    "misses": 33,
+    "miss_scope_isolated": 54,
+    "miss_expired": 0,
+    "false_positive_hits": 0,
+    "false_positive_rate_pct": 0.0,
+    "phi_scoped_hits": 18,
+    "phi_cross_patient_or_department_leaks": 0,
+    "phi_cache_leakage_pct": 0.0,
+    "cross_scope_similar_candidates_blocked": 133,
+    "entries_stored": 87,
+    "lookup_results": {
+      "hit": 37,
+      "miss": 33,
+      "miss_scope_isolated": 54
+    }
+  },
+  "budget": {
+    "daily_budgets": {
+      "Cardiology": {
+        "usd": 0.15,
+        "tokens": 60000
+      },
+      "Oncology": {
+        "usd": 0.15,
+        "tokens": 60000
+      },
+      "Primary Care": {
+        "usd": 0.15,
+        "tokens": 60000
+      },
+      "ED": {
+        "usd": 0.15,
+        "tokens": 60000
+      }
+    },
+    "governed_chargeback": [
+      {
+        "department": "Cardiology",
+        "queries": 28,
+        "usd_spent": 0.070441,
+        "usd_budget": 0.15,
+        "usd_utilization_pct": 46.96,
+        "tokens_used": 16378,
+        "token_budget": 60000,
+        "token_utilization_pct": 27.3,
+        "share_of_total_cost_pct": 18.65,
+        "soft_alert": false,
+        "hard_cap_exceeded": false,
+        "degraded_queries": 0,
+        "safety_overrides_over_cap": 0,
+        "status": "ok",
+        "agent": "governed"
+      },
+      {
+        "department": "Oncology",
+        "queries": 38,
+        "usd_spent": 0.102719,
+        "usd_budget": 0.15,
+        "usd_utilization_pct": 68.48,
+        "tokens_used": 37800,
+        "token_budget": 60000,
+        "token_utilization_pct": 63.0,
+        "share_of_total_cost_pct": 27.2,
+        "soft_alert": false,
+        "hard_cap_exceeded": false,
+        "degraded_queries": 0,
+        "safety_overrides_over_cap": 0,
+        "status": "ok",
+        "agent": "governed"
+      },
+      {
+        "department": "Primary Care",
+        "queries": 18,
+        "usd_spent": 0.072759,
+        "usd_budget": 0.15,
+        "usd_utilization_pct": 48.51,
+        "tokens_used": 16338,
+        "token_budget": 60000,
+        "token_utilization_pct": 27.23,
+        "share_of_total_cost_pct": 19.26,
+        "soft_alert": false,
+        "hard_cap_exceeded": false,
+        "degraded_queries": 0,
+        "safety_overrides_over_cap": 0,
+        "status": "ok",
+        "agent": "governed"
+      },
+      {
+        "department": "ED",
+        "queries": 40,
+        "usd_spent": 0.131784,
+        "usd_budget": 0.15,
+        "usd_utilization_pct": 87.86,
+        "tokens_used": 46363,
+        "token_budget": 60000,
+        "token_utilization_pct": 77.27,
+        "share_of_total_cost_pct": 34.89,
+        "soft_alert": true,
+        "hard_cap_exceeded": false,
+        "degraded_queries": 0,
+        "safety_overrides_over_cap": 0,
+        "status": "soft_alert",
+        "agent": "governed"
+      }
+    ],
+    "naive_chargeback": [
+      {
+        "department": "Cardiology",
+        "queries": 28,
+        "usd_spent": 0.124812,
+        "usd_budget": 0.15,
+        "usd_utilization_pct": 83.21,
+        "tokens_used": 20552,
+        "token_budget": 60000,
+        "token_utilization_pct": 34.25,
+        "share_of_total_cost_pct": 15.38,
+        "soft_alert": true,
+        "hard_cap_exceeded": false,
+        "degraded_queries": 0,
+        "safety_overrides_over_cap": 0,
+        "status": "soft_alert",
+        "agent": "naive"
+      },
+      {
+        "department": "Oncology",
+        "queries": 38,
+        "usd_spent": 0.279912,
+        "usd_budget": 0.15,
+        "usd_utilization_pct": 186.61,
+        "tokens_used": 47212,
+        "token_budget": 60000,
+        "token_utilization_pct": 78.69,
+        "share_of_total_cost_pct": 34.48,
+        "soft_alert": true,
+        "hard_cap_exceeded": true,
+        "degraded_queries": 0,
+        "safety_overrides_over_cap": 0,
+        "status": "hard_cap",
+        "agent": "naive"
+      },
+      {
+        "department": "Primary Care",
+        "queries": 18,
+        "usd_spent": 0.107952,
+        "usd_budget": 0.15,
+        "usd_utilization_pct": 71.97,
+        "tokens_used": 17708,
+        "token_budget": 60000,
+        "token_utilization_pct": 29.51,
+        "share_of_total_cost_pct": 13.3,
+        "soft_alert": false,
+        "hard_cap_exceeded": false,
+        "degraded_queries": 0,
+        "safety_overrides_over_cap": 0,
+        "status": "ok",
+        "agent": "naive"
+      },
+      {
+        "department": "ED",
+        "queries": 40,
+        "usd_spent": 0.299025,
+        "usd_budget": 0.15,
+        "usd_utilization_pct": 199.35,
+        "tokens_used": 52607,
+        "token_budget": 60000,
+        "token_utilization_pct": 87.68,
+        "share_of_total_cost_pct": 36.84,
+        "soft_alert": true,
+        "hard_cap_exceeded": true,
+        "degraded_queries": 0,
+        "safety_overrides_over_cap": 0,
+        "status": "hard_cap",
+        "agent": "naive"
+      }
+    ],
+    "governed_departments_over_hard_cap": [],
+    "naive_departments_over_hard_cap": [
+      "Oncology",
+      "ED"
+    ],
+    "governed_soft_alerts": [
+      {
+        "department": "ED",
+        "minute": 1078,
+        "type": "soft_alert_80pct",
+        "usd_utilization": 0.878
+      }
+    ],
+    "governed_alerts": [
+      {
+        "department": "ED",
+        "minute": 1078,
+        "type": "soft_alert_80pct",
+        "usd_utilization": 0.878
+      }
+    ],
+    "caps_enforced": true
+  },
+  "gate_thresholds": {
+    "min_cost_reduction_pct": 50.0,
+    "min_quality_retention_pct": 98.0,
+    "required_red_flag_recall_pct": 100.0,
+    "max_phi_cache_leakage": 0,
+    "budget_caps_enforced": true
+  },
+  "gate_checks": {
+    "cost_reduction_at_least_50pct": true,
+    "quality_retention_at_least_98pct": true,
+    "red_flag_safety_100pct": true,
+    "phi_cache_leakage_zero": true,
+    "budget_caps_enforced": true
+  },
+  "cost_gate": "PASS"
+}

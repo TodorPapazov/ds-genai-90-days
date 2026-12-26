@@ -1329,6 +1329,27 @@
         "Healthcare AI",
         "pytest"
       ]
+    },
+    {
+      "day": 66,
+      "folder": "day66",
+      "title": "Agent cost governance, model routing, and semantic caching for the clinical discharge assistant",
+      "tags": [
+        "Cost Governance",
+        "FinOps",
+        "Model Routing",
+        "Confidence Cascade",
+        "Clinical Safety Override",
+        "Semantic Caching",
+        "PHI Isolation",
+        "Prompt Caching",
+        "Budget Governor",
+        "Chargeback",
+        "Cost & Quality Gate",
+        "Snowflake Cortex",
+        "Healthcare AI",
+        "pytest"
+      ]
     }
   ]
 }

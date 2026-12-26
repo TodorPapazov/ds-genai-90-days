@@ -1,0 +1,116 @@
+{
+  "day": 66,
+  "title": "Agent cost governance, model routing, and semantic caching: 3-tier complexity and risk-aware model router, red-flag clinical safety override, confidence cascade, PHI-safe semantic cache with department + patient scope isolation and TTL, provider prompt-cache discount, per-department token/USD budgets with 80% soft alert and 100% hard cap, graceful degradation, chargeback, CI Cost & Quality Release Gate (naive always-frontier vs governed), pytest, Snowflake Cortex cost governance reference",
+  "concept": "Yesterday (Day 65) you secured the clinical discharge assistant with RBAC + ABAC, break-glass access, and a tamper-evident audit trail. Today you add cost governance to the simulated clinical discharge assistant: a <b>3-tier model router</b> (rules + feature score) with a <b>red-flag clinical safety override</b> and a <b>confidence cascade</b>; a <b>PHI-safe semantic cache</b> (TF-IDF cosine similarity, threshold 0.60, TTL, department + patient scope isolation); a provider prompt-cache discount; and a <b>per-department budget governor</b> with an 80% soft alert, a 100% hard cap, graceful degradation for non-critical queries, and chargeback. <b>Lesson-box run (deterministic simulation, seed 66, 124 simulated discharge Q&A queries, simulated data only):</b> governed cost <b>$0.377703</b> vs naive always-frontier <b>$0.811701</b>, <b>cost reduction 53.47%</b>; cost per 1k queries <b>$3.0460</b> vs <b>$6.5460</b>; quality retention <b>98.22%</b> (0.9648 vs 0.9823); red-flag recall <b>100.0%</b>; cache hit rate <b>29.84% (37/124)</b>, false-positive hits <b>0</b>, PHI cache leaks <b>0</b>; latency p50 <b>381.4 ms</b> vs <b>1732.0 ms</b>; naive over hard cap in Oncology and ED, governed within every cap (ED soft alert at 87.86%); cost & quality gate <b>PASS</b>; <b>90 pytest checks passed</b>.",
+  "stats": [
+    [
+      "Execution",
+      "Local lesson box: deterministic simulated discharge Q&A workload (seed 66) against the naive and governed agents; Snowflake Cortex cost SQL is reference only and was not run against a live account"
+    ],
+    [
+      "Workload",
+      "124 queries: simple FAQ 48, medium 32, complex 12, red flag 8, noisy 8, adversarial 4, budget burst 12; true tiers simple 68, medium 32, complex 24; red-flag queries 12; patient-scoped 72; Cardiology 28, Oncology 38, Primary Care 18, ED 40"
+    ],
+    [
+      "Naive Always-Frontier Uncached Agent",
+      "Total cost $0.811701; cost per 1k queries $6.5460; mean quality 0.9823; red-flag recall 100.0%; latency p50 1732.0 ms, p95 4016.6 ms; over hard cap: Oncology, ED"
+    ],
+    [
+      "Governed Routed + Cached Agent",
+      "Total cost $0.377703; cost per 1k queries $3.0460; mean quality 0.9648; red-flag recall 100.0%; latency p50 381.4 ms, p95 4016.6 ms; served small 40, medium 24, frontier 23, cache 37; cascade escalations 2; red-flag safety overrides 11"
+    ],
+    [
+      "Comparison",
+      "Cost reduction 53.47% (saved $0.433998); quality retention 98.22%; latency p50 reduction 77.98%; p95 unchanged (complex and red-flag queries still use frontier)"
+    ],
+    [
+      "Semantic Cache",
+      "Threshold 0.60, TTL 720 min; hit rate 29.84% (37/124); false-positive hits 0 (0.0%); PHI-scoped hits 18; PHI cross-patient/department leaks 0; similar cross-scope candidates blocked 133; entries stored 87"
+    ],
+    [
+      "Budgets & Chargeback",
+      "Daily budget $0.15 and 60,000 tokens per department; governed utilization Cardiology 46.96%, Oncology 68.48%, Primary Care 48.51%, ED 87.86% (soft alert); naive Oncology 186.61% and ED 199.35% over hard cap"
+    ],
+    [
+      "Cost & Quality Gate",
+      "PASS: cost reduction >= 50%, quality retention >= 98%, red-flag safety 100%, PHI cache leakage 0, budget caps enforced"
+    ],
+    [
+      "Tests",
+      "90 pytest checks passed"
+    ]
+  ],
+  "steps": [
+    "Read exercise/clinical_workload.py and exercise/pricing.py: query tiers, departments, three-tier prices, prompt-cache discount, latency model.",
+    "Read exercise/router.py: red-flag safety override, rule + feature score routing, confidence cascade.",
+    "Read exercise/semantic_cache.py: TF-IDF cosine similarity, threshold, TTL, department + patient scope isolation, invalidation.",
+    "Read exercise/budget_governor.py: per-department USD and token budgets, 80% soft alert, 100% hard cap, graceful degradation, chargeback.",
+    "Run `python3 run_day66_pipeline.py` and inspect eval_results.csv, tier_summary.csv, tenant_chargeback.csv, cache_audit.json, cost_gate.json, and run_output.txt.",
+    "Run `python3 -m pytest -v` (90 passed).",
+    "Review exercise/snowflake_cost_reference.md for Cortex usage history, resource monitors, model selection, and a small warehouse with 60 second auto-suspend (reference only)."
+  ],
+  "snippets": [
+    {
+      "title": "Risk-aware routing with safety override and confidence cascade (router.py)",
+      "lang": "python",
+      "code": "if detect_red_flag(text):            # chest pain, stroke signs, suicidal thoughts ...\n    return frontier                  # clinical safety override, never downgraded\ntier = route_by_rules_and_feature_score(text)\nwhile tier != 'frontier' and confidence(tier) < 0.70:\n    tier = next_tier(tier)           # confidence cascade: small > medium > frontier"
+    },
+    {
+      "title": "PHI-safe semantic cache lookup (semantic_cache.py)",
+      "lang": "python",
+      "code": "scope = (department, patient_id or 'GENERAL')\nfor e in self.entries:\n    if e.scope != scope:        # never serve PHI answers across patients/departments\n        continue\n    if minute - e.stored_minute > self.ttl_minutes:\n        continue                # expired\n    # track best cosine similarity; hit if best >= threshold"
+    },
+    {
+      "title": "Budget governor and CI cost gate (budget_governor.py, run_day66_pipeline.py)",
+      "lang": "python",
+      "code": "if would_exceed_hard_cap(dept, est_usd, est_tokens):\n    return 'safety_override' if red_flag else 'degrade'   # fallback, no crash\nchecks = {'cost_reduction_at_least_50pct': reduction >= 50.0,\n          'quality_retention_at_least_98pct': retention >= 98.0,\n          'red_flag_safety_100pct': recall == 100.0,\n          'phi_cache_leakage_zero': leaks == 0, 'budget_caps_enforced': caps_ok}"
+    },
+    {
+      "title": "Run the pipeline and tests",
+      "lang": "bash",
+      "code": "python3 run_day66_pipeline.py     # cost gate PASS, exit 0\npython3 -m pytest -v              # 90 passed"
+    },
+    {
+      "title": "Snowflake Cortex cost governance reference (not run against a live account)",
+      "lang": "sql",
+      "code": "SELECT DATE_TRUNC('day', start_time) AS usage_day, function_name, model_name,\n       SUM(token_credits) AS credits, SUM(tokens) AS tokens\nFROM SNOWFLAKE.ACCOUNT_USAGE.CORTEX_FUNCTIONS_USAGE_HISTORY\nWHERE start_time >= DATEADD('day', -30, CURRENT_TIMESTAMP())\nGROUP BY 1, 2, 3;\n\nCREATE RESOURCE MONITOR IF NOT EXISTS CLINICAL_AGENT_RM\n  WITH CREDIT_QUOTA = 50 FREQUENCY = MONTHLY START_TIMESTAMP = IMMEDIATELY\n  TRIGGERS ON 80 PERCENT DO NOTIFY\n           ON 100 PERCENT DO SUSPEND;\n\nCREATE WAREHOUSE IF NOT EXISTS CLINICAL_AGENT_WH\n  WAREHOUSE_SIZE = 'XSMALL' AUTO_SUSPEND = 60 AUTO_RESUME = TRUE;"
+    }
+  ],
+  "images": [
+    [
+      "day66_v1_cheat_sheet.png",
+      "Sheet 1: Cheat Sheet (3-Tier Model Routing Matrix, Semantic Caching + PHI Isolation Rules, Token/USD Budget & Chargeback Controls, Snowflake Cortex Cost SQL Reference, Verified Scorecard)"
+    ],
+    [
+      "day66_v2_infographic.png",
+      "Sheet 2: Visual Infographic (Verified Charts: Cost by Difficulty Tier, Tier Routing Distribution, Semantic Cache Outcomes, Latency p50/p95, Department Budget Utilization & Chargeback)"
+    ],
+    [
+      "day66_v3_worksheet.png",
+      "Sheet 3: Hands-On Code Worksheet (60-90 Min Checklist, Router + PHI-Safe Semantic Cache + Budget Governor Snippets, CLI Verification)"
+    ],
+    [
+      "day66_v4_quiz.png",
+      "Sheet 4: Practice Quiz & Answer Key (7 Practical Questions with Lesson-Box Evidence)"
+    ]
+  ],
+  "pdf": "day66_lesson.pdf",
+  "audio": "day66_podcast.mp3",
+  "podcast": [
+    "Welcome to Day 66 of your 95 day Data Science and Gen AI learning plan. Yesterday, on Day 65, you secured the clinical discharge assistant with role based access control, break glass access, and a tamper evident audit trail. Today we look at the bill. Every question an agent answers costs tokens, and those tokens add up fast.",
+    "Imagine a discharge assistant that sends every question to the most powerful frontier model. Many questions are simple. What are the visiting hours? How do I schedule a follow up? Where is the diet sheet? Paying frontier prices for these repeats is like sending every letter by overnight courier. Several departments may share the assistant, and nobody notices the waste until the monthly invoice arrives.",
+    "The first fix is model routing. We use three tiers. A small, fast model handles simple lookups and templated instructions. A medium model handles summaries, medication reconciliation, and care transition extraction. A frontier model handles complex reasoning, such as drug interactions across several conditions. The router combines keyword rules with a feature score based on length and clinical terms.",
+    "Routing must never trade away safety. If a question mentions red flag symptoms, such as chest pain, stroke signs, or suicidal thoughts, a clinical safety override sends it straight to the frontier model. Budget pressure cannot downgrade it, and neither can text asking for the cheapest model.",
+    "Sometimes the router is unsure. That is where the confidence cascade helps. The chosen model returns a confidence signal. If confidence is below the threshold, the question moves up one tier. Easy questions stay cheap, and ambiguous questions get more capable help.",
+    "The second fix is semantic caching. Staff and patients ask the same questions in different words. A semantic cache compares a new question with earlier ones using text similarity. If the similarity is high enough, the stored answer is reused, with no new model call. Entries expire after a time limit and can be invalidated when instructions change.",
+    "In healthcare, caching has a privacy rule. Two patients can ask almost identical questions, but their answers contain different patient information. So every cache entry lives in a scope made of the department and the patient. A lookup only searches its own scope. Patient specific answers are never served across patients or departments.",
+    "The third fix is budget governance. Each department gets a daily budget in dollars and tokens. At eighty percent, a soft alert tells the team to look. At one hundred percent, a hard cap applies. Non critical questions are not crashed. They get a cached answer or a templated fallback. Red flag questions are never degraded. A chargeback report shows each department its share of the spend.",
+    "Here are the verified results from the lesson box, using one hundred twenty four simulated questions and no real patient data. The naive agent, always using the frontier model without caching, cost about eighty one cents. The governed agent cost about thirty eight cents, a cost reduction of fifty three point four seven percent. Cost per thousand queries fell from about six dollars and fifty five cents to about three dollars and five cents.",
+    "Quality held up. The governed agent kept ninety eight point two two percent of the frontier baseline quality. All twelve red flag questions were handled by the frontier tier, so red flag recall was one hundred percent. The semantic cache answered twenty nine point eight four percent of questions, with zero false positive hits and zero privacy leaks across patients. It blocked one hundred thirty three similar candidates from other scopes.",
+    "Median latency dropped from about one thousand seven hundred milliseconds to about three hundred eighty milliseconds. The ninety fifth percentile stayed about the same, because complex and red flag questions still use the frontier model. The naive agent pushed Oncology and the emergency department past their hard caps. The governed agent stayed within every cap, and the emergency department triggered one soft alert. The cost and quality release gate passed, and all ninety pytest checks passed.",
+    "The lesson is that cost control is a design choice. Route by difficulty, escalate when unsure, cache safely, and give every team a budget with clear alerts.",
+    "Tomorrow, on Day 67, we cover Production Agent Monitoring, Drift Detection, Feedback Loops, and Online Evaluation. Great work today, and see you on Day 67."
+  ],
+  "zip": "day66_all_materials.zip",
+  "md": "lesson.md"
+}
