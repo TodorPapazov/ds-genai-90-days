@@ -1350,6 +1350,35 @@
         "Healthcare AI",
         "pytest"
       ]
+    },
+    {
+      "day": 67,
+      "folder": "day67",
+      "title": "Production agent monitoring, drift detection, feedback loops, and online evaluation for the clinical discharge assistant",
+      "tags": [
+        "Agent Monitoring",
+        "Observability",
+        "Latency p95",
+        "Tool-Call Errors",
+        "Groundedness",
+        "Refusal Rate",
+        "Drift Detection",
+        "PSI",
+        "KS Test",
+        "Embedding Centroid Shift",
+        "Quality Drift",
+        "Feedback Loops",
+        "Clinician Corrections",
+        "Online Evaluation",
+        "Shadow Evaluation",
+        "LLM-as-Judge",
+        "Canary Comparison",
+        "Alert Thresholds",
+        "Monitoring Gate",
+        "Snowflake Event Tables",
+        "Healthcare AI",
+        "pytest"
+      ]
     }
   ]
 }

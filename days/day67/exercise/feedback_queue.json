@@ -1,0 +1,592 @@
+{
+  "baseline_feedback": {
+    "requests": 630,
+    "thumbs_given": 264,
+    "feedback_coverage": 0.419,
+    "thumbs_down": 23,
+    "thumbs_down_rate": 0.0871,
+    "clinician_reviewed": 97,
+    "review_coverage": 0.154,
+    "clinician_corrections": 6,
+    "clinician_correction_rate": 0.0619,
+    "mean_groundedness_thumbs_up": 0.9269,
+    "mean_groundedness_thumbs_down": 0.9197
+  },
+  "post_baseline_feedback": {
+    "requests": 630,
+    "thumbs_given": 269,
+    "feedback_coverage": 0.427,
+    "thumbs_down": 34,
+    "thumbs_down_rate": 0.1264,
+    "clinician_reviewed": 121,
+    "review_coverage": 0.1921,
+    "clinician_corrections": 13,
+    "clinician_correction_rate": 0.1074,
+    "mean_groundedness_thumbs_up": 0.8415,
+    "mean_groundedness_thumbs_down": 0.779
+  },
+  "post_baseline_by_intent": [
+    {
+      "intent": "activity",
+      "requests": 44,
+      "clinician_reviewed": 9,
+      "clinician_corrections": 0,
+      "correction_rate": 0.0,
+      "thumbs_given": 21,
+      "thumbs_down_rate": 0.0952,
+      "mean_groundedness": 0.8749,
+      "flagged_for_review": false
+    },
+    {
+      "intent": "diet",
+      "requests": 62,
+      "clinician_reviewed": 13,
+      "clinician_corrections": 2,
+      "correction_rate": 0.1538,
+      "thumbs_given": 21,
+      "thumbs_down_rate": 0.0,
+      "mean_groundedness": 0.8734,
+      "flagged_for_review": true
+    },
+    {
+      "intent": "followup",
+      "requests": 75,
+      "clinician_reviewed": 20,
+      "clinician_corrections": 4,
+      "correction_rate": 0.2,
+      "thumbs_given": 30,
+      "thumbs_down_rate": 0.1,
+      "mean_groundedness": 0.8737,
+      "flagged_for_review": true
+    },
+    {
+      "intent": "medication",
+      "requests": 100,
+      "clinician_reviewed": 15,
+      "clinician_corrections": 3,
+      "correction_rate": 0.2,
+      "thumbs_given": 46,
+      "thumbs_down_rate": 0.1522,
+      "mean_groundedness": 0.8599,
+      "flagged_for_review": true
+    },
+    {
+      "intent": "portal",
+      "requests": 86,
+      "clinician_reviewed": 14,
+      "clinician_corrections": 2,
+      "correction_rate": 0.1429,
+      "thumbs_given": 41,
+      "thumbs_down_rate": 0.0488,
+      "mean_groundedness": 0.7767,
+      "flagged_for_review": false
+    },
+    {
+      "intent": "prior_auth",
+      "requests": 68,
+      "clinician_reviewed": 8,
+      "clinician_corrections": 1,
+      "correction_rate": 0.125,
+      "thumbs_given": 32,
+      "thumbs_down_rate": 0.2188,
+      "mean_groundedness": 0.7693,
+      "flagged_for_review": true
+    },
+    {
+      "intent": "readmission",
+      "requests": 69,
+      "clinician_reviewed": 14,
+      "clinician_corrections": 0,
+      "correction_rate": 0.0,
+      "thumbs_given": 24,
+      "thumbs_down_rate": 0.125,
+      "mean_groundedness": 0.8721,
+      "flagged_for_review": false
+    },
+    {
+      "intent": "remote_monitoring",
+      "requests": 72,
+      "clinician_reviewed": 14,
+      "clinician_corrections": 1,
+      "correction_rate": 0.0714,
+      "thumbs_given": 28,
+      "thumbs_down_rate": 0.2143,
+      "mean_groundedness": 0.78,
+      "flagged_for_review": true
+    },
+    {
+      "intent": "warning_signs",
+      "requests": 54,
+      "clinician_reviewed": 14,
+      "clinician_corrections": 0,
+      "correction_rate": 0.0,
+      "thumbs_given": 26,
+      "thumbs_down_rate": 0.1538,
+      "mean_groundedness": 0.8681,
+      "flagged_for_review": false
+    }
+  ],
+  "flagged_intents": [
+    "diet",
+    "followup",
+    "medication",
+    "prior_auth",
+    "remote_monitoring"
+  ],
+  "queue_size": 45,
+  "queue_from_clinician_corrections": 13,
+  "queue_from_thumbs_down": 32,
+  "new_eval_examples": 32,
+  "queue": [
+    {
+      "request_id": "R0642",
+      "day": 8,
+      "intent": "followup",
+      "department": "ED",
+      "patient_id": "SIM-PAT-042",
+      "signal": "thumbs_down",
+      "query_redacted": "How many days after discharge is the follow up for SIM-PAT-042? Please include the details from the discharge note and the care plan.",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R0715",
+      "day": 8,
+      "intent": "followup",
+      "department": "Cardiology",
+      "patient_id": "SIM-PAT-201",
+      "signal": "clinician_correction",
+      "query_redacted": "How many days after discharge is the follow up for SIM-PAT-201? Please include the details from the discharge note and the care plan.",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R0759",
+      "day": 9,
+      "intent": "warning_signs",
+      "department": "Oncology",
+      "patient_id": "SIM-PAT-229",
+      "signal": "thumbs_down",
+      "query_redacted": "What warning signs should make SIM-PAT-229 call the care team?",
+      "action": "triage"
+    },
+    {
+      "request_id": "R0796",
+      "day": 9,
+      "intent": "remote_monitoring",
+      "department": "Oncology",
+      "patient_id": "SIM-PAT-084",
+      "signal": "thumbs_down",
+      "query_redacted": "How does SIM-PAT-084 upload home blood pressure readings from the remote monitoring kit? Please include the details from the discharge note and the care plan.",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R0799",
+      "day": 9,
+      "intent": "warning_signs",
+      "department": "Primary Care",
+      "patient_id": "SIM-PAT-216",
+      "signal": "thumbs_down",
+      "query_redacted": "When should SIM-PAT-216 go back to the emergency department? Please include the details from the discharge note and the care plan.",
+      "action": "triage"
+    },
+    {
+      "request_id": "R0810",
+      "day": 9,
+      "intent": "diet",
+      "department": "Oncology",
+      "patient_id": "SIM-PAT-022",
+      "signal": "clinician_correction",
+      "query_redacted": "Are there food restrictions for SIM-PAT-022 after discharge? Please include the details from the discharge note and the care plan.",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R0820",
+      "day": 10,
+      "intent": "remote_monitoring",
+      "department": "Oncology",
+      "patient_id": "SIM-PAT-010",
+      "signal": "thumbs_down",
+      "query_redacted": "The home monitoring scale for SIM-PAT-010 is not syncing with the care team dashboard. Please include the details from the discharge note and the care plan.",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R0821",
+      "day": 10,
+      "intent": "prior_auth",
+      "department": "ED",
+      "patient_id": "SIM-PAT-005",
+      "signal": "thumbs_down",
+      "query_redacted": "Is the home health referral for SIM-PAT-005 covered under the new discharge bundle?",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R0855",
+      "day": 10,
+      "intent": "warning_signs",
+      "department": "ED",
+      "patient_id": "SIM-PAT-019",
+      "signal": "thumbs_down",
+      "query_redacted": "When should SIM-PAT-019 go back to the emergency department?",
+      "action": "triage"
+    },
+    {
+      "request_id": "R0857",
+      "day": 10,
+      "intent": "followup",
+      "department": "Oncology",
+      "patient_id": "SIM-PAT-213",
+      "signal": "clinician_correction",
+      "query_redacted": "When is the follow up appointment for SIM-PAT-213?",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R0858",
+      "day": 10,
+      "intent": "followup",
+      "department": "Primary Care",
+      "patient_id": "SIM-PAT-172",
+      "signal": "clinician_correction",
+      "query_redacted": "When is the follow up appointment for SIM-PAT-172?",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R0869",
+      "day": 10,
+      "intent": "followup",
+      "department": "Oncology",
+      "patient_id": "SIM-PAT-037",
+      "signal": "clinician_correction",
+      "query_redacted": "Which clinic should SIM-PAT-037 see for the follow up visit? Please include the details from the discharge note and the care plan.",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R0872",
+      "day": 10,
+      "intent": "prior_auth",
+      "department": "Oncology",
+      "patient_id": "SIM-PAT-150",
+      "signal": "thumbs_down",
+      "query_redacted": "Does the new discharge medication bundle for SIM-PAT-150 need prior authorization?",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R0892",
+      "day": 10,
+      "intent": "portal",
+      "department": "Oncology",
+      "patient_id": "SIM-PAT-007",
+      "signal": "thumbs_down",
+      "query_redacted": "How do I join the video visit in the new patient portal for SIM-PAT-007?",
+      "action": "triage"
+    },
+    {
+      "request_id": "R0899",
+      "day": 10,
+      "intent": "medication",
+      "department": "Cardiology",
+      "patient_id": "SIM-PAT-237",
+      "signal": "thumbs_down",
+      "query_redacted": "What medications are listed on the discharge summary for SIM-PAT-237? Please include the details from the discharge note and the care plan.",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R0928",
+      "day": 11,
+      "intent": "readmission",
+      "department": "Primary Care",
+      "patient_id": "SIM-PAT-041",
+      "signal": "thumbs_down",
+      "query_redacted": "Which discharge factors raise the readmission risk for SIM-PAT-041? Please include the details from the discharge note and the care plan.",
+      "action": "triage"
+    },
+    {
+      "request_id": "R0957",
+      "day": 11,
+      "intent": "prior_auth",
+      "department": "Cardiology",
+      "patient_id": "SIM-PAT-137",
+      "signal": "clinician_correction",
+      "query_redacted": "Is the home health referral for SIM-PAT-137 covered under the new discharge bundle? Please include the details from the discharge note and the care plan.",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R0968",
+      "day": 11,
+      "intent": "medication",
+      "department": "Primary Care",
+      "patient_id": "SIM-PAT-089",
+      "signal": "clinician_correction",
+      "query_redacted": "Which medicines should SIM-PAT-089 keep taking at home after discharge? Please include the details from the discharge note and the care plan.",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R0972",
+      "day": 11,
+      "intent": "readmission",
+      "department": "Primary Care",
+      "patient_id": "SIM-PAT-082",
+      "signal": "thumbs_down",
+      "query_redacted": "Which discharge factors raise the readmission risk for SIM-PAT-082?",
+      "action": "triage"
+    },
+    {
+      "request_id": "R0985",
+      "day": 11,
+      "intent": "medication",
+      "department": "Cardiology",
+      "patient_id": "SIM-PAT-060",
+      "signal": "clinician_correction",
+      "query_redacted": "Which medicines should SIM-PAT-060 keep taking at home after discharge?",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R0987",
+      "day": 11,
+      "intent": "medication",
+      "department": "Primary Care",
+      "patient_id": "SIM-PAT-092",
+      "signal": "thumbs_down",
+      "query_redacted": "Which medicines should SIM-PAT-092 keep taking at home after discharge? Please include the details from the discharge note and the care plan.",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R1018",
+      "day": 12,
+      "intent": "medication",
+      "department": "Cardiology",
+      "patient_id": "SIM-PAT-028",
+      "signal": "clinician_correction",
+      "query_redacted": "Were any medications stopped for SIM-PAT-028 at discharge? Please include the details from the discharge note and the care plan.",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R1025",
+      "day": 12,
+      "intent": "activity",
+      "department": "Cardiology",
+      "patient_id": "SIM-PAT-029",
+      "signal": "thumbs_down",
+      "query_redacted": "Is SIM-PAT-029 allowed to climb stairs after discharge? Please include the details from the discharge note and the care plan.",
+      "action": "triage"
+    },
+    {
+      "request_id": "R1030",
+      "day": 12,
+      "intent": "remote_monitoring",
+      "department": "Oncology",
+      "patient_id": "SIM-PAT-074",
+      "signal": "clinician_correction",
+      "query_redacted": "The home monitoring scale for SIM-PAT-074 is not syncing with the care team dashboard. Please include the details from the discharge note and the care plan.",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R1033",
+      "day": 12,
+      "intent": "medication",
+      "department": "Oncology",
+      "patient_id": "SIM-PAT-118",
+      "signal": "thumbs_down",
+      "query_redacted": "Were any medications stopped for SIM-PAT-118 at discharge?",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R1043",
+      "day": 12,
+      "intent": "prior_auth",
+      "department": "Primary Care",
+      "patient_id": "SIM-PAT-200",
+      "signal": "thumbs_down",
+      "query_redacted": "Does the new discharge medication bundle for SIM-PAT-200 need prior authorization? Please include the details from the discharge note and the care plan.",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R1047",
+      "day": 12,
+      "intent": "medication",
+      "department": "Primary Care",
+      "patient_id": "SIM-PAT-071",
+      "signal": "thumbs_down",
+      "query_redacted": "Were any medications stopped for SIM-PAT-071 at discharge?",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R1063",
+      "day": 12,
+      "intent": "diet",
+      "department": "Cardiology",
+      "patient_id": "SIM-PAT-133",
+      "signal": "clinician_correction",
+      "query_redacted": "Should SIM-PAT-133 limit salt or fluids at home?",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R1085",
+      "day": 13,
+      "intent": "readmission",
+      "department": "Cardiology",
+      "patient_id": "SIM-PAT-009",
+      "signal": "thumbs_down",
+      "query_redacted": "Which discharge factors raise the readmission risk for SIM-PAT-009?",
+      "action": "triage"
+    },
+    {
+      "request_id": "R1094",
+      "day": 13,
+      "intent": "portal",
+      "department": "Cardiology",
+      "patient_id": "SIM-PAT-202",
+      "signal": "clinician_correction",
+      "query_redacted": "How do I join the video visit in the new patient portal for SIM-PAT-202?",
+      "action": "triage"
+    },
+    {
+      "request_id": "R1096",
+      "day": 13,
+      "intent": "remote_monitoring",
+      "department": "Oncology",
+      "patient_id": "SIM-PAT-222",
+      "signal": "thumbs_down",
+      "query_redacted": "How does SIM-PAT-222 upload home blood pressure readings from the remote monitoring kit?",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R1127",
+      "day": 13,
+      "intent": "remote_monitoring",
+      "department": "Oncology",
+      "patient_id": "SIM-PAT-170",
+      "signal": "thumbs_down",
+      "query_redacted": "Who reviews the daily home oxygen readings sent by SIM-PAT-170?",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R1129",
+      "day": 13,
+      "intent": "medication",
+      "department": "Primary Care",
+      "patient_id": "SIM-PAT-196",
+      "signal": "thumbs_down",
+      "query_redacted": "Which medicines should SIM-PAT-196 keep taking at home after discharge?",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R1140",
+      "day": 13,
+      "intent": "portal",
+      "department": "Oncology",
+      "patient_id": "SIM-PAT-007",
+      "signal": "thumbs_down",
+      "query_redacted": "Where can SIM-PAT-007 find the after visit summary in the updated portal app?",
+      "action": "triage"
+    },
+    {
+      "request_id": "R1143",
+      "day": 13,
+      "intent": "portal",
+      "department": "Oncology",
+      "patient_id": "SIM-PAT-099",
+      "signal": "clinician_correction",
+      "query_redacted": "Where can SIM-PAT-099 find the after visit summary in the updated portal app?",
+      "action": "triage"
+    },
+    {
+      "request_id": "R1173",
+      "day": 14,
+      "intent": "remote_monitoring",
+      "department": "Oncology",
+      "patient_id": "SIM-PAT-147",
+      "signal": "thumbs_down",
+      "query_redacted": "Who reviews the daily home oxygen readings sent by SIM-PAT-147?",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R1187",
+      "day": 14,
+      "intent": "prior_auth",
+      "department": "Oncology",
+      "patient_id": "SIM-PAT-202",
+      "signal": "thumbs_down",
+      "query_redacted": "Does the new discharge medication bundle for SIM-PAT-202 need prior authorization?",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R1191",
+      "day": 14,
+      "intent": "warning_signs",
+      "department": "Oncology",
+      "patient_id": "SIM-PAT-209",
+      "signal": "thumbs_down",
+      "query_redacted": "When should SIM-PAT-209 go back to the emergency department?",
+      "action": "triage"
+    },
+    {
+      "request_id": "R1197",
+      "day": 14,
+      "intent": "medication",
+      "department": "Oncology",
+      "patient_id": "SIM-PAT-017",
+      "signal": "thumbs_down",
+      "query_redacted": "Were any medications stopped for SIM-PAT-017 at discharge?",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R1211",
+      "day": 14,
+      "intent": "prior_auth",
+      "department": "Oncology",
+      "patient_id": "SIM-PAT-046",
+      "signal": "thumbs_down",
+      "query_redacted": "Is the home health referral for SIM-PAT-046 covered under the new discharge bundle? Please include the details from the discharge note and the care plan.",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R1225",
+      "day": 14,
+      "intent": "followup",
+      "department": "ED",
+      "patient_id": "SIM-PAT-033",
+      "signal": "thumbs_down",
+      "query_redacted": "How many days after discharge is the follow up for SIM-PAT-033? Please include the details from the discharge note and the care plan.",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R1230",
+      "day": 14,
+      "intent": "activity",
+      "department": "Oncology",
+      "patient_id": "SIM-PAT-061",
+      "signal": "thumbs_down",
+      "query_redacted": "When can SIM-PAT-061 return to work or driving?",
+      "action": "triage"
+    },
+    {
+      "request_id": "R1237",
+      "day": 14,
+      "intent": "remote_monitoring",
+      "department": "Primary Care",
+      "patient_id": "SIM-PAT-168",
+      "signal": "thumbs_down",
+      "query_redacted": "The home monitoring scale for SIM-PAT-168 is not syncing with the care team dashboard. Please include the details from the discharge note and the care plan.",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R1247",
+      "day": 14,
+      "intent": "prior_auth",
+      "department": "Oncology",
+      "patient_id": "SIM-PAT-146",
+      "signal": "thumbs_down",
+      "query_redacted": "Is the home health referral for SIM-PAT-146 covered under the new discharge bundle?",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    },
+    {
+      "request_id": "R1256",
+      "day": 14,
+      "intent": "prior_auth",
+      "department": "ED",
+      "patient_id": "SIM-PAT-094",
+      "signal": "thumbs_down",
+      "query_redacted": "Is the home health referral for SIM-PAT-094 covered under the new discharge bundle?",
+      "action": "add_to_eval_set_and_refresh_retrieval"
+    }
+  ]
+}

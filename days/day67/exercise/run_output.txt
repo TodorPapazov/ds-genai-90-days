@@ -1,0 +1,83 @@
+Day 67: Production Agent Monitoring, Drift Detection, Feedback Loops, and Online Evaluation
+Deterministic simulated run (seed 67); 1260 simulated requests over 14 days; zero real PHI.
+By department: {'Cardiology': 295, 'ED': 264, 'Oncology': 428, 'Primary Care': 273}
+By intent: {'activity': 129, 'diet': 158, 'followup': 202, 'medication': 244, 'portal': 86, 'prior_auth': 68, 'readmission': 158, 'remote_monitoring': 72, 'warning_signs': 143}
+Served variants: {'canary': 56, 'stable': 1204}; judge sampled 273; shadow evaluated 366; thumbs given 533; clinician reviewed 218
+
+Baseline window (days 1-7) vs post-baseline window (days 8-14):
+  latency_p50_ms: baseline 1041.8 | days 8-14 1207.8
+  latency_p95_ms: baseline 1724.9 | days 8-14 2650.9
+  tool_error_rate: baseline 0.0158 | days 8-14 0.0567
+  mean_groundedness: baseline 0.9277 | days 8-14 0.8357
+  refusal_rate: baseline 0.0302 | days 8-14 0.073
+  cost_per_request_usd: baseline 0.001827 | days 8-14 0.001829
+  thumbs_down_rate: baseline 0.0871 | days 8-14 0.1264
+  clinician_correction_rate: baseline 0.0619 | days 8-14 0.1074
+Alert thresholds: {'baseline_latency_p95_ms': 1724.9, 'latency_p95_alert_ms': 2242.4, 'baseline_cost_per_request_usd': 0.001827, 'cost_per_request_alert_usd': 0.002284, 'tool_error_rate_max': 0.05, 'groundedness_min': 0.85, 'refusal_rate_max': 0.08, 'thumbs_down_rate_max': 0.18, 'clinician_correction_rate_max': 0.15}
+
+Daily monitoring (day: p95 ms, tool err, groundedness, refusal, thumbs down, clinician corr, alerts, input drift, output drift):
+  day  1: p95  1885.2, tool err 0.0226, ground 0.9281, refusal 0.0111, down 0.0909, corr 0.0000, alerts [-], input drift False, output drift False
+  day  2: p95  1534.9, tool err 0.0056, ground 0.9281, refusal 0.0222, down 0.1111, corr 0.0000, alerts [-], input drift False, output drift False
+  day  3: p95  1702.3, tool err 0.0167, ground 0.9231, refusal 0.0111, down 0.0732, corr 0.0625, alerts [-], input drift False, output drift False
+  day  4: p95  1671.0, tool err 0.0056, ground 0.9321, refusal 0.0667, down 0.0476, corr 0.1000, alerts [-], input drift False, output drift False
+  day  5: p95  1570.0, tool err 0.0116, ground 0.9293, refusal 0.0111, down 0.0682, corr 0.0714, alerts [-], input drift False, output drift False
+  day  6: p95  1855.8, tool err 0.0226, ground 0.9308, refusal 0.0444, down 0.0938, corr 0.1429, alerts [-], input drift False, output drift False
+  day  7: p95  1950.4, tool err 0.0251, ground 0.9221, refusal 0.0444, down 0.1389, corr 0.0833, alerts [-], input drift False, output drift False
+  day  8: p95  1814.1, tool err 0.0110, ground 0.9059, refusal 0.0222, down 0.0286, corr 0.0667, alerts [-], input drift True, output drift True
+  day  9: p95  2442.8, tool err 0.0389, ground 0.9136, refusal 0.0111, down 0.0857, corr 0.0714, alerts [latency_p95], input drift True, output drift True
+  day 10: p95  1867.8, tool err 0.0162, ground 0.7967, refusal 0.1222, down 0.1628, corr 0.1875, alerts [groundedness,refusal_rate,clinician_correction_rate], input drift True, output drift True
+  day 11: p95  2594.7, tool err 0.0652, ground 0.7922, refusal 0.0778, down 0.1290, corr 0.1579, alerts [latency_p95,tool_error_rate,groundedness,clinician_correction_rate], input drift True, output drift True
+  day 12: p95  2773.1, tool err 0.0791, ground 0.8134, refusal 0.0778, down 0.0952, corr 0.1364, alerts [latency_p95,tool_error_rate,groundedness], input drift True, output drift True
+  day 13: p95  2631.5, tool err 0.0879, ground 0.8201, refusal 0.0889, down 0.1136, corr 0.1053, alerts [latency_p95,tool_error_rate,groundedness,refusal_rate], input drift True, output drift True
+  day 14: p95  2773.3, tool err 0.1000, ground 0.8078, refusal 0.1111, down 0.2564, corr 0.0000, alerts [latency_p95,tool_error_rate,groundedness,refusal_rate,thumbs_down_rate], input drift True, output drift True
+
+Centroid shift calibration: {'baseline_daily_mean': 0.0123, 'baseline_daily_std': 0.0029, 'threshold': 0.0209}
+Drift (day: PSI length, PSI intent, PSI department, KS length p, centroid shift, PSI groundedness, KS groundedness p):
+  day  1: 0.0443, 0.0170, 0.0119, 5.41e-01, 0.0064, 0.0834, 5.87e-01
+  day  2: 0.0536, 0.0843, 0.0379, 4.52e-01, 0.0116, 0.0630, 9.60e-01
+  day  3: 0.0102, 0.0650, 0.0261, 9.96e-01, 0.0141, 0.0932, 4.11e-01
+  day  4: 0.0307, 0.0497, 0.0107, 1.00e+00, 0.0151, 0.1657, 1.30e-01
+  day  5: 0.0177, 0.0372, 0.0831, 1.00e+00, 0.0110, 0.0454, 9.10e-01
+  day  6: 0.0265, 0.0345, 0.0127, 9.88e-01, 0.0153, 0.1968, 2.70e-01
+  day  7: 0.0542, 0.0867, 0.0085, 3.92e-01, 0.0127, 0.0854, 2.02e-01
+  day  8: 0.5269, 3.0858, 0.2497, 2.38e-28, 0.2806, 0.4953, 3.55e-08
+  day  9: 0.4384, 1.9515, 0.2818, 4.07e-23, 0.2473, 0.5343, 7.00e-05
+  day 10: 0.9414, 2.9007, 0.3080, 5.07e-26, 0.2315, 8.2811, 1.05e-79
+  day 11: 0.5653, 2.7989, 0.1358, 2.38e-28, 0.2802, 7.6367, 3.98e-76
+  day 12: 0.6013, 2.6639, 0.1355, 4.48e-33, 0.2849, 4.6533, 1.07e-51
+  day 13: 1.1716, 2.8596, 0.2780, 1.76e-30, 0.3059, 3.5237, 2.37e-39
+  day 14: 0.4903, 3.2565, 0.2780, 3.26e-21, 0.1933, 3.7416, 1.06e-44
+Detection: {'first_input_drift_day': 8, 'first_output_drift_day': 8, 'first_groundedness_alert_day': 10, 'first_tool_error_alert_day': 11, 'first_latency_alert_day': 9, 'first_refusal_alert_day': 10, 'baseline_days_with_alerts': [], 'injected_events': {'input_drift_day': 8, 'quality_drift_day': 10, 'tool_degradation_day': 11}}
+
+Feedback baseline: {'requests': 630, 'thumbs_given': 264, 'feedback_coverage': 0.419, 'thumbs_down': 23, 'thumbs_down_rate': 0.0871, 'clinician_reviewed': 97, 'review_coverage': 0.154, 'clinician_corrections': 6, 'clinician_correction_rate': 0.0619, 'mean_groundedness_thumbs_up': 0.9269, 'mean_groundedness_thumbs_down': 0.9197}
+Feedback days 8-14: {'requests': 630, 'thumbs_given': 269, 'feedback_coverage': 0.427, 'thumbs_down': 34, 'thumbs_down_rate': 0.1264, 'clinician_reviewed': 121, 'review_coverage': 0.1921, 'clinician_corrections': 13, 'clinician_correction_rate': 0.1074, 'mean_groundedness_thumbs_up': 0.8415, 'mean_groundedness_thumbs_down': 0.779}
+Flagged intents: ['diet', 'followup', 'medication', 'prior_auth', 'remote_monitoring']; queue 45 (clinician corrections 13, thumbs down 32); new eval examples 32
+  activity: reviewed 9, corrections 0 (0.0), thumbs down 0.0952, grounded 0.8749, flagged False
+  diet: reviewed 13, corrections 2 (0.1538), thumbs down 0.0, grounded 0.8734, flagged True
+  followup: reviewed 20, corrections 4 (0.2), thumbs down 0.1, grounded 0.8737, flagged True
+  medication: reviewed 15, corrections 3 (0.2), thumbs down 0.1522, grounded 0.8599, flagged True
+  portal: reviewed 14, corrections 2 (0.1429), thumbs down 0.0488, grounded 0.7767, flagged False
+  prior_auth: reviewed 8, corrections 1 (0.125), thumbs down 0.2188, grounded 0.7693, flagged True
+  readmission: reviewed 14, corrections 0 (0.0), thumbs down 0.125, grounded 0.8721, flagged False
+  remote_monitoring: reviewed 14, corrections 1 (0.0714), thumbs down 0.2143, grounded 0.78, flagged True
+  warning_signs: reviewed 14, corrections 0 (0.0), thumbs down 0.1538, grounded 0.8681, flagged False
+
+Shadow eval days 1-9: pairs 242, served 0.9244, candidate 0.941, gain 0.0166, p 2.68e-10, keep_current
+Shadow eval days 10-14: pairs 108, served 0.7891, candidate 0.9274, gain 0.1383, p 9.59e-47, promote_candidate_to_canary
+Sampled mock judge: 273 answers (0.2167), correlation with truth 0.9347, MAE 0.0237, trusted True, first drop day 10
+Canary days [12, 14]: canary 56 (0.2074) vs stable 214; groundedness 0.9143 vs 0.7874 (gain 0.1269, Welch p 7.70e-31)
+  tool err 0.0932 vs 0.0879; p95 2801.6 vs 2730.9 ms; refusal 0.0357 vs 0.1075; cost/request $0.001937 vs $0.001802
+  checks {'groundedness_gain_significant': True, 'tool_error_rate_not_worse': True, 'latency_p95_within_tolerance': True, 'refusal_rate_not_worse': True}; decision promote_canary
+
+Monitoring log PHI hits: 0
+  gate check input_drift_detected_on_day_8: PASS
+  gate check quality_drift_detected_on_day_10: PASS
+  gate check tool_error_alert_after_degradation: PASS
+  gate check no_baseline_false_alerts: PASS
+  gate check feedback_loop_flagged_intents: PASS
+  gate check judge_trusted: PASS
+  gate check shadow_recommends_candidate_after_drift: PASS
+  gate check canary_decision_made: PASS
+  gate check monitoring_log_phi_zero: PASS
+Monitoring & Online Eval Gate: PASS
+No Snowflake connection on the lesson box; Snowsight SQL in snowflake_monitoring_reference.md is reference only and was not run.

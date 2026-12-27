@@ -1,0 +1,15 @@
+day,requests,latency_p50_ms,latency_p95_ms,tool_error_rate,mean_groundedness,refusal_rate,cost_per_request_usd,total_cost_usd,thumbs_given,thumbs_down_rate,clinician_reviewed,clinician_correction_rate,input_drift_flag,output_drift_flag,alerts
+1,90,1038.0,1885.2,0.0226,0.9281,0.0111,0.001829,0.16464,33,0.0909,10,0.0,False,False,
+2,90,1025.5,1534.9,0.0056,0.9281,0.0222,0.001818,0.163589,36,0.1111,21,0.0,False,False,
+3,90,1094.9,1702.3,0.0167,0.9231,0.0111,0.001821,0.163881,41,0.0732,16,0.0625,False,False,
+4,90,1052.6,1671.0,0.0056,0.9321,0.0667,0.001825,0.16424,42,0.0476,10,0.1,False,False,
+5,90,1015.4,1570.0,0.0116,0.9293,0.0111,0.001786,0.160759,44,0.0682,14,0.0714,False,False,
+6,90,1078.5,1855.8,0.0226,0.9308,0.0444,0.001802,0.162222,32,0.0938,14,0.1429,False,False,
+7,90,1020.7,1950.4,0.0251,0.9221,0.0444,0.001905,0.171405,36,0.1389,12,0.0833,False,False,
+8,90,1161.9,1814.1,0.011,0.9059,0.0222,0.001837,0.165298,35,0.0286,15,0.0667,True,True,
+9,90,1197.9,2442.8,0.0389,0.9136,0.0111,0.001837,0.1653,35,0.0857,14,0.0714,True,True,latency_p95
+10,90,1180.5,1867.8,0.0162,0.7967,0.1222,0.001822,0.164013,43,0.1628,16,0.1875,True,True,groundedness;refusal_rate;clinician_correction_rate
+11,90,1264.4,2594.7,0.0652,0.7922,0.0778,0.00182,0.163805,31,0.129,19,0.1579,True,True,latency_p95;tool_error_rate;groundedness;clinician_correction_rate
+12,90,1273.6,2773.1,0.0791,0.8134,0.0778,0.001825,0.164228,42,0.0952,22,0.1364,True,True,latency_p95;tool_error_rate;groundedness
+13,90,1243.7,2631.5,0.0879,0.8201,0.0889,0.001811,0.162964,44,0.1136,19,0.1053,True,True,latency_p95;tool_error_rate;groundedness;refusal_rate
+14,90,1224.1,2773.3,0.1,0.8078,0.1111,0.001854,0.166882,39,0.2564,16,0.0,True,True,latency_p95;tool_error_rate;groundedness;refusal_rate;thumbs_down_rate

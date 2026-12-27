@@ -1,0 +1,119 @@
+{
+  "day": 67,
+  "title": "Production agent monitoring, drift detection, feedback loops, and online evaluation: daily monitoring metrics (latency p50/p95, tool-call error rate, groundedness, refusal rate, cost per request, thumbs down, clinician corrections) with baseline-relative and absolute alert thresholds, input and embedding drift (PSI, KS test, embedding centroid shift), output/quality drift, feedback loops turning thumbs and clinician corrections into flagged intents and eval examples, online evaluation with shadow eval, sampled mock LLM-as-judge, and canary comparison, Monitoring & Online Eval Gate, pytest, Snowflake event tables and Cortex observability reference",
+  "concept": "Yesterday (Day 66) you added cost governance to the simulated clinical discharge assistant. A deployed agent can still get worse over time: users ask new kinds of questions, a retrieval index goes stale, or a tool starts failing. Today you build production monitoring for the simulated clinical discharge assistant: <b>daily monitoring metrics</b> (latency p50/p95, tool-call error rate, groundedness, refusal rate, cost per request, thumbs-down and clinician correction rates) with alert thresholds; <b>drift detection</b> with PSI, the two-sample KS test, and embedding centroid shift against baseline days 1-7; <b>output/quality drift</b>; <b>feedback loops</b> from thumbs and clinician corrections; and <b>online evaluation</b> with shadow eval, a sampled mock LLM-as-judge, and canary comparison. <b>Lesson-box run (deterministic simulation, seed 67, 1260 simulated requests over 14 days, simulated data only):</b> input drift injected on day 8 was detected on <b>day 8</b> (intent PSI 3.0858, centroid shift 0.2806 vs threshold 0.0209); the groundedness alert fired on <b>day 10</b> when the stale index started; the tool error alert fired on <b>day 11</b>; baseline days with alerts <b>0</b>; groundedness baseline <b>0.9277</b> vs days 8-14 <b>0.8357</b>; feedback loop flagged <b>5</b> intents, queued <b>45</b> items, <b>32</b> new eval examples; shadow eval days 10-14 gain <b>0.1383</b>; sampled judge correlation <b>0.9347</b>; canary groundedness <b>0.9143</b> vs stable <b>0.7874</b>, decision <b>promote_canary</b>; monitoring gate <b>PASS</b>; <b>62 pytest checks passed</b>.",
+  "stats": [
+    [
+      "Execution",
+      "Local lesson box: deterministic simulated production traffic (seed 67) for the clinical discharge assistant; Snowflake monitoring SQL is reference only and was not run against a live account"
+    ],
+    [
+      "Workload",
+      "1260 requests over 14 days (90 per day); Cardiology 295, Oncology 428, Primary Care 273, ED 264; served stable 1204, canary 56; judge sampled 273; shadow evaluated 366; thumbs given 533; clinician reviewed 218; injected events: input drift day 8, stale index day 10, tool degradation day 11, canary day 12"
+    ],
+    [
+      "Baseline days 1-7",
+      "Latency p50 1041.8 ms, p95 1724.9 ms; tool error rate 1.58%; mean groundedness 0.9277; refusal rate 3.02%; cost per request $0.001827; thumbs-down rate 8.71%; clinician correction rate 6.19%"
+    ],
+    [
+      "Days 8-14",
+      "Latency p50 1207.8 ms, p95 2650.9 ms; tool error rate 5.67%; mean groundedness 0.8357; refusal rate 7.30%; cost per request $0.001829; thumbs-down rate 12.64%; clinician correction rate 10.74%"
+    ],
+    [
+      "Detection",
+      "Input drift detected day 8; output drift flag day 8; groundedness alert day 10; tool error alert day 11; latency p95 alert day 9 (one noisy day) then days 11-14; baseline days with alerts 0"
+    ],
+    [
+      "Drift on day 8",
+      "PSI query length 0.5269, PSI intent 3.0858, PSI department 0.2497, KS query length p 2.38e-28, centroid shift 0.2806 (threshold 0.0209); day 10 groundedness PSI 8.2811"
+    ],
+    [
+      "Feedback loop",
+      "Flagged intents: diet, followup, medication, prior_auth, remote_monitoring; queue 45 (13 clinician corrections, 32 thumbs down); 32 new eval examples; portal intent weak but not flagged (sparse feedback)"
+    ],
+    [
+      "Online evaluation",
+      "Shadow days 1-9 gain 0.0166 (keep current); shadow days 10-14 gain 0.1383 (promote candidate to canary); sampled judge 273 answers, correlation 0.9347, MAE 0.0237; canary 56 vs stable 214, groundedness 0.9143 vs 0.7874, gain 0.1269, Welch p 7.70e-31, decision promote_canary"
+    ],
+    [
+      "Monitoring & Online Eval Gate",
+      "PASS: input drift day 8, quality drift day 10, tool error alert after degradation, no baseline false alerts, feedback flagged intents, judge trusted, shadow recommends candidate, canary decision made, monitoring log PHI hits 0"
+    ],
+    [
+      "Tests",
+      "62 pytest checks passed"
+    ]
+  ],
+  "steps": [
+    "Read exercise/simulated_production.py: 14 days of traffic, injected drift events, embeddings, redaction.",
+    "Read exercise/monitoring.py: daily metrics, baseline-relative and absolute alert thresholds.",
+    "Read exercise/drift.py: PSI for numeric and categorical features, KS test, centroid shift, threshold calibration.",
+    "Read exercise/feedback.py and exercise/online_eval.py: feedback queue, shadow eval, sampled judge, canary comparison.",
+    "Run `python3 run_day67_pipeline.py` and inspect production_log.csv, daily_metrics.csv, drift_report.csv, feedback_queue.json, online_eval.json, monitoring_gate.json, and run_output.txt.",
+    "Run `python3 -m pytest -v` (62 passed).",
+    "Review exercise/snowflake_monitoring_reference.md for event tables, PSI in SQL, vector centroid shift, Cortex sampled judge, and alerts (reference only)."
+  ],
+  "snippets": [
+    {
+      "title": "PSI and embedding centroid shift (drift.py)",
+      "lang": "python",
+      "code": "# PSI = sum((cur - ref) * ln(cur / ref)) over baseline quantile bins or categories\nref = ref / ref.sum(); cur = cur / cur.sum()\npsi = np.sum((cur - ref) * np.log(cur / ref))      # >= 0.25: significant drift\nshift = 1 - cosine(centroid(ref_vectors), centroid(cur_vectors))\nthreshold = max(0.02, baseline_daily_mean + 3 * baseline_daily_std)"
+    },
+    {
+      "title": "Alert thresholds on daily metrics (monitoring.py)",
+      "lang": "python",
+      "code": "if day_row['latency_p95_ms'] > th['latency_p95_alert_ms']:   # 1.30 x baseline p95\n    alerts.append('latency_p95')\nif day_row['tool_error_rate'] > 0.05:\n    alerts.append('tool_error_rate')\nif day_row['mean_groundedness'] < 0.85:\n    alerts.append('groundedness')\nif day_row['refusal_rate'] > 0.08:\n    alerts.append('refusal_rate')"
+    },
+    {
+      "title": "Canary decision rules (online_eval.py)",
+      "lang": "python",
+      "code": "checks = {'groundedness_gain_significant': gain > 0 and welch_p < 0.05,\n          'tool_error_rate_not_worse': c_err <= s_err + 0.02,\n          'latency_p95_within_tolerance': c_p95 <= s_p95 * 1.20,\n          'refusal_rate_not_worse': c_ref <= s_ref + 0.03}\ndecision = 'promote_canary' if all(checks.values()) else 'extend_canary'  # or rollback"
+    },
+    {
+      "title": "Run the pipeline and tests",
+      "lang": "bash",
+      "code": "python3 run_day67_pipeline.py     # monitoring gate PASS, exit 0\npython3 -m pytest -v              # 62 passed"
+    },
+    {
+      "title": "Snowflake monitoring reference (not run against a live account)",
+      "lang": "sql",
+      "code": "SELECT day,\n       APPROX_PERCENTILE(latency_ms, 0.95) AS latency_p95_ms,\n       SUM(tool_errors) / NULLIF(SUM(tool_calls), 0) AS tool_error_rate,\n       AVG(groundedness) AS mean_groundedness\nFROM SIM_AGENT_PRODUCTION_LOG\nGROUP BY day\nORDER BY day;\n\nCREATE WAREHOUSE IF NOT EXISTS CLINICAL_MONITOR_WH\n  WAREHOUSE_SIZE = 'XSMALL' AUTO_SUSPEND = 60 AUTO_RESUME = TRUE;"
+    }
+  ],
+  "images": [
+    [
+      "day67_v1_cheat_sheet.png",
+      "Sheet 1: Cheat Sheet (Monitoring Metrics, Alert Thresholds & Windows, Drift Detection Formulas, Online Evaluation Summary, Snowflake Monitoring SQL Reference, Verified Scorecard)"
+    ],
+    [
+      "day67_v2_infographic.png",
+      "Sheet 2: Visual Infographic (Verified Charts: Groundedness by Day, Latency p95 & Tool Errors, PSI Drift, Embedding Centroid Shift, Feedback by Intent, Shadow & Canary Evaluation)"
+    ],
+    [
+      "day67_v3_worksheet.png",
+      "Sheet 3: Hands-On Code Worksheet (60-90 Min Checklist, Drift + Alert Threshold + Canary Decision Snippets, CLI Verification)"
+    ],
+    [
+      "day67_v4_quiz.png",
+      "Sheet 4: Practice Quiz & Answer Key (7 Practical Questions with Lesson-Box Evidence)"
+    ]
+  ],
+  "pdf": "day67_lesson.pdf",
+  "audio": "day67_podcast.mp3",
+  "podcast": [
+    "Welcome to Day 67 of your 95 day Data Science and Gen AI learning plan. Yesterday, on Day 66, you added cost governance to the clinical discharge assistant, with model routing, a safe semantic cache, and department budgets. Today we ask a different question. Once the agent is live, how do you know it is still working well next week?",
+    "A deployed agent can look great on launch day and slowly get worse. Users start asking new kinds of questions. A retrieval index goes stale. A tool starts failing. A prompt change quietly lowers quality. Production monitoring is how you notice.",
+    "We start with monitoring metrics. Latency, especially the ninety fifth percentile, shows how long the slowest users wait. The tool call error rate shows when lookups fail. Groundedness shows whether answers are supported by the discharge note. The refusal rate shows how often the agent declines. Cost per request shows spend. And feedback metrics, such as thumbs down and clinician corrections, show what users think.",
+    "Next comes drift detection. We compare each production day with a baseline window, here days one to seven. The population stability index, or PSI, compares distributions. Below one tenth is stable, up to a quarter is moderate, and a quarter or more is significant drift. The Kolmogorov Smirnov test compares two distributions and flags drift when the difference is unlikely by chance. Embedding centroid shift turns each query into a vector, averages the vectors into a center point, and measures how far today's center moved from the baseline center.",
+    "We separate input drift from output drift. Input drift means the questions changed. Output drift means the answers or quality scores changed. Input drift can arrive before quality drops, and quality can drop without any input drift, so we watch both.",
+    "Then feedback loops. Thumbs and clinician corrections are sparse, so we group them by topic. Topics with many corrections or many thumbs down are flagged. Those corrections become new evaluation examples and a queue for refreshing retrieval. Monitoring logs stay de-identified.",
+    "Finally, online evaluation. In shadow evaluation, a candidate version answers copies of real requests, but users never see those answers. A sampled judge scores a portion of answers, and we first check that the judge agrees with known scores. In a canary release, a small share of traffic goes to the candidate, and we compare it with the current version before promoting, extending, or rolling back.",
+    "Here are the verified results from the lesson box, using twelve hundred sixty simulated requests over fourteen days and no real patient data. Input drift started on day eight and was detected on day eight. The intent PSI that day was about three point one, far above the significant level, and the embedding centroid shift was about zero point two eight, against a threshold of about zero point zero two.",
+    "The retrieval index went stale on day ten, and the groundedness alert fired on day ten. Mean groundedness fell from about zero point nine three in the baseline to about zero point eight zero on day ten. The lab lookup tool degraded on day eleven, and the tool error alert fired on day eleven. No baseline day raised an alert. One latency alert fired on day nine, before the tool problem, which reminds us that a single noisy day should be confirmed.",
+    "The feedback loop flagged five topics and queued forty five feedback items, producing thirty two new evaluation examples. The sampled judge scored about twenty two percent of answers and agreed closely with the known scores. After the quality drop, shadow evaluation showed the candidate ahead by about zero point one four groundedness. In the canary from day twelve, the candidate scored about zero point nine one versus about zero point seven nine for the current version, with similar tool errors and latency, so the decision was to promote the canary. The monitoring gate passed, and all sixty two pytest checks passed.",
+    "The lesson is that production quality is something you watch, not something you assume. Track the metrics, compare with a baseline, listen to feedback, and test changes online before everyone depends on them.",
+    "Tomorrow, on Day 68, the last agents and evaluation day, we build a Week 10 mini project: an end to end clinical discharge assistant that brings together retrieval, tools, safety, cost governance, monitoring, and evaluation, and prepares you for the healthcare capstone with Streamlit. Great work today, and see you on Day 68."
+  ],
+  "zip": "day67_all_materials.zip",
+  "md": "lesson.md"
+}

@@ -1,0 +1,137 @@
+{
+  "shadow_eval_before_quality_drift": {
+    "window_days": [
+      1,
+      9
+    ],
+    "pairs": 242,
+    "served_mean_groundedness": 0.9244,
+    "shadow_candidate_mean_groundedness": 0.941,
+    "mean_gain": 0.0166,
+    "candidate_better_share": 0.6488,
+    "paired_t_p_value": 2.684804891361168e-10,
+    "recommendation": "keep_current"
+  },
+  "shadow_eval_after_quality_drift": {
+    "window_days": [
+      10,
+      14
+    ],
+    "pairs": 108,
+    "served_mean_groundedness": 0.7891,
+    "shadow_candidate_mean_groundedness": 0.9274,
+    "mean_gain": 0.1383,
+    "candidate_better_share": 1.0,
+    "paired_t_p_value": 9.590444868284396e-47,
+    "recommendation": "promote_candidate_to_canary"
+  },
+  "judge_eval": {
+    "sampled": 273,
+    "sample_share": 0.2167,
+    "judge_truth_correlation": 0.9347,
+    "judge_mae": 0.0237,
+    "judge_trusted": true,
+    "baseline_judge_mean": 0.9272,
+    "first_day_judge_drop_over_0_05": 10,
+    "daily": [
+      {
+        "day": 1,
+        "judged": 17,
+        "judge_mean_groundedness": 0.927
+      },
+      {
+        "day": 2,
+        "judged": 22,
+        "judge_mean_groundedness": 0.9308
+      },
+      {
+        "day": 3,
+        "judged": 19,
+        "judge_mean_groundedness": 0.9176
+      },
+      {
+        "day": 4,
+        "judged": 16,
+        "judge_mean_groundedness": 0.9482
+      },
+      {
+        "day": 5,
+        "judged": 21,
+        "judge_mean_groundedness": 0.9366
+      },
+      {
+        "day": 6,
+        "judged": 26,
+        "judge_mean_groundedness": 0.9151
+      },
+      {
+        "day": 7,
+        "judged": 18,
+        "judge_mean_groundedness": 0.9149
+      },
+      {
+        "day": 8,
+        "judged": 15,
+        "judge_mean_groundedness": 0.9092
+      },
+      {
+        "day": 9,
+        "judged": 19,
+        "judge_mean_groundedness": 0.9263
+      },
+      {
+        "day": 10,
+        "judged": 23,
+        "judge_mean_groundedness": 0.8099
+      },
+      {
+        "day": 11,
+        "judged": 20,
+        "judge_mean_groundedness": 0.774
+      },
+      {
+        "day": 12,
+        "judged": 20,
+        "judge_mean_groundedness": 0.8097
+      },
+      {
+        "day": 13,
+        "judged": 23,
+        "judge_mean_groundedness": 0.8188
+      },
+      {
+        "day": 14,
+        "judged": 14,
+        "judge_mean_groundedness": 0.8162
+      }
+    ]
+  },
+  "canary_comparison": {
+    "window_days": [
+      12,
+      14
+    ],
+    "canary_requests": 56,
+    "stable_requests": 214,
+    "canary_share": 0.2074,
+    "canary_mean_groundedness": 0.9143,
+    "stable_mean_groundedness": 0.7874,
+    "groundedness_gain": 0.1269,
+    "welch_p_value": 7.704360074551131e-31,
+    "canary_tool_error_rate": 0.0932,
+    "stable_tool_error_rate": 0.0879,
+    "canary_latency_p95_ms": 2801.6,
+    "stable_latency_p95_ms": 2730.9,
+    "canary_refusal_rate": 0.0357,
+    "stable_refusal_rate": 0.1075,
+    "canary_cost_per_request_usd": 0.001937,
+    "stable_cost_per_request_usd": 0.001802,
+    "checks": {
+      "groundedness_gain_significant": true,
+      "tool_error_rate_not_worse": true,
+      "latency_p95_within_tolerance": true,
+      "refusal_rate_not_worse": true
+    },
+    "decision": "promote_canary"
+  }
+}
