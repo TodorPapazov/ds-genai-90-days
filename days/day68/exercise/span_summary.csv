@@ -1,0 +1,16 @@
+name,spans,mean_latency_ms
+input_guard,630,4.0
+rbac_role_check,579,4.0
+abac_scope_check,534,4.0
+semantic_cache_lookup,515,35.0
+bm25_retrieval,385,18.0
+model_router,367,1.0
+output_guard,367,4.0
+llm_generate,346,414.75
+tool.get_discharge_summary,249,170.16
+tool.get_readmission_risk,44,106.59
+tool.get_labs,38,45.0
+tool.get_medications,36,82.64
+patient_lookup,20,4.0
+tool_policy,18,4.0
+write_policy,16,4.0

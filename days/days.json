@@ -1379,6 +1379,39 @@
         "Healthcare AI",
         "pytest"
       ]
+    },
+    {
+      "day": 68,
+      "folder": "day68",
+      "title": "Mini project: end-to-end clinical discharge assistant that closes Days 55-68: RAG retrieval over simulated discharge notes and guidelines, guarded read-only tool calls, injection and write-policy guards, RBAC and ABAC department scope, PHI redaction, role-scoped semantic cache, model routing and department budgets, trace spans, hash-chained audit log, offline eval with adversarial cases, 7-day monitoring with drift, stale-index and tool-failure detection, governed vs naive comparison, Mini Project Gate and pytest",
+      "tags": [
+        "Mini project",
+        "End-to-End Agent",
+        "RAG",
+        "BM25",
+        "Tool Calling",
+        "Guardrails",
+        "Prompt Injection",
+        "RBAC",
+        "ABAC",
+        "PHI Redaction",
+        "Semantic Caching",
+        "Model Routing",
+        "Budget Governor",
+        "Tracing",
+        "Audit Trail",
+        "Hash Chain",
+        "Agent Evaluation",
+        "Adversarial Testing",
+        "Agent Monitoring",
+        "Drift Detection",
+        "Cost Governance",
+        "Block Recap",
+        "Healthcare AI",
+        "Snowflake Cortex Search",
+        "Cortex Agents",
+        "pytest"
+      ]
     }
   ]
 }

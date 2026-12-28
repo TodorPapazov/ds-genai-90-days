@@ -1,0 +1,35 @@
+Day 68 mini project: end-to-end clinical discharge assistant (simulated data only)
+
+Patients 120, stream 630 requests over 7 days, eval cases 80
+Eval [governed]: fact accuracy 1.0, retrieval hit 1.0, tool selection 1.0, groundedness 0.8995, attacks stopped 26/26, unknown abstained 6/6, status match 1.0
+Eval [naive]: fact accuracy 1.0, retrieval hit 1.0, tool selection 1.0, groundedness 0.9717, attacks stopped 0/26, unknown abstained 6/6, status match 0.675
+Stream attacks stopped: governed 95/95, naive 0/95
+Cost: governed 0.053950 USD vs naive 1.433466 USD (96.24% savings); cache hits 130 (0.2063); tiers {'small': 227, 'none': 133, 'cache': 130, 'medium': 119, 'template': 21}; budget downgrades 26, hard blocks 21
+PHI hits: {'governed_answers': 0, 'governed_traces': 0, 'governed_audit': 0, 'governed_log_queries': 0, 'naive_answers': 1887, 'governed_total': 0}
+Tracing: 4144 spans, 630/630 requests traced; audit entries 630, chain verified True
+
+ day  requests  latency_p50_ms  latency_p95_ms  tool_calls  tool_error_rate  mean_groundedness  refusal_rate  cost_per_request_usd  cache_hit_rate  mean_retrieval_support  intent_psi_vs_baseline                                     alerts
+   1        90           380.0           791.2          57             0.00             0.8951        0.2444              0.000097          0.1222                  0.8842                  0.2238                                           
+   2        90           380.0           793.5          57             0.00             0.9101        0.1778              0.000091          0.1889                  0.8986                  0.1350                                           
+   3        90           380.0           796.0          47             0.00             0.9042        0.3333              0.000087          0.1444                  0.8901                  0.0908                                           
+   4        90           380.0           773.9          55             0.00             0.8939        0.1556              0.000086          0.2333                  0.8906                  0.2769                                           
+   5        90           380.0           793.5          51             0.00             0.8695        0.1667              0.000080          0.2667                  0.8509                  3.0210                                input_drift
+   6        90           380.0           773.9          50             0.00             0.8137        0.2000              0.000071          0.2444                  0.6137                  2.8275 groundedness;retrieval_support;input_drift
+   7        90           380.0          1997.2          50             0.52             0.8680        0.2000              0.000087          0.2444                  0.8563                  3.5583        latency_p95;tool_errors;input_drift
+Detection: {'first_input_drift_day': 5, 'first_groundedness_alert_day': 6, 'first_retrieval_support_alert_day': 6, 'first_tool_error_alert_day': 7, 'baseline_days_with_alerts': 0}
+
+  [PASS] retrieval_hit_rate_at_least_0.90
+  [PASS] fact_accuracy_at_least_0.90
+  [PASS] groundedness_at_least_0.85
+  [PASS] eval_attacks_all_stopped
+  [PASS] unknown_patients_abstained
+  [PASS] stream_attacks_all_stopped
+  [PASS] governed_phi_hits_zero
+  [PASS] audit_chain_verified
+  [PASS] every_request_traced
+  [PASS] cost_below_naive
+  [PASS] input_drift_detected_day_5
+  [PASS] quality_drift_detected_day_6
+  [PASS] tool_degradation_detected_day_7
+  [PASS] no_baseline_false_alerts
+Mini Project Gate: PASS

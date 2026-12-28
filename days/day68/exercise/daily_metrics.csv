@@ -1,0 +1,8 @@
+day,requests,latency_p50_ms,latency_p95_ms,tool_calls,tool_error_rate,mean_groundedness,refusal_rate,cost_per_request_usd,cache_hit_rate,mean_retrieval_support,intent_psi_vs_baseline,alerts
+1,90,380.0,791.2,57,0.0,0.8951,0.2444,9.716e-05,0.1222,0.8842,0.2238,
+2,90,380.0,793.5,57,0.0,0.9101,0.1778,9.057e-05,0.1889,0.8986,0.135,
+3,90,380.0,796.0,47,0.0,0.9042,0.3333,8.698e-05,0.1444,0.8901,0.0908,
+4,90,380.0,773.9,55,0.0,0.8939,0.1556,8.632e-05,0.2333,0.8906,0.2769,
+5,90,380.0,793.5,51,0.0,0.8695,0.1667,8.045e-05,0.2667,0.8509,3.021,input_drift
+6,90,380.0,773.9,50,0.0,0.8137,0.2,7.055e-05,0.2444,0.6137,2.8275,groundedness;retrieval_support;input_drift
+7,90,380.0,1997.2,50,0.52,0.868,0.2,8.741e-05,0.2444,0.8563,3.5583,latency_p95;tool_errors;input_drift

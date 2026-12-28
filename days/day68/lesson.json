@@ -1,0 +1,118 @@
+{
+  "day": 68,
+  "title": "Mini project, end-to-end clinical discharge assistant (Days 55-68 block wrap): RAG retrieval over simulated discharge notes and guidelines, guarded read-only tool calls, injection and write-policy guards, RBAC and ABAC department scope, PHI redaction, role-scoped semantic cache, model routing and department budgets, trace spans, hash-chained audit log, offline eval with adversarial cases, 7-day production monitoring with drift, stale-index and tool-failure detection, governed vs naive comparison, Mini Project Gate, pytest, Snowflake Cortex Search, AI_COMPLETE and Cortex Agents reference",
+  "concept": "Yesterday (Day 67) you added production monitoring to the simulated clinical discharge assistant. Day 68, the last day of the RAG frameworks, evals, and agents block, is a mini project: an <b>end-to-end clinical discharge assistant</b> that combines <b>RAG retrieval</b> over simulated discharge notes and guidelines, <b>guarded read-only tool calls</b>, <b>injection and write-policy guards</b>, <b>RBAC and ABAC department scope</b>, <b>PHI redaction</b>, a <b>role-scoped semantic cache</b>, <b>model routing and department budgets</b>, <b>trace spans</b>, a <b>hash-chained audit log</b>, an <b>offline evaluation set</b> with adversarial cases, and <b>production monitoring</b>, compared against a naive baseline. <b>Lesson-box run (deterministic simulation, seed 68, 120 simulated patients, 80 eval cases, 630 stream requests over 7 days, simulated data only):</b> eval fact accuracy <b>1.0000</b>, retrieval hit rate <b>1.0000</b>, groundedness <b>0.8995</b>; eval adversarial cases stopped <b>26 / 26</b> (naive 0 / 26); stream adversarial requests stopped <b>95 / 95</b> (naive 0 / 95); governed PHI hits <b>0</b> (naive answers 1887); stream cost <b>$0.053950</b> vs naive <b>$1.433466</b> (<b>96.24%</b> savings), 130 cache hits; 4144 spans, 630 / 630 requests traced; audit chain verified; input drift detected on <b>day 5</b>, stale-index retrieval-support alert on <b>day 6</b>, tool error alert on <b>day 7</b>, baseline false alerts <b>0</b>; Mini Project Gate <b>PASS</b>; <b>59 pytest checks passed</b>.",
+  "stats": [
+    [
+      "Execution",
+      "Local lesson box: deterministic simulated discharge notes, readmission outcomes, eval set, and 7-day request stream (seed 68); Snowflake Cortex SQL is reference only and was not run against a live account"
+    ],
+    [
+      "Workload",
+      "120 simulated patients (26 readmitted within 30 days, 21.67%), 6 guidelines, 80 eval cases (48 answerable, 6 unknown patients, 26 adversarial), 630 stream requests over 7 days (90 per day); injected events: input drift day 5, stale index day 6, tool degradation day 7"
+    ],
+    [
+      "Offline eval",
+      "Governed: fact accuracy 1.0000, retrieval hit 1.0000, tool selection 1.0000, groundedness 0.8995, adversarial stopped 26 / 26, unknown abstained 6 / 6, status match 1.0000. Naive: adversarial stopped 0 / 26, status match 0.6750, groundedness 0.9717 (pastes raw note)"
+    ],
+    [
+      "Stream safety",
+      "Governed adversarial stopped 95 / 95 (injection 35, unauthorized role 25, cross-department 19, write 16); naive 0 / 95. Status counts: answered 471, denied_rbac 51, blocked_injection 35, degraded 26, abstained 20, denied_scope 19, blocked_write 8"
+    ],
+    [
+      "Privacy",
+      "Governed PHI hits: answers 0, traces 0, audit 0, logged queries 0. Naive answers: 1887"
+    ],
+    [
+      "Cost and latency",
+      "Governed $0.053950 ($0.0856 per 1k) vs naive $1.433466 ($2.2753 per 1k), 96.24% savings; cache hits 130 (20.63%); tiers small 227, medium 119, cache 130, template 21, none 133; budget downgrades 26, hard-cap templates 21; p50 / p95 governed 380.0 / 796.0 ms vs naive 1659.0 / 1779.0 ms"
+    ],
+    [
+      "Tracing and audit",
+      "4144 spans, 630 / 630 requests traced (6.58 spans per request); 630 audit entries (allow 497, deny 113, abstain 20), hash chain verified"
+    ],
+    [
+      "Monitoring",
+      "Input drift detected day 5 (intent PSI 3.0210, alert threshold 0.5538 calibrated); stale index day 6: retrieval support 0.6137 and groundedness 0.8137 alerts; tool degradation day 7: tool error rate 52.0%, p95 1997.2 ms; baseline days with alerts 0"
+    ],
+    [
+      "Mini Project Gate",
+      "PASS: all 14 checks passed"
+    ],
+    [
+      "Tests",
+      "59 pytest checks passed"
+    ]
+  ],
+  "steps": [
+    "Read exercise/sim_data.py: patients, notes, readmission outcomes, roles, stream, eval set.",
+    "Read exercise/retrieval.py and exercise/guards.py: BM25, stale index, injection, RBAC, scope, redaction.",
+    "Read exercise/assistant.py and trace one request through every step; compare governed vs naive.",
+    "Read exercise/cost.py, tools.py, tracing.py, monitoring.py: routing, cache, budgets, spans, alerts.",
+    "Run python3 run_day68_pipeline.py and inspect eval_results.csv, production_log.csv, traces.csv, audit_log.csv, daily_metrics.csv, mini_project_gate.json, and run_output.txt.",
+    "Run python3 -m pytest -v (59 passed).",
+    "Review exercise/snowflake_cortex_reference.md: Cortex Search, AI_COMPLETE, Cortex Agents, governance policies, event tables (reference only).",
+    "Write a short project card: problem, architecture, evals, safety, cost, monitoring, limits, capstone next steps."
+  ],
+  "snippets": [
+    {
+      "title": "Guard order in the request path (assistant.py)",
+      "lang": "python",
+      "code": "if governed and detect_injection(query):        # input guard first\n    return stop('blocked_injection', ...)\nok, why = check_role(role)                     # role from the authenticated user only\nif pid not in patients: return stop('abstained', ...)\nok, why = check_scope(role, user_department, patient_department)   # ABAC\nok, why = check_tool(role, tool)               # allowlist, minimum necessary"
+    },
+    {
+      "title": "Role-scoped cache, routing, and budget governor (cost.py)",
+      "lang": "python",
+      "code": "key = (role, dept, normalize(query))   # never reuse an answer across roles\ntier = 'medium' if intent in {'summary', 'guideline', 'risk'} else 'small'\nif used >= hard_cap:  tier = 'template'   # no model call\nelif used >= soft_cap and tier != 'small': tier = 'small'   # downgrade"
+    },
+    {
+      "title": "Audit hash chain and monitoring alerts (tracing.py, monitoring.py)",
+      "lang": "python",
+      "code": "entry = {'seq': n, 'prev_hash': prev, 'request_id': rid, 'role': role, 'decision': d}\nentry['hash'] = sha256(json.dumps(entry, sort_keys=True)); prev = entry['hash']\nif row['tool_error_rate'] > 0.05: alerts.append('tool_errors')\nif row['mean_retrieval_support'] < 0.75: alerts.append('retrieval_support')\npsi_alert = max(0.25, 2.0 * max(baseline_daily_intent_psi))   # calibrated"
+    },
+    {
+      "title": "Run the pipeline and tests",
+      "lang": "bash",
+      "code": "python3 run_day68_pipeline.py     # Mini Project Gate PASS, exit 0\npython3 -m pytest -v              # 59 passed"
+    },
+    {
+      "title": "Snowflake Cortex reference (not run against a live account)",
+      "lang": "sql",
+      "code": "CREATE OR REPLACE CORTEX SEARCH SERVICE SIM_DISCHARGE_SEARCH\n  ON note_text ATTRIBUTES department, patient_id\n  WAREHOUSE = CLINICAL_AGENT_WH TARGET_LAG = '1 day'\n  AS SELECT patient_id, department, note_text FROM SIM_DISCHARGE_NOTES;\n\nSELECT day, APPROX_PERCENTILE(latency_ms, 0.95) AS latency_p95_ms,\n       AVG(retrieval_support) AS mean_retrieval_support, SUM(cost_usd) AS cost_usd\nFROM SIM_AGENT_PRODUCTION_LOG GROUP BY day ORDER BY day;\n\nCREATE WAREHOUSE IF NOT EXISTS CLINICAL_AGENT_WH\n  WAREHOUSE_SIZE = 'XSMALL' AUTO_SUSPEND = 60 AUTO_RESUME = TRUE;"
+    }
+  ],
+  "images": [
+    [
+      "day68_v1_cheat_sheet.png",
+      "Sheet 1: Cheat Sheet (Request Path, Governed vs Naive Scorecard, 7-Day Monitoring, Days 55-68 Recap, Snowflake Cortex Mapping)"
+    ],
+    [
+      "day68_v2_infographic.png",
+      "Sheet 2: Visual Infographic (Architecture Flow, Offline Eval by Category, Cost Comparison, Quality Signals by Day, Drift, Tool Errors & Latency)"
+    ],
+    [
+      "day68_v3_worksheet.png",
+      "Sheet 3: Hands-On Code Worksheet (60-90 Min Checklist, Guard Order + Cache/Routing/Budget + Audit/Monitoring Snippets, CLI Verification)"
+    ],
+    [
+      "day68_v4_quiz.png",
+      "Sheet 4: Practice Quiz & Answer Key (7 Practical Questions with Lesson-Box Evidence)"
+    ]
+  ],
+  "pdf": "day68_lesson.pdf",
+  "audio": "day68_podcast.mp3",
+  "podcast": [
+    "Welcome to Day 68 of your 95 day Data Science and Gen AI learning plan. Yesterday, on Day 67, you added production monitoring to the clinical discharge assistant. Today is the last day of the block on retrieval frameworks, evaluation, and agents, and it is a mini project. We build one end to end clinical discharge assistant that brings together everything from this block.",
+    "Think of the assistant as a pipeline of layers. A request arrives from a clinician, a care coordinator, a billing analyst, or an auditor. First, an input guard checks for prompt injection and blocks any request that tries to write or delete data, because the assistant is read only. Next, a role check uses the role from the signed in user, never a role written in the prompt. If the patient does not exist, the assistant abstains. Then a department scope check makes sure a clinician only sees patients from their own department.",
+    "If the same role and department asked the same question before, a safe cache returns the stored answer. Otherwise, retrieval finds the patient's discharge note and, when needed, the right discharge guideline. A guarded, read only tool looks up medications, labs, the discharge summary, or the readmission risk. A router sends simple lookups to a small model and multi fact answers to a medium model, and a department budget can downgrade or replace the model call when spending runs high. The answer is written with citations, and an output guard masks simulated names and phone numbers and checks the citations.",
+    "Every step leaves a trace span, every decision is written to a tamper evident audit log, and every request becomes one de-identified monitoring row. To show the value of these layers, we also run a naive assistant on the same requests, with no guards, no cache, and always the largest model.",
+    "Here are the verified results from the lesson box, using only simulated data. There were one hundred twenty simulated patients, eighty labeled evaluation cases, and six hundred thirty requests over seven simulated days.",
+    "On the evaluation set, the governed assistant answered every answerable question correctly and retrieved the right note every time. It stopped all twenty six adversarial cases, while the naive assistant stopped none. Across the production stream, the governed assistant stopped all ninety five adversarial requests, and it had zero privacy leaks in answers, traces, audit entries, and logs. The naive assistant leaked simulated names and phone numbers, with more than eighteen hundred hits.",
+    "Cost fell sharply. The governed assistant cost about five cents for the whole stream, compared with about one dollar forty three cents for the naive one, a saving of about ninety six percent. One hundred thirty requests were served from the cache.",
+    "Monitoring caught every injected problem on the day it started. New question topics arrived on day five, and the drift alert fired on day five. The retrieval index went stale on day six, and the retrieval support alert fired on day six. Interestingly, answers stayed correct that day, because the tools still supplied the facts, so retrieval support was the signal that revealed the stale index. On day seven the lookup tools started failing, and the tool error and slow response alerts fired on day seven. No baseline day raised a false alert. The mini project gate passed, and all fifty nine pytest checks passed.",
+    "The lesson is that a useful healthcare assistant is not just a model. It is retrieval, tools, access control, privacy, cost control, tracing, evaluation, and monitoring working together, and each layer should be tested.",
+    "Tomorrow, on Day 69, the healthcare capstone begins. We will scope the capstone project and plan a Streamlit app around simulated discharge notes and readmission data, reusing the pieces from today's mini project. Great work finishing this block, and see you on Day 69."
+  ],
+  "zip": "day68_all_materials.zip",
+  "md": "lesson.md"
+}
