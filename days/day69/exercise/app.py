@@ -1,0 +1,20 @@
+"""Day 69 capstone: multi-page Streamlit skeleton. Run: streamlit run app.py"""
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+import streamlit as st
+
+st.set_page_config(page_title="Discharge Care Capstone", layout="wide")
+
+pages = [
+    st.Page("views/cohort.py", title="Cohort EDA", url_path="cohort", default=True),
+    st.Page("views/risk.py", title="Risk Model", url_path="risk"),
+    st.Page("views/assistant.py", title="Discharge Assistant", url_path="assistant"),
+]
+navigation = st.navigation(pages)
+st.sidebar.caption("Day 69 capstone skeleton. Simulated data only. Educational use, not medical advice.")
+navigation.run()

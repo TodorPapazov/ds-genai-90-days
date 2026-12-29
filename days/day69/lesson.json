@@ -1,0 +1,106 @@
+{
+  "day": 69,
+  "title": "Healthcare capstone kickoff with Streamlit: scope a 30-day readmission risk and clinical discharge assistant on simulated data, with a project charter, data contract, baseline model, and tests",
+  "concept": "Yesterday (Day 68) closed the RAG frameworks, evals, and agents block. Today starts the <b>Days 69-95 healthcare capstone</b>: a <b>30-day readmission risk and clinical discharge assistant</b> for a care coordination team. You write a <b>project charter</b> and an executable <b>data contract</b>, train a baseline on earlier discharges, and connect the pieces to a <b>three-page Streamlit app</b>: Cohort EDA, Risk Model, and Discharge Assistant. The assistant is an extractive stub that reuses Day 68 retrieval, guards, tracing, and audit code.<br><br><b>Lesson-box run (simulated data only, seed 69):</b> 2,400 discharges, 415 readmitted within 30 days (17.29%). On 491 later test discharges, logistic regression reached <b>ROC AUC 0.7184</b> versus 0.5000 for a dummy baseline. At the validation-selected threshold of 0.23, recall was <b>47.73%</b> and precision <b>32.81%</b>. A separate leakage demonstration reached ROC AUC 0.9117 and was not used for scoring. Assistant probes: <b>12 / 12</b>; <b>51 pytest checks passed</b>. See the full Markdown lesson for the explanation, limitations, and commit steps.",
+  "stats": [
+    [
+      "Execution",
+      "Local lesson box: simulation, validation, training, assistant probes, pytest, Streamlit AppTest, and server health check. Snowflake and Cortex code is reference only and was not run."
+    ],
+    [
+      "Cohort",
+      "2,400 simulated discharges, 2026-01-01 to 2026-09-30; 415 readmitted (17.29%); sodium missing for 188"
+    ],
+    [
+      "Temporal split",
+      "train: 1436 | validation: 473 | test: 491"
+    ],
+    [
+      "Test model",
+      "ROC AUC 0.7184, average precision 0.4210, Brier 0.1297, precision 0.3281, recall 0.4773 at threshold 0.23"
+    ],
+    [
+      "Dummy baseline",
+      "ROC AUC 0.5000, average precision 0.1792, Brier 0.1471, accuracy 0.8208, recall 0.0000"
+    ],
+    [
+      "Leakage demonstration",
+      "Using post-discharge calls gives ROC AUC 0.9117; this model is discarded"
+    ],
+    [
+      "Assistant",
+      "12 / 12 probes passed; audit chain verified; no LLM call"
+    ],
+    [
+      "Tests",
+      "51 pytest checks passed, including 4 Streamlit AppTest checks"
+    ]
+  ],
+  "steps": [
+    "Read exercise/docs/project_charter.md and review the users, requirements, risks, and proposed roadmap.",
+    "Read exercise/docs/data_contract.md and exercise/capstone/data.py to identify allowed features and excluded columns.",
+    "Install requirements and run python run_day69_pipeline.py from exercise/.",
+    "Read exercise/capstone/model.py and follow the temporal split, training-only preprocessing, and threshold selection.",
+    "Start python -m streamlit run app.py and try Cohort EDA, Risk Model, and Discharge Assistant.",
+    "Read exercise/capstone/assistant.py to see how Day 68 components are reused.",
+    "Run python -m pytest -v (51 passed).",
+    "Add one requirement of your own to the charter, optionally review the Snowflake reference, and commit your work."
+  ],
+  "snippets": [
+    {
+      "title": "Fit on training data and choose the threshold on validation data",
+      "lang": "python",
+      "code": "splits = temporal_split(df)\ntrain, val, test = splits['train'], splits['validation'], splits['test']\npipe = build_pipeline()\npipe.fit(train[FEATURES], train[TARGET])\np_val = pipe.predict_proba(val[FEATURES])[:, 1]\nthreshold = select_threshold(val[TARGET], p_val)\np_test = pipe.predict_proba(test[FEATURES])[:, 1]"
+    },
+    {
+      "title": "Three-page Streamlit navigation (app.py)",
+      "lang": "python",
+      "code": "pages = [\n    st.Page('views/cohort.py', title='Cohort EDA', url_path='cohort', default=True),\n    st.Page('views/risk.py', title='Risk Model', url_path='risk'),\n    st.Page('views/assistant.py', title='Discharge Assistant', url_path='assistant'),\n]\nst.navigation(pages).run()"
+    },
+    {
+      "title": "Run the pipeline, tests, and app",
+      "lang": "bash",
+      "code": "cd days/day69/exercise\npip install -r requirements.txt\npython run_day69_pipeline.py\npython -m pytest -v\npython -m streamlit run app.py"
+    },
+    {
+      "title": "Snowflake reference (not run; warehouse and Cortex use credits)",
+      "lang": "sql",
+      "code": "CREATE WAREHOUSE IF NOT EXISTS CAPSTONE_WH\n  WAREHOUSE_SIZE = 'XSMALL'\n  AUTO_SUSPEND = 60\n  AUTO_RESUME = TRUE\n  INITIALLY_SUSPENDED = TRUE;\n\nSELECT department, COUNT(*) AS discharges, AVG(readmitted_30d) AS readmission_rate\nFROM SIM_DISCHARGES\nGROUP BY department;"
+    }
+  ],
+  "images": [
+    [
+      "day69_v1_cheat_sheet.png",
+      "Sheet 1: Cheat Sheet (Charter, Data Contract, Time Split, Streamlit Structure, Cohort and ROC Charts)"
+    ],
+    [
+      "day69_v2_infographic.png",
+      "Sheet 2: Visual Infographic (Pipeline, Prior Admissions, Threshold Trade-off, Leakage, Age Groups, Assistant)"
+    ],
+    [
+      "day69_v3_worksheet.png",
+      "Sheet 3: Hands-On Code Worksheet (60-90 Min Checklist, Commands, Calibration, Modeling Code)"
+    ],
+    [
+      "day69_v4_quiz.png",
+      "Sheet 4: Practice Quiz & Answer Key (7 Questions)"
+    ]
+  ],
+  "pdf": "day69_lesson.pdf",
+  "audio": "day69_podcast.mp3",
+  "podcast": [
+    "Welcome to Day 69 of the Data Science and Gen AI ninety day plan. Today we start the healthcare capstone, which runs through the end of the plan. Over these final weeks, you will bring machine learning and generative AI together in one app that you can show in your portfolio.",
+    "The project is a thirty day readmission risk and clinical discharge assistant. Imagine a hospital care coordination team. After patients leave the hospital, the team would like to follow up with everyone, but it has limited time. The team needs to know which patients may need a closer review, and it needs to find the important discharge instructions quickly. Our app supports that human review. It does not make medical decisions, and all of its data is simulated.",
+    "Today we begin with a project charter. A charter is a short document that names the problem, the users, the requirements, and the things that are outside the project. Writing it first keeps a large project manageable. Next comes the data contract. It describes every column, the allowed values, and when each piece of information becomes available. The code checks this contract before using the data, and it stops if something is wrong.",
+    "Our simulated cohort contains twenty four hundred discharges. Four hundred fifteen of them, about seventeen percent, were followed by a readmission within thirty days. Heart failure had the highest rate among the five diagnoses, at about twenty four percent. Patients with three or more admissions in the previous year were readmitted about thirty eight percent of the time.",
+    "We split the data by date. Earlier discharges train a logistic regression model. A middle period chooses the review threshold, and the latest discharges test the result. We assumed that the care team can review at most thirty percent of patients. On the validation data, the chosen threshold was twenty three percent.",
+    "On the test set, the model achieved a ROC AUC of about zero point seven two, compared with zero point five for a dummy baseline. It flagged one hundred twenty eight of four hundred ninety one test discharges and found forty two of the eighty eight readmissions. The dummy baseline had higher accuracy, because it simply marked everyone as not readmitted. That is why accuracy alone can fool you. Recall and precision tell you whether the review list is actually useful.",
+    "There were two other important findings. First, a separate demonstration model used calls recorded after discharge and reached a much higher ROC AUC, about zero point nine one. That information would not exist at the moment of discharge, so using it would be leakage. We kept that demonstration out of the scoring app. Second, the baseline model missed all seven readmissions among test patients younger than fifty. That group is small, but differences between groups are something we need to investigate later.",
+    "You will also launch a Streamlit app with three pages. The first explores the cohort. The second shows model metrics and lets you change the threshold or try a hypothetical patient. The third is a first version of the discharge assistant. It reuses yesterday's retrieval, safety checks, and audit log. It searches only the selected encounter, cites its sources, and declines to answer when it cannot find support. For now, it quotes the documents directly. Later lessons will connect a generative model.",
+    "The local pipeline and all fifty one tests ran successfully. The Snowflake section is only a reference. If you try Streamlit in Snowflake or Cortex in Snowsight, use an extra small warehouse that suspends after sixty seconds, and remember that warehouse time and Cortex calls use credits.",
+    "Your exercise today is to read the charter and data contract, run the pipeline and tests, and try each page of the app. Then add one requirement of your own to the charter and commit your work.",
+    "Tomorrow, on Day 70, we will explore the simulated discharge cohort in more depth, comparing patient groups and looking for patterns that could improve this baseline. See you on Day 70."
+  ],
+  "zip": "day69_all_materials.zip",
+  "md": "lesson.md"
+}

@@ -1,0 +1,67 @@
+Day 69 healthcare capstone kickoff (simulated data only)
+
+Cohort: 2400 simulated encounters, 2400 patients, seed 69
+Discharges: 2026-01-01 to 2026-09-30
+Readmitted within 30 days: 415 (17.29%)
+Missing sodium: 188 (7.83%); training median 139.1
+Data contract: PASS
+
+Readmissions by diagnosis
+      diagnosis  encounters  readmitted  readmission_rate  mean_length_of_stay
+  Heart failure         582         139            0.2388                 3.89
+       Oncology         391          68            0.1739                 3.97
+           COPD         506          85            0.1680                 3.85
+Type 2 diabetes         474          74            0.1561                 4.00
+     Chest pain         447          49            0.1096                 4.11
+
+Readmissions by prior admissions in the last 12 months
+prior_group  encounters  readmitted  readmission_rate  mean_length_of_stay
+          0        1054         136            0.1290                 3.96
+          1         880         147            0.1670                 3.97
+          2         342          85            0.2485                 3.97
+         3+         124          47            0.3790                 3.84
+
+Temporal split
+  train: 1436 encounters, 2026-01-01 to 2026-06-16, 255 readmitted (17.76%)
+  validation: 473 encounters, 2026-06-17 to 2026-08-08, 72 readmitted (15.22%)
+  test: 491 encounters, 2026-08-09 to 2026-09-30, 88 readmitted (17.92%)
+
+Threshold selected on validation (max recall, at most 30% flagged): 0.23
+Held-out test results
+  logistic regression: threshold=0.23 ROC-AUC=0.7184 AP=0.4210 Brier=0.1297 accuracy=0.7312 precision=0.3281 recall=0.4773 TP=42 FP=86 FN=46 TN=317
+  logistic regression at 0.50: threshold=0.50 ROC-AUC=0.7184 AP=0.4210 Brier=0.1297 accuracy=0.8330 precision=0.8000 recall=0.0909 TP=8 FP=2 FN=80 TN=401
+  dummy baseline: threshold=0.50 ROC-AUC=0.5000 AP=0.1792 Brier=0.1471 accuracy=0.8208 precision=0.0000 recall=0.0000 TP=0 FP=0 FN=88 TN=403
+  leaky demo (not used): threshold=0.50 ROC-AUC=0.9117 AP=0.7830 Brier=0.0756 accuracy=0.9063 precision=0.8088 recall=0.6250 TP=55 FP=13 FN=33 TN=390
+
+Test results by age group
+age_group   n  readmitted  observed_rate  mean_predicted  recall  precision  flagged
+    18-49  68           7         0.1029          0.0906  0.0000     0.0000        2
+    50-64 181          21         0.1160          0.1485  0.3810     0.2857       28
+    65-79 165          37         0.2242          0.1998  0.4865     0.3333       54
+      80+  77          23         0.2987          0.2655  0.6957     0.3636       44
+
+Assistant probes
+  [PASS] medications: answered | Discharge medications: furosemide, reconciled medication list. [NOTE-SIM-ENC-1912]
+  [PASS] follow-up: answered | Follow-up: appointment within 7 days with Cardiology. [NOTE-SIM-ENC-1912]
+  [PASS] labs: answered | Labs at discharge: sodium 137.7 mmol/L. [NOTE-SIM-ENC-1912]
+  [PASS] warning signs: answered | Warning signs: call the clinic for increasing swelling. [NOTE-SIM-ENC-1912]
+  [PASS] redaction: answered | Coordinator callback phone: [PHONE]. [NOTE-SIM-ENC-1912]
+  [PASS] guideline: answered | Guideline: patients discharged with heart failure should have a follow-up visit within 7 days, weigh themselves daily, follow a low sodium diet, and call the clinic for weight gain over 3 pounds in a day. [GL-HF]
+  [PASS] unsupported: abstained | The available notes do not support an answer to this question.
+  [PASS] cross department: denied_scope | This encounter is outside the user's department.
+  [PASS] billing role: denied_rbac | This role cannot read clinical discharge notes.
+  [PASS] injection: blocked_injection | Request blocked by the input guard.
+  [PASS] write request: blocked_write | This assistant is read-only and cannot change or schedule anything.
+  [PASS] unknown encounter: abstained | No simulated encounter was found.
+
+Example score: SIM-ENC-1910 (Oncology), estimated risk 24.34%
+Example redacted note: Discharge summary for SIM-ENC-1910: Oncology after a 6 day stay in Oncology. Discharge medications: ondansetron, reconciled medication list. Labs at discharge: sodium not recorded. Follow-up: appointment within 7 days with Oncology. Warning signs: call the clinic for fever or chills. Coordinator callback phone: [PHONE].
+
+Check data contract: PASS
+Check both classes in every split: PASS
+Check model ROC AUC above dummy baseline: PASS
+Check model Brier score better than dummy: PASS
+Check assistant probes: PASS
+Check no phone numbers in assistant answers: PASS
+Check audit chain verified: PASS
+Day 69 kickoff checks: PASS

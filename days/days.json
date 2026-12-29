@@ -1412,6 +1412,29 @@
         "Cortex Agents",
         "pytest"
       ]
+    },
+    {
+      "day": 69,
+      "folder": "day69",
+      "title": "Healthcare capstone kickoff with Streamlit: scope a 30-day readmission risk and clinical discharge assistant on simulated data, with a project charter, data contract, baseline model, and tests",
+      "tags": [
+        "Capstone",
+        "Streamlit",
+        "Healthcare AI",
+        "Readmission",
+        "Data contract",
+        "Project charter",
+        "Logistic regression",
+        "Data leakage",
+        "Temporal split",
+        "RAG",
+        "BM25",
+        "Streamlit AppTest",
+        "pytest",
+        "Snowflake Cortex",
+        "Streamlit in Snowflake",
+        "Clinical notes"
+      ]
     }
   ]
 }
