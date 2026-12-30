@@ -1,0 +1,124 @@
+Day 70 healthcare capstone: deeper exploratory analysis (simulated data only)
+Validated cohort: 2400 discharges, seed 69
+Training: 1436 discharges, 2026-01-01 to 2026-06-16
+Training readmissions: 255 (17.76%)
+Missing sodium: 113; training median 139.1
+
+Training readmissions by sodium_group
+sodium_group  discharges  readmitted readmission_rate ci_low ci_high difference_pp  sodium_missing  small_group
+        <135         152          31            20.4%  14.8%   27.5%          +2.6               0        False
+   135-136.9         218          40            18.3%  13.8%   24.0%          +0.6               0        False
+   137-140.9         527          75            14.2%  11.5%   17.5%          -3.5               0        False
+   141-142.9         246          44            17.9%  13.6%   23.2%          +0.1               0        False
+        143+         180          47            26.1%  20.2%   33.0%          +8.4               0        False
+     Missing         113          18            15.9%  10.3%   23.8%          -1.8             113        False
+
+Training readmissions by age_group
+age_group  discharges  readmitted readmission_rate ci_low ci_high difference_pp  sodium_missing  small_group
+    18-49         177          20            11.3%   7.4%   16.8%          -6.5              11        False
+    50-64         492          74            15.0%  12.2%   18.5%          -2.7              37        False
+    65-79         549          98            17.9%  14.9%   21.3%          +0.1              44        False
+      80+         218          63            28.9%  23.3%   35.2%         +11.1              21        False
+
+Training readmissions by prior_group
+prior_group  discharges  readmitted readmission_rate ci_low ci_high difference_pp  sodium_missing  small_group
+          0         629          84            13.4%  10.9%   16.2%          -4.4              50        False
+          1         536          95            17.7%  14.7%   21.2%          -0.0              34        False
+          2         192          48            25.0%  19.4%   31.6%          +7.2              24        False
+         3+          79          28            35.4%  25.8%   46.4%         +17.7               5        False
+
+Training readmissions by diagnosis
+      diagnosis  discharges  readmitted readmission_rate ci_low ci_high difference_pp  sodium_missing  small_group
+           COPD         298          46            15.4%  11.8%   20.0%          -2.3              24        False
+     Chest pain         270          33            12.2%   8.8%   16.7%          -5.5              23        False
+  Heart failure         346          87            25.1%  20.9%   30.0%          +7.4              26        False
+       Oncology         224          42            18.8%  14.2%   24.4%          +1.0              11        False
+Type 2 diabetes         298          47            15.8%  12.1%   20.3%          -2.0              29        False
+
+Training summary: diagnosis_by_prior
+      diagnosis prior_group  discharges  readmitted readmission_rate ci_low ci_high difference_pp  sodium_missing  small_group
+           COPD           0         143          18            12.6%   8.1%   19.0%          -5.2              11        False
+           COPD           1         106          16            15.1%   9.5%   23.1%          -2.7               6        False
+           COPD           2          35           7            20.0%  10.0%   35.9%          +2.2               7        False
+           COPD          3+          14           5            35.7%  16.3%   61.2%         +18.0               0         True
+     Chest pain           0         119           5             4.2%   1.8%    9.5%         -13.6              12        False
+     Chest pain           1          99          17            17.2%  11.0%   25.8%          -0.6               7        False
+     Chest pain           2          36           7            19.4%   9.8%   35.0%          +1.7               4        False
+     Chest pain          3+          16           4            25.0%  10.2%   49.5%          +7.2               0         True
+  Heart failure           0         148          31            20.9%  15.2%   28.2%          +3.2               8        False
+  Heart failure           1         129          31            24.0%  17.5%   32.1%          +6.3              10        False
+  Heart failure           2          46          16            34.8%  22.7%   49.2%         +17.0               6        False
+  Heart failure          3+          23           9            39.1%  22.2%   59.2%         +21.4               2         True
+       Oncology           0          92          12            13.0%   7.6%   21.4%          -4.7               5        False
+       Oncology           1          81          14            17.3%  10.6%   26.9%          -0.5               0        False
+       Oncology           2          42          14            33.3%  21.0%   48.4%         +15.6               4        False
+       Oncology          3+           9           2            22.2%   6.3%   54.7%          +4.5               2         True
+Type 2 diabetes           0         127          18            14.2%   9.2%   21.3%          -3.6              14        False
+Type 2 diabetes           1         121          17            14.0%   9.0%   21.4%          -3.7              11        False
+Type 2 diabetes           2          33           4            12.1%   4.8%   27.3%          -5.6               3        False
+Type 2 diabetes          3+          17           8            47.1%  26.2%   69.0%         +29.3               1         True
+
+Training summary: age_by_living
+age_group        living_group  discharges  readmitted readmission_rate ci_low ci_high difference_pp  sodium_missing  small_group
+    18-49 Does not live alone         127          17            13.4%   8.5%   20.4%          -4.4               9        False
+    18-49         Lives alone          50           3             6.0%   2.1%   16.2%         -11.8               2        False
+    50-64 Does not live alone         348          45            12.9%   9.8%   16.9%          -4.8              28        False
+    50-64         Lives alone         144          29            20.1%  14.4%   27.4%          +2.4               9        False
+    65-79 Does not live alone         383          61            15.9%  12.6%   19.9%          -1.8              30        False
+    65-79         Lives alone         166          37            22.3%  16.6%   29.2%          +4.5              14        False
+      80+ Does not live alone         160          39            24.4%  18.4%   31.6%          +6.6              17        False
+      80+         Lives alone          58          24            41.4%  29.6%   54.2%         +23.6               4        False
+
+Training summary: monthly
+  month  discharges  readmitted readmission_rate ci_low ci_high difference_pp  sodium_missing  small_group
+2026-01         273          49            17.9%  13.9%   22.9%          +0.2              28        False
+2026-02         234          46            19.7%  15.1%   25.2%          +1.9              14        False
+2026-03         250          42            16.8%  12.7%   21.9%          -1.0              19        False
+2026-04         259          42            16.2%  12.2%   21.2%          -1.5              19        False
+2026-05         283          52            18.4%  14.3%   23.3%          +0.6              23        False
+2026-06         137          24            17.5%  12.1%   24.7%          -0.2              10        False
+
+Spearman correlations with readmission
+                 feature  spearman_with_readmission  available_rows  missing_rows                     use
+                     age                     0.1340            1436             0   approved or candidate
+          length_of_stay                     0.0612            1436             0   approved or candidate
+    prior_admissions_12m                     0.1342            1436             0   approved or candidate
+       comorbidity_count                     0.1451            1436             0   approved or candidate
+        medication_count                     0.1273            1436             0   approved or candidate
+                  sodium                     0.0332            1323           113   approved or candidate
+             lives_alone                     0.0753            1436             0   approved or candidate
+         sodium_distance                     0.0918            1323           113   approved or candidate
+          sodium_missing                    -0.0140            1436             0   approved or candidate
+post_discharge_calls_30d                     0.5796            1436             0 leakage comparison only
+
+Strongest correlation between numeric features: {'feature_1': 'comorbidity_count', 'feature_2': 'medication_count', 'spearman': 0.4308}
+
+Validation readmissions by sodium group
+sodium_group  discharges  readmitted readmission_rate ci_low ci_high difference_pp  sodium_missing  small_group
+        <135          54          10            18.5%  10.4%   30.8%          +3.3               0        False
+   135-136.9          60           7            11.7%   5.8%   22.2%          -3.6               0        False
+   137-140.9         193          27            14.0%   9.8%   19.6%          -1.2               0        False
+   141-142.9          74          12            16.2%   9.5%   26.2%          +1.0               0        False
+        143+          51          11            21.6%  12.5%   34.6%          +6.3               0        False
+     Missing          41           5            12.2%   5.3%   25.5%          -3.0              41        False
+
+Candidate comparison on validation data (473 discharges)
+  Day 69 baseline: ROC-AUC=0.6954 AP=0.3522 Brier=0.1188 threshold=0.23 flagged=118 TP=36 precision=0.3051 recall=0.5000
+  Add sodium distance: ROC-AUC=0.6967 AP=0.3665 Brier=0.1177 threshold=0.21 flagged=139 TP=41 precision=0.2950 recall=0.5694
+  Add sodium distance and older living alone: ROC-AUC=0.6956 AP=0.3653 Brier=0.1173 threshold=0.21 flagged=137 TP=40 precision=0.2920 recall=0.5556
+
+Paired bootstrap differences versus baseline (300 resamples)
+                                     model            metric  difference  ci_low  ci_high
+                       Add sodium distance           roc_auc      0.0013 -0.0210   0.0252
+                       Add sodium distance average_precision      0.0143 -0.0291   0.0522
+                       Add sodium distance             brier     -0.0011 -0.0042   0.0019
+Add sodium distance and older living alone           roc_auc      0.0002 -0.0232   0.0245
+Add sodium distance and older living alone average_precision      0.0131 -0.0321   0.0593
+Add sodium distance and older living alone             brier     -0.0015 -0.0047   0.0016
+
+The Day 70 analysis did not use test outcomes. The app still uses the Day 69 baseline for scoring.
+Check data contract: PASS
+Check every training group summary preserves totals: PASS
+Check SQL agrees with pandas: PASS
+Check candidate thresholds respect review capacity: PASS
+Day 70 analysis checks: PASS

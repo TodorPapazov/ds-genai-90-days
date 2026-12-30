@@ -1,0 +1,6 @@
+diagnosis,encounters,readmitted,readmission_rate,mean_length_of_stay
+Heart failure,582,139,0.2388,3.89
+Oncology,391,68,0.1739,3.97
+COPD,506,85,0.168,3.85
+Type 2 diabetes,474,74,0.1561,4.0
+Chest pain,447,49,0.1096,4.11

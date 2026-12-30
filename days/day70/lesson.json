@@ -1,0 +1,96 @@
+{
+  "day": 70,
+  "title": "Healthcare capstone exploratory analysis: compare patient groups, missing labs, and nonlinear patterns in simulated discharge data, then test candidate features in Streamlit",
+  "concept": "Today continues the <b>Days 69-95 healthcare capstone</b> started yesterday. Day 69 gave an overview of the whole simulated cohort. Now you analyze the <b>training split</b>, report counts and <b>95% Wilson confidence intervals</b>, cross two patient groups, and turn observed patterns into candidate features. A new Streamlit page, <b>Training Patterns</b>, adds four interactive tabs.<br><br><b>Lesson-box run (simulated data only, seed 69):</b> 1,436 training discharges, 255 readmitted (17.76%). Raw sodium had a correlation near zero with readmission, but low and high sodium both had higher readmission rates than the middle range. On validation data, average precision changed from <b>0.3522</b> to <b>0.3665</b> after adding sodium distance from the training median. All paired bootstrap intervals included zero, so the app keeps the Day 69 baseline. <b>69 pytest checks passed</b>. See the full Markdown lesson for details and commit steps.",
+  "stats": [
+    [
+      "Execution",
+      "Local lesson box: analysis pipeline, local SQLite, candidate training, bootstrap, pytest, Streamlit AppTest, and server health check. Snowflake SQL is reference only and was not run."
+    ],
+    [
+      "Training split",
+      "1,436 simulated discharges; 255 readmitted (17.76%); sodium missing for 113"
+    ],
+    [
+      "Sodium pattern",
+      "Training readmission: 20.4% below 135; 14.2% for 137-140.9; 26.1% for 143+; 15.9% when missing"
+    ],
+    [
+      "Age and living arrangement",
+      "Training patients aged 80+: 24 of 58 (41.4%) living alone were readmitted, versus 39 of 160 (24.4%) not living alone"
+    ],
+    [
+      "Validation average precision",
+      "Day 69 baseline: 0.3522 | Add sodium distance: 0.3665 | Add sodium distance and older living alone: 0.3653"
+    ],
+    [
+      "Decision",
+      "Both candidates had uncertain changes; the app continues to score with the Day 69 baseline. The new analysis did not use test outcomes."
+    ],
+    [
+      "Tests",
+      "69 pytest checks passed: 51 retained from Day 69 and 18 new; 6 in total use Streamlit AppTest"
+    ]
+  ],
+  "steps": [
+    "Read exercise/capstone/deep_eda.py and predict which groups will have higher readmission rates.",
+    "Install requirements and run python run_day70_pipeline.py from exercise/. Check that group counts add up to 1,436.",
+    "Compare the SQL and pandas sodium summaries and explain why missing sodium has its own group.",
+    "Start python -m streamlit run app.py and open Training Patterns. Filter departments, inspect a small group, and cross two dimensions.",
+    "Review the validation comparison and paired bootstrap intervals.",
+    "Run python -m pytest -v (69 passed).",
+    "Add your observations to exercise/docs/day70_findings.md and commit days/day70."
+  ],
+  "snippets": [
+    {
+      "title": "Summarize training groups and create candidate features",
+      "lang": "python",
+      "code": "splits = temporal_split(load_cohort())\ntrain = splits['train']\nmedian = float(train['sodium'].median())\nsummary = summarize(add_groups(train), ['sodium_group'])\n\nd = train.copy()\nd['sodium_distance'] = (d['sodium'] - median).abs()\nd['older_lives_alone'] = ((d['age'] >= 80) &\n                          (d['lives_alone'] == 1)).astype(int)\nresult = compare_candidates(train, splits['validation'])"
+    },
+    {
+      "title": "Optional Snowflake query (not run; uses credits)",
+      "lang": "sql",
+      "code": "-- Use an X-Small warehouse with AUTO_SUSPEND = 60.\nSELECT\n  CASE\n    WHEN sodium IS NULL THEN 'Missing'\n    WHEN sodium < 135 THEN '<135'\n    WHEN sodium < 137 THEN '135-136.9'\n    WHEN sodium < 141 THEN '137-140.9'\n    WHEN sodium < 143 THEN '141-142.9'\n    ELSE '143+'\n  END AS sodium_group,\n  COUNT(*) AS discharges,\n  SUM(readmitted_30d) AS readmitted,\n  1.0 * SUM(readmitted_30d) / COUNT(*) AS readmission_rate\nFROM CAPSTONE_DB.DISCHARGE.SIM_DISCHARGES\nWHERE simulated = 1\n  AND discharge_date BETWEEN '2026-01-01' AND '2026-06-16'\nGROUP BY 1\nORDER BY 1;"
+    },
+    {
+      "title": "Run the pipeline, tests, and app",
+      "lang": "bash",
+      "code": "cd days/day70/exercise\npython -m pip install -r requirements.txt\npython run_day70_pipeline.py\npython -m pytest -v\npython -m streamlit run app.py"
+    }
+  ],
+  "images": [
+    [
+      "day70_v1_cheat_sheet.png",
+      "Sheet 1: Cheat Sheet (Training EDA, Confidence Intervals, Sodium and Age Charts)"
+    ],
+    [
+      "day70_v2_infographic.png",
+      "Sheet 2: Visual Infographic (Analysis Flow, Diagnosis Heatmap, Correlations, Monthly Rates, Bootstrap)"
+    ],
+    [
+      "day70_v3_worksheet.png",
+      "Sheet 3: Hands-On Code Worksheet (60-90 Min Checklist, Commands, Validation Chart, Feature Code)"
+    ],
+    [
+      "day70_v4_quiz.png",
+      "Sheet 4: Practice Quiz & Answer Key (6 Questions)"
+    ]
+  ],
+  "pdf": "day70_lesson.pdf",
+  "audio": "day70_podcast.mp3",
+  "podcast": [
+    "Welcome to Day 70. Yesterday you started the healthcare capstone by building a small Streamlit app that ranks simulated patients for follow-up after they leave the hospital. Today we look more closely at the data behind that baseline model, and we add a new page to the app called Training Patterns.",
+    "The first decision is which data to explore. The Day 69 summary used all twenty four hundred discharges to introduce the project. When you start looking for ideas to improve a model, it is better to explore only the training data. Here that means fourteen hundred and thirty six earlier discharges, of which two hundred and fifty five were readmitted within thirty days. That is about seventeen point eight percent. We use the middle period, the validation set, to check our ideas, and we leave the test set alone for this analysis.",
+    "Always report the count along with a rate. A small group can have a very high rate just because of chance. For example, eight of seventeen training patients with type two diabetes and three or more prior admissions were readmitted. That looks like a striking forty seven percent, but seventeen patients is not much evidence. Today every group gets a Wilson confidence interval. The interval is wider when the group is smaller, and this method still works when a group has zero readmissions.",
+    "Next, compare combinations of groups. Among training patients aged eighty or older, about forty one percent of those who lived alone were readmitted, compared with about twenty four percent of those who did not live alone. That is an association in simulated data. It does not prove that living alone causes readmission.",
+    "The most useful pattern today involves sodium. If you calculate one correlation between the sodium value and readmission, you get a number close to zero. You might conclude that sodium is useless. But when you divide sodium into ranges, both low and high values have higher readmission rates than the middle range. The middle sodium range had a rate of about fourteen percent. Values below one hundred thirty five had about twenty percent, and values of one hundred forty three or more had about twenty six percent.",
+    "So we created a candidate feature: the distance between a patient's sodium and the training median. A sodium four units below the median and a sodium four units above it now get the same value. Missing sodium stays missing at this step, and the existing pipeline fills it in later.",
+    "We also checked the sodium summary in two ways. The same counts came out of pandas and out of a SQL query running in a local SQLite database. If you use Snowflake at work, there is an optional equivalent query in the exercise. It was not run on the lesson computer.",
+    "Then we trained two candidate models and compared them with yesterday's baseline on the validation data. The sodium distance feature slightly improved average precision, and the area under the ROC curve barely changed. A second candidate added an indicator for patients aged eighty or older who live alone, and it did not add a clear benefit. We resampled the validation data three hundred times to estimate the uncertainty. All of those intervals included zero, so neither candidate showed a reliable improvement.",
+    "That is a normal result, and it is worth being able to explain it in an interview. A pattern can be visible in the training data without giving the model much additional information. For now, the app continues to score patients with the original baseline.",
+    "In the hands-on exercise, run the analysis, inspect the new Streamlit page, and try different departments and combinations of groups. Then write a short findings note with the counts, the uncertainty, and your recommendation.",
+    "Tomorrow, on Day 71, we will turn to data quality. We will introduce some simulated problems into copies of the discharge data and build checks that report which records need attention before they reach the model. See you on Day 71."
+  ],
+  "zip": "day70_all_materials.zip",
+  "md": "lesson.md"
+}

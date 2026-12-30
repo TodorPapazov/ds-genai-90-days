@@ -1435,6 +1435,25 @@
         "Streamlit in Snowflake",
         "Clinical notes"
       ]
+    },
+    {
+      "day": 70,
+      "folder": "day70",
+      "title": "Healthcare capstone exploratory analysis: comparing patient groups and testing candidate features",
+      "tags": [
+        "Capstone",
+        "Streamlit",
+        "Healthcare AI",
+        "Readmission",
+        "EDA",
+        "Confidence intervals",
+        "Feature engineering",
+        "Bootstrap",
+        "Data leakage",
+        "SQL",
+        "Streamlit AppTest",
+        "pytest"
+      ]
     }
   ]
 }
