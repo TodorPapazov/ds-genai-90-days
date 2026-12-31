@@ -1,0 +1,1487 @@
+{
+  "seed": 69,
+  "cohort_n": 2400,
+  "splits": {
+    "train": {
+      "n": 1436,
+      "readmitted": 255,
+      "start": "2026-01-01",
+      "end": "2026-06-16"
+    },
+    "validation": {
+      "n": 473,
+      "readmitted": 72,
+      "start": "2026-06-17",
+      "end": "2026-08-08"
+    },
+    "test": {
+      "n": 491
+    }
+  },
+  "sodium_train_median": 139.1,
+  "experiments": {
+    "Day 69 baseline": {
+      "extra": [],
+      "kind": "logistic",
+      "C": 1.0,
+      "description": "Original Day 69 logistic regression"
+    },
+    "Sodium distance": {
+      "extra": [
+        "sodium_distance"
+      ],
+      "kind": "logistic",
+      "C": 1.0,
+      "description": "Add distance of sodium from the training median"
+    },
+    "Older, lives alone": {
+      "extra": [
+        "older_lives_alone"
+      ],
+      "kind": "logistic",
+      "C": 1.0,
+      "description": "Add the age 80+ and living-alone interaction"
+    },
+    "Both features": {
+      "extra": [
+        "sodium_distance",
+        "older_lives_alone"
+      ],
+      "kind": "logistic",
+      "C": 1.0,
+      "description": "Add both Day 70 candidate features"
+    },
+    "Both, stronger penalty": {
+      "extra": [
+        "sodium_distance",
+        "older_lives_alone"
+      ],
+      "kind": "logistic",
+      "C": 0.1,
+      "description": "Both features with stronger L2 regularization (C=0.1)"
+    },
+    "Gradient boosting": {
+      "extra": [
+        "sodium_distance",
+        "older_lives_alone"
+      ],
+      "kind": "boosting",
+      "C": null,
+      "description": "Small hist gradient boosting model with both features"
+    }
+  },
+  "models": [
+    {
+      "model": "Day 69 baseline",
+      "added_features": "none",
+      "train_roc_auc": 0.7141272767,
+      "train_average_precision": 0.3844279464,
+      "roc_auc": 0.6954488778,
+      "average_precision": 0.3521859188,
+      "pr_auc_trapezoid": 0.3479854677,
+      "brier": 0.1187863907,
+      "log_loss": 0.3944183458,
+      "ece": 0.0307876736,
+      "mean_predicted": 0.1769705915,
+      "observed_rate": 0.1522198732,
+      "k": 141,
+      "top_k_readmitted": 37,
+      "top_k_precision": 0.2624113475,
+      "top_k_recall": 0.5138888889,
+      "top_k_lift": 1.7238967691
+    },
+    {
+      "model": "Sodium distance",
+      "added_features": "sodium_distance",
+      "train_roc_auc": 0.7248559712,
+      "train_average_precision": 0.3906907899,
+      "roc_auc": 0.6966957606,
+      "average_precision": 0.3664802255,
+      "pr_auc_trapezoid": 0.3620196454,
+      "brier": 0.1177150786,
+      "log_loss": 0.3919920417,
+      "ece": 0.034514931,
+      "mean_predicted": 0.1748274403,
+      "observed_rate": 0.1522198732,
+      "k": 141,
+      "top_k_readmitted": 41,
+      "top_k_precision": 0.2907801418,
+      "top_k_recall": 0.5694444444,
+      "top_k_lift": 1.9102639874
+    },
+    {
+      "model": "Older, lives alone",
+      "added_features": "older_lives_alone",
+      "train_roc_auc": 0.716312198,
+      "train_average_precision": 0.3852836947,
+      "roc_auc": 0.6955181491,
+      "average_precision": 0.3509294111,
+      "pr_auc_trapezoid": 0.3453439494,
+      "brier": 0.1184240523,
+      "log_loss": 0.3935595862,
+      "ece": 0.0311526613,
+      "mean_predicted": 0.1779352934,
+      "observed_rate": 0.1522198732,
+      "k": 141,
+      "top_k_readmitted": 38,
+      "top_k_precision": 0.2695035461,
+      "top_k_recall": 0.5277777778,
+      "top_k_lift": 1.7704885737
+    },
+    {
+      "model": "Both features",
+      "added_features": "sodium_distance, older_lives_alone",
+      "train_roc_auc": 0.7267154787,
+      "train_average_precision": 0.39390489,
+      "roc_auc": 0.6955874203,
+      "average_precision": 0.3652977289,
+      "pr_auc_trapezoid": 0.3603931335,
+      "brier": 0.1172661575,
+      "log_loss": 0.3909351808,
+      "ece": 0.0349573444,
+      "mean_predicted": 0.1757464997,
+      "observed_rate": 0.1522198732,
+      "k": 141,
+      "top_k_readmitted": 40,
+      "top_k_precision": 0.2836879433,
+      "top_k_recall": 0.5555555556,
+      "top_k_lift": 1.8636721828
+    },
+    {
+      "model": "Both, stronger penalty",
+      "added_features": "sodium_distance, older_lives_alone",
+      "train_roc_auc": 0.7264797197,
+      "train_average_precision": 0.3944971098,
+      "roc_auc": 0.6963147686,
+      "average_precision": 0.3622290355,
+      "pr_auc_trapezoid": 0.356695225,
+      "brier": 0.1171347397,
+      "log_loss": 0.390632102,
+      "ece": 0.0288117768,
+      "mean_predicted": 0.1760613511,
+      "observed_rate": 0.1522198732,
+      "k": 141,
+      "top_k_readmitted": 41,
+      "top_k_precision": 0.2907801418,
+      "top_k_recall": 0.5694444444,
+      "top_k_lift": 1.9102639874
+    },
+    {
+      "model": "Gradient boosting",
+      "added_features": "sodium_distance, older_lives_alone",
+      "train_roc_auc": 0.8325480234,
+      "train_average_precision": 0.5664390626,
+      "roc_auc": 0.6839844832,
+      "average_precision": 0.3486189241,
+      "pr_auc_trapezoid": 0.3438514089,
+      "brier": 0.1197514649,
+      "log_loss": 0.396864349,
+      "ece": 0.0327901468,
+      "mean_predicted": 0.1739900044,
+      "observed_rate": 0.1522198732,
+      "k": 141,
+      "top_k_readmitted": 37,
+      "top_k_precision": 0.2624113475,
+      "top_k_recall": 0.5138888889,
+      "top_k_lift": 1.7238967691
+    }
+  ],
+  "dummy": {
+    "model": "Dummy (training rate)",
+    "roc_auc": 0.5,
+    "average_precision": 0.1522198731501057,
+    "brier": 0.12969194704956946,
+    "log_loss": 0.42883066388607854,
+    "ece": 0.02590735364266488,
+    "mean_predicted": 0.17757660167130926,
+    "top_k_precision": 0.1522198731501057
+  },
+  "calibration": [
+    {
+      "model": "Day 69 baseline",
+      "bin": 1,
+      "n": 95,
+      "readmitted": 7,
+      "mean_predicted": 0.0586553692,
+      "observed": 0.0736842105,
+      "ci_low": 0.0361485097,
+      "ci_high": 0.1443584833
+    },
+    {
+      "model": "Day 69 baseline",
+      "bin": 2,
+      "n": 95,
+      "readmitted": 6,
+      "mean_predicted": 0.1033178146,
+      "observed": 0.0631578947,
+      "ci_low": 0.0292644895,
+      "ci_high": 0.1310081082
+    },
+    {
+      "model": "Day 69 baseline",
+      "bin": 3,
+      "n": 95,
+      "readmitted": 12,
+      "mean_predicted": 0.1489243424,
+      "observed": 0.1263157895,
+      "ci_low": 0.0737558147,
+      "ci_high": 0.2079231545
+    },
+    {
+      "model": "Day 69 baseline",
+      "bin": 4,
+      "n": 94,
+      "readmitted": 18,
+      "mean_predicted": 0.2126597752,
+      "observed": 0.1914893617,
+      "ci_low": 0.1247004324,
+      "ci_high": 0.2825046828
+    },
+    {
+      "model": "Day 69 baseline",
+      "bin": 5,
+      "n": 94,
+      "readmitted": 29,
+      "mean_predicted": 0.3636362331,
+      "observed": 0.3085106383,
+      "ci_low": 0.2241995789,
+      "ci_high": 0.4078587685
+    },
+    {
+      "model": "Sodium distance",
+      "bin": 1,
+      "n": 95,
+      "readmitted": 8,
+      "mean_predicted": 0.0545674574,
+      "observed": 0.0842105263,
+      "ci_low": 0.0432875972,
+      "ci_high": 0.157453791
+    },
+    {
+      "model": "Sodium distance",
+      "bin": 2,
+      "n": 95,
+      "readmitted": 8,
+      "mean_predicted": 0.0987379713,
+      "observed": 0.0842105263,
+      "ci_low": 0.0432875972,
+      "ci_high": 0.157453791
+    },
+    {
+      "model": "Sodium distance",
+      "bin": 3,
+      "n": 95,
+      "readmitted": 9,
+      "mean_predicted": 0.1428441455,
+      "observed": 0.0947368421,
+      "ci_low": 0.0506436603,
+      "ci_high": 0.1703321232
+    },
+    {
+      "model": "Sodium distance",
+      "bin": 4,
+      "n": 94,
+      "readmitted": 16,
+      "mean_predicted": 0.2072933924,
+      "observed": 0.170212766,
+      "ci_low": 0.1075752956,
+      "ci_high": 0.2587474138
+    },
+    {
+      "model": "Sodium distance",
+      "bin": 5,
+      "n": 94,
+      "readmitted": 31,
+      "mean_predicted": 0.3731233068,
+      "observed": 0.329787234,
+      "ci_low": 0.2430735145,
+      "ci_high": 0.4298672387
+    },
+    {
+      "model": "Older, lives alone",
+      "bin": 1,
+      "n": 95,
+      "readmitted": 7,
+      "mean_predicted": 0.0601483418,
+      "observed": 0.0736842105,
+      "ci_low": 0.0361485097,
+      "ci_high": 0.1443584833
+    },
+    {
+      "model": "Older, lives alone",
+      "bin": 2,
+      "n": 95,
+      "readmitted": 7,
+      "mean_predicted": 0.102718066,
+      "observed": 0.0736842105,
+      "ci_low": 0.0361485097,
+      "ci_high": 0.1443584833
+    },
+    {
+      "model": "Older, lives alone",
+      "bin": 3,
+      "n": 95,
+      "readmitted": 11,
+      "mean_predicted": 0.1465545297,
+      "observed": 0.1157894737,
+      "ci_low": 0.0658978976,
+      "ci_high": 0.1955466763
+    },
+    {
+      "model": "Older, lives alone",
+      "bin": 4,
+      "n": 94,
+      "readmitted": 15,
+      "mean_predicted": 0.2115651691,
+      "observed": 0.1595744681,
+      "ci_low": 0.0991552635,
+      "ci_high": 0.246726243
+    },
+    {
+      "model": "Older, lives alone",
+      "bin": 5,
+      "n": 94,
+      "readmitted": 32,
+      "mean_predicted": 0.3710774341,
+      "observed": 0.3404255319,
+      "ci_low": 0.2525882883,
+      "ci_high": 0.4407936678
+    },
+    {
+      "model": "Both features",
+      "bin": 1,
+      "n": 95,
+      "readmitted": 8,
+      "mean_predicted": 0.0557540549,
+      "observed": 0.0842105263,
+      "ci_low": 0.0432875972,
+      "ci_high": 0.157453791
+    },
+    {
+      "model": "Both features",
+      "bin": 2,
+      "n": 95,
+      "readmitted": 8,
+      "mean_predicted": 0.0979102851,
+      "observed": 0.0842105263,
+      "ci_low": 0.0432875972,
+      "ci_high": 0.157453791
+    },
+    {
+      "model": "Both features",
+      "bin": 3,
+      "n": 95,
+      "readmitted": 9,
+      "mean_predicted": 0.1425341681,
+      "observed": 0.0947368421,
+      "ci_low": 0.0506436603,
+      "ci_high": 0.1703321232
+    },
+    {
+      "model": "Both features",
+      "bin": 4,
+      "n": 94,
+      "readmitted": 17,
+      "mean_predicted": 0.2061253167,
+      "observed": 0.1808510638,
+      "ci_low": 0.1160924487,
+      "ci_high": 0.2706714636
+    },
+    {
+      "model": "Both features",
+      "bin": 5,
+      "n": 94,
+      "readmitted": 30,
+      "mean_predicted": 0.3788665565,
+      "observed": 0.3191489362,
+      "ci_low": 0.2336101871,
+      "ci_high": 0.4188893632
+    },
+    {
+      "model": "Both, stronger penalty",
+      "bin": 1,
+      "n": 95,
+      "readmitted": 7,
+      "mean_predicted": 0.0613107823,
+      "observed": 0.0736842105,
+      "ci_low": 0.0361485097,
+      "ci_high": 0.1443584833
+    },
+    {
+      "model": "Both, stronger penalty",
+      "bin": 2,
+      "n": 95,
+      "readmitted": 9,
+      "mean_predicted": 0.102760602,
+      "observed": 0.0947368421,
+      "ci_low": 0.0506436603,
+      "ci_high": 0.1703321232
+    },
+    {
+      "model": "Both, stronger penalty",
+      "bin": 3,
+      "n": 95,
+      "readmitted": 9,
+      "mean_predicted": 0.1458621742,
+      "observed": 0.0947368421,
+      "ci_low": 0.0506436603,
+      "ci_high": 0.1703321232
+    },
+    {
+      "model": "Both, stronger penalty",
+      "bin": 4,
+      "n": 94,
+      "readmitted": 16,
+      "mean_predicted": 0.2048279875,
+      "observed": 0.170212766,
+      "ci_low": 0.1075752956,
+      "ci_high": 0.2587474138
+    },
+    {
+      "model": "Both, stronger penalty",
+      "bin": 5,
+      "n": 94,
+      "readmitted": 31,
+      "mean_predicted": 0.367867023,
+      "observed": 0.329787234,
+      "ci_low": 0.2430735145,
+      "ci_high": 0.4298672387
+    },
+    {
+      "model": "Gradient boosting",
+      "bin": 1,
+      "n": 95,
+      "readmitted": 9,
+      "mean_predicted": 0.0673028035,
+      "observed": 0.0947368421,
+      "ci_low": 0.0506436603,
+      "ci_high": 0.1703321232
+    },
+    {
+      "model": "Gradient boosting",
+      "bin": 2,
+      "n": 95,
+      "readmitted": 6,
+      "mean_predicted": 0.099954683,
+      "observed": 0.0631578947,
+      "ci_low": 0.0292644895,
+      "ci_high": 0.1310081082
+    },
+    {
+      "model": "Gradient boosting",
+      "bin": 3,
+      "n": 95,
+      "readmitted": 10,
+      "mean_predicted": 0.1389838161,
+      "observed": 0.1052631579,
+      "ci_low": 0.0581878972,
+      "ci_high": 0.1830222815
+    },
+    {
+      "model": "Gradient boosting",
+      "bin": 4,
+      "n": 94,
+      "readmitted": 19,
+      "mean_predicted": 0.2035263761,
+      "observed": 0.2021276596,
+      "ci_low": 0.1333937829,
+      "ci_high": 0.2942525352
+    },
+    {
+      "model": "Gradient boosting",
+      "bin": 5,
+      "n": 94,
+      "readmitted": 28,
+      "mean_predicted": 0.3624773299,
+      "observed": 0.2978723404,
+      "ci_low": 0.2148430982,
+      "ci_high": 0.3967740462
+    }
+  ],
+  "capacity": [
+    {
+      "model": "Day 69 baseline",
+      "capacity": 0.05,
+      "k": 23,
+      "readmitted_in_top_k": 10,
+      "precision": 0.4347826087,
+      "recall": 0.1388888889,
+      "lift": 2.8562801932,
+      "precision_ci_low": 0.2563436833,
+      "precision_ci_high": 0.6318895069
+    },
+    {
+      "model": "Sodium distance",
+      "capacity": 0.05,
+      "k": 23,
+      "readmitted_in_top_k": 12,
+      "precision": 0.5217391304,
+      "recall": 0.1666666667,
+      "lift": 3.4275362319,
+      "precision_ci_low": 0.3296242986,
+      "precision_ci_high": 0.7076313046
+    },
+    {
+      "model": "Older, lives alone",
+      "capacity": 0.05,
+      "k": 23,
+      "readmitted_in_top_k": 11,
+      "precision": 0.4782608696,
+      "recall": 0.1527777778,
+      "lift": 3.1419082126,
+      "precision_ci_low": 0.2923686954,
+      "precision_ci_high": 0.6703757014
+    },
+    {
+      "model": "Both features",
+      "capacity": 0.05,
+      "k": 23,
+      "readmitted_in_top_k": 12,
+      "precision": 0.5217391304,
+      "recall": 0.1666666667,
+      "lift": 3.4275362319,
+      "precision_ci_low": 0.3296242986,
+      "precision_ci_high": 0.7076313046
+    },
+    {
+      "model": "Both, stronger penalty",
+      "capacity": 0.05,
+      "k": 23,
+      "readmitted_in_top_k": 13,
+      "precision": 0.5652173913,
+      "recall": 0.1805555556,
+      "lift": 3.7131642512,
+      "precision_ci_low": 0.3681104931,
+      "precision_ci_high": 0.7436563167
+    },
+    {
+      "model": "Gradient boosting",
+      "capacity": 0.05,
+      "k": 23,
+      "readmitted_in_top_k": 13,
+      "precision": 0.5652173913,
+      "recall": 0.1805555556,
+      "lift": 3.7131642512,
+      "precision_ci_low": 0.3681104931,
+      "precision_ci_high": 0.7436563167
+    },
+    {
+      "model": "Day 69 baseline",
+      "capacity": 0.1,
+      "k": 47,
+      "readmitted_in_top_k": 18,
+      "precision": 0.3829787234,
+      "recall": 0.25,
+      "lift": 2.5159574468,
+      "precision_ci_low": 0.2579048266,
+      "precision_ci_high": 0.5257369156
+    },
+    {
+      "model": "Sodium distance",
+      "capacity": 0.1,
+      "k": 47,
+      "readmitted_in_top_k": 19,
+      "precision": 0.4042553191,
+      "recall": 0.2638888889,
+      "lift": 2.6557328605,
+      "precision_ci_low": 0.2763982896,
+      "precision_ci_high": 0.5465813176
+    },
+    {
+      "model": "Older, lives alone",
+      "capacity": 0.1,
+      "k": 47,
+      "readmitted_in_top_k": 19,
+      "precision": 0.4042553191,
+      "recall": 0.2638888889,
+      "lift": 2.6557328605,
+      "precision_ci_low": 0.2763982896,
+      "precision_ci_high": 0.5465813176
+    },
+    {
+      "model": "Both features",
+      "capacity": 0.1,
+      "k": 47,
+      "readmitted_in_top_k": 22,
+      "precision": 0.4680851064,
+      "recall": 0.3055555556,
+      "lift": 3.0750591017,
+      "precision_ci_low": 0.3333146217,
+      "precision_ci_high": 0.6076785807
+    },
+    {
+      "model": "Both, stronger penalty",
+      "capacity": 0.1,
+      "k": 47,
+      "readmitted_in_top_k": 21,
+      "precision": 0.4468085106,
+      "recall": 0.2916666667,
+      "lift": 2.9352836879,
+      "precision_ci_low": 0.3141074747,
+      "precision_ci_high": 0.5875478626
+    },
+    {
+      "model": "Gradient boosting",
+      "capacity": 0.1,
+      "k": 47,
+      "readmitted_in_top_k": 18,
+      "precision": 0.3829787234,
+      "recall": 0.25,
+      "lift": 2.5159574468,
+      "precision_ci_low": 0.2579048266,
+      "precision_ci_high": 0.5257369156
+    },
+    {
+      "model": "Day 69 baseline",
+      "capacity": 0.15,
+      "k": 70,
+      "readmitted_in_top_k": 26,
+      "precision": 0.3714285714,
+      "recall": 0.3611111111,
+      "lift": 2.4400793651,
+      "precision_ci_low": 0.267704816,
+      "precision_ci_high": 0.4885301518
+    },
+    {
+      "model": "Sodium distance",
+      "capacity": 0.15,
+      "k": 70,
+      "readmitted_in_top_k": 26,
+      "precision": 0.3714285714,
+      "recall": 0.3611111111,
+      "lift": 2.4400793651,
+      "precision_ci_low": 0.267704816,
+      "precision_ci_high": 0.4885301518
+    },
+    {
+      "model": "Older, lives alone",
+      "capacity": 0.15,
+      "k": 70,
+      "readmitted_in_top_k": 26,
+      "precision": 0.3714285714,
+      "recall": 0.3611111111,
+      "lift": 2.4400793651,
+      "precision_ci_low": 0.267704816,
+      "precision_ci_high": 0.4885301518
+    },
+    {
+      "model": "Both features",
+      "capacity": 0.15,
+      "k": 70,
+      "readmitted_in_top_k": 27,
+      "precision": 0.3857142857,
+      "recall": 0.375,
+      "lift": 2.5339285714,
+      "precision_ci_low": 0.2804751779,
+      "precision_ci_high": 0.5028447935
+    },
+    {
+      "model": "Both, stronger penalty",
+      "capacity": 0.15,
+      "k": 70,
+      "readmitted_in_top_k": 27,
+      "precision": 0.3857142857,
+      "recall": 0.375,
+      "lift": 2.5339285714,
+      "precision_ci_low": 0.2804751779,
+      "precision_ci_high": 0.5028447935
+    },
+    {
+      "model": "Gradient boosting",
+      "capacity": 0.15,
+      "k": 70,
+      "readmitted_in_top_k": 20,
+      "precision": 0.2857142857,
+      "recall": 0.2777777778,
+      "lift": 1.876984127,
+      "precision_ci_low": 0.1932207659,
+      "precision_ci_high": 0.4005041805
+    },
+    {
+      "model": "Day 69 baseline",
+      "capacity": 0.2,
+      "k": 94,
+      "readmitted_in_top_k": 29,
+      "precision": 0.3085106383,
+      "recall": 0.4027777778,
+      "lift": 2.0267434988,
+      "precision_ci_low": 0.2241995789,
+      "precision_ci_high": 0.4078587685
+    },
+    {
+      "model": "Sodium distance",
+      "capacity": 0.2,
+      "k": 94,
+      "readmitted_in_top_k": 31,
+      "precision": 0.329787234,
+      "recall": 0.4305555556,
+      "lift": 2.1665189125,
+      "precision_ci_low": 0.2430735145,
+      "precision_ci_high": 0.4298672387
+    },
+    {
+      "model": "Older, lives alone",
+      "capacity": 0.2,
+      "k": 94,
+      "readmitted_in_top_k": 32,
+      "precision": 0.3404255319,
+      "recall": 0.4444444444,
+      "lift": 2.2364066194,
+      "precision_ci_low": 0.2525882883,
+      "precision_ci_high": 0.4407936678
+    },
+    {
+      "model": "Both features",
+      "capacity": 0.2,
+      "k": 94,
+      "readmitted_in_top_k": 30,
+      "precision": 0.3191489362,
+      "recall": 0.4166666667,
+      "lift": 2.0966312057,
+      "precision_ci_low": 0.2336101871,
+      "precision_ci_high": 0.4188893632
+    },
+    {
+      "model": "Both, stronger penalty",
+      "capacity": 0.2,
+      "k": 94,
+      "readmitted_in_top_k": 31,
+      "precision": 0.329787234,
+      "recall": 0.4305555556,
+      "lift": 2.1665189125,
+      "precision_ci_low": 0.2430735145,
+      "precision_ci_high": 0.4298672387
+    },
+    {
+      "model": "Gradient boosting",
+      "capacity": 0.2,
+      "k": 94,
+      "readmitted_in_top_k": 28,
+      "precision": 0.2978723404,
+      "recall": 0.3888888889,
+      "lift": 1.956855792,
+      "precision_ci_low": 0.2148430982,
+      "precision_ci_high": 0.3967740462
+    },
+    {
+      "model": "Day 69 baseline",
+      "capacity": 0.25,
+      "k": 118,
+      "readmitted_in_top_k": 36,
+      "precision": 0.3050847458,
+      "recall": 0.5,
+      "lift": 2.0042372881,
+      "precision_ci_low": 0.2292408837,
+      "precision_ci_high": 0.3932197537
+    },
+    {
+      "model": "Sodium distance",
+      "capacity": 0.25,
+      "k": 118,
+      "readmitted_in_top_k": 35,
+      "precision": 0.2966101695,
+      "recall": 0.4861111111,
+      "lift": 1.9485640301,
+      "precision_ci_low": 0.2216644975,
+      "precision_ci_high": 0.3843813851
+    },
+    {
+      "model": "Older, lives alone",
+      "capacity": 0.25,
+      "k": 118,
+      "readmitted_in_top_k": 34,
+      "precision": 0.2881355932,
+      "recall": 0.4722222222,
+      "lift": 1.8928907721,
+      "precision_ci_low": 0.2141202151,
+      "precision_ci_high": 0.3755109125
+    },
+    {
+      "model": "Both features",
+      "capacity": 0.25,
+      "k": 118,
+      "readmitted_in_top_k": 35,
+      "precision": 0.2966101695,
+      "recall": 0.4861111111,
+      "lift": 1.9485640301,
+      "precision_ci_low": 0.2216644975,
+      "precision_ci_high": 0.3843813851
+    },
+    {
+      "model": "Both, stronger penalty",
+      "capacity": 0.25,
+      "k": 118,
+      "readmitted_in_top_k": 36,
+      "precision": 0.3050847458,
+      "recall": 0.5,
+      "lift": 2.0042372881,
+      "precision_ci_low": 0.2292408837,
+      "precision_ci_high": 0.3932197537
+    },
+    {
+      "model": "Gradient boosting",
+      "capacity": 0.25,
+      "k": 118,
+      "readmitted_in_top_k": 36,
+      "precision": 0.3050847458,
+      "recall": 0.5,
+      "lift": 2.0042372881,
+      "precision_ci_low": 0.2292408837,
+      "precision_ci_high": 0.3932197537
+    },
+    {
+      "model": "Day 69 baseline",
+      "capacity": 0.3,
+      "k": 141,
+      "readmitted_in_top_k": 37,
+      "precision": 0.2624113475,
+      "recall": 0.5138888889,
+      "lift": 1.7238967691,
+      "precision_ci_low": 0.1967876598,
+      "precision_ci_high": 0.3406380521
+    },
+    {
+      "model": "Sodium distance",
+      "capacity": 0.3,
+      "k": 141,
+      "readmitted_in_top_k": 41,
+      "precision": 0.2907801418,
+      "recall": 0.5694444444,
+      "lift": 1.9102639874,
+      "precision_ci_low": 0.2221638459,
+      "precision_ci_high": 0.3704946169
+    },
+    {
+      "model": "Older, lives alone",
+      "capacity": 0.3,
+      "k": 141,
+      "readmitted_in_top_k": 38,
+      "precision": 0.2695035461,
+      "recall": 0.5277777778,
+      "lift": 1.7704885737,
+      "precision_ci_low": 0.2030983484,
+      "precision_ci_high": 0.3481355513
+    },
+    {
+      "model": "Both features",
+      "capacity": 0.3,
+      "k": 141,
+      "readmitted_in_top_k": 40,
+      "precision": 0.2836879433,
+      "recall": 0.5555555556,
+      "lift": 1.8636721828,
+      "precision_ci_low": 0.2157869488,
+      "precision_ci_high": 0.3630633263
+    },
+    {
+      "model": "Both, stronger penalty",
+      "capacity": 0.3,
+      "k": 141,
+      "readmitted_in_top_k": 41,
+      "precision": 0.2907801418,
+      "recall": 0.5694444444,
+      "lift": 1.9102639874,
+      "precision_ci_low": 0.2221638459,
+      "precision_ci_high": 0.3704946169
+    },
+    {
+      "model": "Gradient boosting",
+      "capacity": 0.3,
+      "k": 141,
+      "readmitted_in_top_k": 37,
+      "precision": 0.2624113475,
+      "recall": 0.5138888889,
+      "lift": 1.7238967691,
+      "precision_ci_low": 0.1967876598,
+      "precision_ci_high": 0.3406380521
+    }
+  ],
+  "bootstrap": [
+    {
+      "model": "Sodium distance",
+      "metric": "roc_auc",
+      "difference": 0.0012468828,
+      "ci_low": -0.0200723181,
+      "ci_high": 0.0225509907,
+      "samples": 300
+    },
+    {
+      "model": "Sodium distance",
+      "metric": "average_precision",
+      "difference": 0.0142943067,
+      "ci_low": -0.0302752861,
+      "ci_high": 0.0595428017,
+      "samples": 300
+    },
+    {
+      "model": "Sodium distance",
+      "metric": "brier",
+      "difference": -0.0010713121,
+      "ci_low": -0.0041143228,
+      "ci_high": 0.0020818465,
+      "samples": 300
+    },
+    {
+      "model": "Sodium distance",
+      "metric": "top_k_precision",
+      "difference": 0.0283687943,
+      "ci_low": -0.0179078014,
+      "ci_high": 0.0638297872,
+      "samples": 300
+    },
+    {
+      "model": "Older, lives alone",
+      "metric": "roc_auc",
+      "difference": 6.92713e-05,
+      "ci_low": -0.0094532777,
+      "ci_high": 0.0098392568,
+      "samples": 300
+    },
+    {
+      "model": "Older, lives alone",
+      "metric": "average_precision",
+      "difference": -0.0012565077,
+      "ci_low": -0.0322483287,
+      "ci_high": 0.0292288173,
+      "samples": 300
+    },
+    {
+      "model": "Older, lives alone",
+      "metric": "brier",
+      "difference": -0.0003623384,
+      "ci_low": -0.0021228922,
+      "ci_high": 0.0017654,
+      "samples": 300
+    },
+    {
+      "model": "Older, lives alone",
+      "metric": "top_k_precision",
+      "difference": 0.0070921986,
+      "ci_low": -0.0354609929,
+      "ci_high": 0.0283687943,
+      "samples": 300
+    },
+    {
+      "model": "Both features",
+      "metric": "roc_auc",
+      "difference": 0.0001385425,
+      "ci_low": -0.0251998014,
+      "ci_high": 0.0228889507,
+      "samples": 300
+    },
+    {
+      "model": "Both features",
+      "metric": "average_precision",
+      "difference": 0.0131118101,
+      "ci_low": -0.0324358442,
+      "ci_high": 0.0641868431,
+      "samples": 300
+    },
+    {
+      "model": "Both features",
+      "metric": "brier",
+      "difference": -0.0015202332,
+      "ci_low": -0.0047557754,
+      "ci_high": 0.0018975375,
+      "samples": 300
+    },
+    {
+      "model": "Both features",
+      "metric": "top_k_precision",
+      "difference": 0.0212765957,
+      "ci_low": -0.025,
+      "ci_high": 0.0567375887,
+      "samples": 300
+    },
+    {
+      "model": "Both, stronger penalty",
+      "metric": "roc_auc",
+      "difference": 0.0008658908,
+      "ci_low": -0.0226529108,
+      "ci_high": 0.0232118362,
+      "samples": 300
+    },
+    {
+      "model": "Both, stronger penalty",
+      "metric": "average_precision",
+      "difference": 0.0100431167,
+      "ci_low": -0.0355539676,
+      "ci_high": 0.0629723495,
+      "samples": 300
+    },
+    {
+      "model": "Both, stronger penalty",
+      "metric": "brier",
+      "difference": -0.001651651,
+      "ci_low": -0.0049200793,
+      "ci_high": 0.0016422654,
+      "samples": 300
+    },
+    {
+      "model": "Both, stronger penalty",
+      "metric": "top_k_precision",
+      "difference": 0.0283687943,
+      "ci_low": -0.0179078014,
+      "ci_high": 0.0567375887,
+      "samples": 300
+    },
+    {
+      "model": "Gradient boosting",
+      "metric": "roc_auc",
+      "difference": -0.0114643946,
+      "ci_low": -0.0469057057,
+      "ci_high": 0.0264893809,
+      "samples": 300
+    },
+    {
+      "model": "Gradient boosting",
+      "metric": "average_precision",
+      "difference": -0.0035669947,
+      "ci_low": -0.0614891856,
+      "ci_high": 0.0583371393,
+      "samples": 300
+    },
+    {
+      "model": "Gradient boosting",
+      "metric": "brier",
+      "difference": 0.0009650742,
+      "ci_low": -0.0040348499,
+      "ci_high": 0.0055981423,
+      "samples": 300
+    },
+    {
+      "model": "Gradient boosting",
+      "metric": "top_k_precision",
+      "difference": 0.0,
+      "ci_low": -0.0425531915,
+      "ci_high": 0.0567375887,
+      "samples": 300
+    }
+  ],
+  "importance": [
+    {
+      "feature": "prior_admissions_12m",
+      "mean_drop": 0.0727721648,
+      "std_drop": 0.0250229586
+    },
+    {
+      "feature": "age",
+      "mean_drop": 0.0715722049,
+      "std_drop": 0.028092209
+    },
+    {
+      "feature": "comorbidity_count",
+      "mean_drop": 0.0391201229,
+      "std_drop": 0.0184797462
+    },
+    {
+      "feature": "diagnosis",
+      "mean_drop": 0.0342884057,
+      "std_drop": 0.0163426252
+    },
+    {
+      "feature": "lives_alone",
+      "mean_drop": 0.024500493,
+      "std_drop": 0.0195010463
+    },
+    {
+      "feature": "sodium",
+      "mean_drop": 0.0205395342,
+      "std_drop": 0.0136690878
+    },
+    {
+      "feature": "medication_count",
+      "mean_drop": 0.0162744935,
+      "std_drop": 0.0070734559
+    },
+    {
+      "feature": "length_of_stay",
+      "mean_drop": -0.0040268696,
+      "std_drop": 0.0086685692
+    }
+  ],
+  "coefficients": [
+    {
+      "model": "Day 69 baseline",
+      "feature": "age",
+      "coefficient": 0.3763027372
+    },
+    {
+      "model": "Day 69 baseline",
+      "feature": "length_of_stay",
+      "coefficient": 0.1929119548
+    },
+    {
+      "model": "Day 69 baseline",
+      "feature": "prior_admissions_12m",
+      "coefficient": 0.3854313226
+    },
+    {
+      "model": "Day 69 baseline",
+      "feature": "comorbidity_count",
+      "coefficient": 0.3108158936
+    },
+    {
+      "model": "Day 69 baseline",
+      "feature": "medication_count",
+      "coefficient": 0.1905583774
+    },
+    {
+      "model": "Day 69 baseline",
+      "feature": "sodium",
+      "coefficient": 0.0443409303
+    },
+    {
+      "model": "Day 69 baseline",
+      "feature": "lives_alone",
+      "coefficient": 0.2016896113
+    },
+    {
+      "model": "Day 69 baseline",
+      "feature": "missingindicator_sodium",
+      "coefficient": -0.0432197122
+    },
+    {
+      "model": "Day 69 baseline",
+      "feature": "diagnosis_COPD",
+      "coefficient": -0.016113388
+    },
+    {
+      "model": "Day 69 baseline",
+      "feature": "diagnosis_Chest pain",
+      "coefficient": -0.4627451452
+    },
+    {
+      "model": "Day 69 baseline",
+      "feature": "diagnosis_Heart failure",
+      "coefficient": 0.4993787477
+    },
+    {
+      "model": "Day 69 baseline",
+      "feature": "diagnosis_Oncology",
+      "coefficient": 0.0754397136
+    },
+    {
+      "model": "Day 69 baseline",
+      "feature": "diagnosis_Type 2 diabetes",
+      "coefficient": -0.0906505247
+    },
+    {
+      "model": "Sodium distance",
+      "feature": "age",
+      "coefficient": 0.3800912156
+    },
+    {
+      "model": "Sodium distance",
+      "feature": "length_of_stay",
+      "coefficient": 0.200825225
+    },
+    {
+      "model": "Sodium distance",
+      "feature": "prior_admissions_12m",
+      "coefficient": 0.388084966
+    },
+    {
+      "model": "Sodium distance",
+      "feature": "comorbidity_count",
+      "coefficient": 0.3163418467
+    },
+    {
+      "model": "Sodium distance",
+      "feature": "medication_count",
+      "coefficient": 0.1856289528
+    },
+    {
+      "model": "Sodium distance",
+      "feature": "sodium",
+      "coefficient": 0.0346312738
+    },
+    {
+      "model": "Sodium distance",
+      "feature": "lives_alone",
+      "coefficient": 0.1889276706
+    },
+    {
+      "model": "Sodium distance",
+      "feature": "sodium_distance",
+      "coefficient": 0.2452370006
+    },
+    {
+      "model": "Sodium distance",
+      "feature": "missingindicator_sodium",
+      "coefficient": -0.0122738214
+    },
+    {
+      "model": "Sodium distance",
+      "feature": "missingindicator_sodium_distance",
+      "coefficient": -0.0122738214
+    },
+    {
+      "model": "Sodium distance",
+      "feature": "diagnosis_COPD",
+      "coefficient": -0.040121613
+    },
+    {
+      "model": "Sodium distance",
+      "feature": "diagnosis_Chest pain",
+      "coefficient": -0.4543906583
+    },
+    {
+      "model": "Sodium distance",
+      "feature": "diagnosis_Heart failure",
+      "coefficient": 0.5160773935
+    },
+    {
+      "model": "Sodium distance",
+      "feature": "diagnosis_Oncology",
+      "coefficient": 0.0618374095
+    },
+    {
+      "model": "Sodium distance",
+      "feature": "diagnosis_Type 2 diabetes",
+      "coefficient": -0.0547325208
+    },
+    {
+      "model": "Older, lives alone",
+      "feature": "age",
+      "coefficient": 0.3232915243
+    },
+    {
+      "model": "Older, lives alone",
+      "feature": "length_of_stay",
+      "coefficient": 0.1959845652
+    },
+    {
+      "model": "Older, lives alone",
+      "feature": "prior_admissions_12m",
+      "coefficient": 0.3913853634
+    },
+    {
+      "model": "Older, lives alone",
+      "feature": "comorbidity_count",
+      "coefficient": 0.3083336678
+    },
+    {
+      "model": "Older, lives alone",
+      "feature": "medication_count",
+      "coefficient": 0.1870928492
+    },
+    {
+      "model": "Older, lives alone",
+      "feature": "sodium",
+      "coefficient": 0.0446766487
+    },
+    {
+      "model": "Older, lives alone",
+      "feature": "lives_alone",
+      "coefficient": 0.1472099942
+    },
+    {
+      "model": "Older, lives alone",
+      "feature": "older_lives_alone",
+      "coefficient": 0.1210533157
+    },
+    {
+      "model": "Older, lives alone",
+      "feature": "missingindicator_sodium",
+      "coefficient": -0.0413668594
+    },
+    {
+      "model": "Older, lives alone",
+      "feature": "diagnosis_COPD",
+      "coefficient": -0.0130559101
+    },
+    {
+      "model": "Older, lives alone",
+      "feature": "diagnosis_Chest pain",
+      "coefficient": -0.4654211123
+    },
+    {
+      "model": "Older, lives alone",
+      "feature": "diagnosis_Heart failure",
+      "coefficient": 0.4990057227
+    },
+    {
+      "model": "Older, lives alone",
+      "feature": "diagnosis_Oncology",
+      "coefficient": 0.0765648724
+    },
+    {
+      "model": "Older, lives alone",
+      "feature": "diagnosis_Type 2 diabetes",
+      "coefficient": -0.0980174499
+    },
+    {
+      "model": "Both features",
+      "feature": "age",
+      "coefficient": 0.3310228827
+    },
+    {
+      "model": "Both features",
+      "feature": "length_of_stay",
+      "coefficient": 0.2039064057
+    },
+    {
+      "model": "Both features",
+      "feature": "prior_admissions_12m",
+      "coefficient": 0.3941144254
+    },
+    {
+      "model": "Both features",
+      "feature": "comorbidity_count",
+      "coefficient": 0.3129264237
+    },
+    {
+      "model": "Both features",
+      "feature": "medication_count",
+      "coefficient": 0.1825144892
+    },
+    {
+      "model": "Both features",
+      "feature": "sodium",
+      "coefficient": 0.0350187977
+    },
+    {
+      "model": "Both features",
+      "feature": "lives_alone",
+      "coefficient": 0.1383183729
+    },
+    {
+      "model": "Both features",
+      "feature": "sodium_distance",
+      "coefficient": 0.2422035342
+    },
+    {
+      "model": "Both features",
+      "feature": "older_lives_alone",
+      "coefficient": 0.1142067466
+    },
+    {
+      "model": "Both features",
+      "feature": "missingindicator_sodium",
+      "coefficient": -0.0110911155
+    },
+    {
+      "model": "Both features",
+      "feature": "missingindicator_sodium_distance",
+      "coefficient": -0.0110911155
+    },
+    {
+      "model": "Both features",
+      "feature": "diagnosis_COPD",
+      "coefficient": -0.0405146571
+    },
+    {
+      "model": "Both features",
+      "feature": "diagnosis_Chest pain",
+      "coefficient": -0.4643160371
+    },
+    {
+      "model": "Both features",
+      "feature": "diagnosis_Heart failure",
+      "coefficient": 0.5090555291
+    },
+    {
+      "model": "Both features",
+      "feature": "diagnosis_Oncology",
+      "coefficient": 0.0568296473
+    },
+    {
+      "model": "Both features",
+      "feature": "diagnosis_Type 2 diabetes",
+      "coefficient": -0.0675069221
+    },
+    {
+      "model": "Both, stronger penalty",
+      "feature": "age",
+      "coefficient": 0.3113894775
+    },
+    {
+      "model": "Both, stronger penalty",
+      "feature": "length_of_stay",
+      "coefficient": 0.1876378733
+    },
+    {
+      "model": "Both, stronger penalty",
+      "feature": "prior_admissions_12m",
+      "coefficient": 0.3745359488
+    },
+    {
+      "model": "Both, stronger penalty",
+      "feature": "comorbidity_count",
+      "coefficient": 0.2950374704
+    },
+    {
+      "model": "Both, stronger penalty",
+      "feature": "medication_count",
+      "coefficient": 0.1827441208
+    },
+    {
+      "model": "Both, stronger penalty",
+      "feature": "sodium",
+      "coefficient": 0.0346896257
+    },
+    {
+      "model": "Both, stronger penalty",
+      "feature": "lives_alone",
+      "coefficient": 0.1314992971
+    },
+    {
+      "model": "Both, stronger penalty",
+      "feature": "sodium_distance",
+      "coefficient": 0.2297520731
+    },
+    {
+      "model": "Both, stronger penalty",
+      "feature": "older_lives_alone",
+      "coefficient": 0.1156755586
+    },
+    {
+      "model": "Both, stronger penalty",
+      "feature": "missingindicator_sodium",
+      "coefficient": -0.011936903
+    },
+    {
+      "model": "Both, stronger penalty",
+      "feature": "missingindicator_sodium_distance",
+      "coefficient": -0.011936903
+    },
+    {
+      "model": "Both, stronger penalty",
+      "feature": "diagnosis_COPD",
+      "coefficient": -0.0425562481
+    },
+    {
+      "model": "Both, stronger penalty",
+      "feature": "diagnosis_Chest pain",
+      "coefficient": -0.3542056684
+    },
+    {
+      "model": "Both, stronger penalty",
+      "feature": "diagnosis_Heart failure",
+      "coefficient": 0.4277343569
+    },
+    {
+      "model": "Both, stronger penalty",
+      "feature": "diagnosis_Oncology",
+      "coefficient": 0.0331065681
+    },
+    {
+      "model": "Both, stronger penalty",
+      "feature": "diagnosis_Type 2 diabetes",
+      "coefficient": -0.0636202673
+    }
+  ],
+  "recommended": "Day 69 baseline",
+  "app_scoring_model": "Day 69 baseline",
+  "day71_used_test_outcomes": false,
+  "checks": {
+    "reproduces Day 69 baseline and Day 70 candidates": true,
+    "feature center learned from training data": true,
+    "every model reviews the same number of discharges": true,
+    "SQL agrees with pandas top-k": true,
+    "probabilities are valid": true,
+    "training precedes validation": true
+  },
+  "all_passed": true
+}

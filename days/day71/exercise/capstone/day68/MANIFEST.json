@@ -1,0 +1,9 @@
+{
+  "source": "days/day68/exercise",
+  "sha256": {
+    "retrieval.py": "2a9857e72b3c95c1f84382980b8a72019d1f68f68bf20a870d38a415fd9649c4",
+    "guards.py": "9736afd1f79740c91ab93dee22b95caeb2521ce23641e0a725985cd55a5a1353",
+    "tracing.py": "8b26881b49b2176b51fc16cb97448b6e82dbb7520bdec44bae5c961cafc387ca",
+    "guidelines.csv": "9e83590fad3d6b04dab221c547237881e6f98605e8b1c51c03b405b3dbfd0a15"
+  }
+}

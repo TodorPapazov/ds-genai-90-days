@@ -1,0 +1,11 @@
+feature,spearman_with_readmission,available_rows,missing_rows,use
+age,0.13395321199385887,1436,0,approved or candidate
+length_of_stay,0.061219462903881916,1436,0,approved or candidate
+prior_admissions_12m,0.13419353089327712,1436,0,approved or candidate
+comorbidity_count,0.14508230084420118,1436,0,approved or candidate
+medication_count,0.12733510799981299,1436,0,approved or candidate
+sodium,0.033171879252792115,1323,113,approved or candidate
+lives_alone,0.07530617688485068,1436,0,approved or candidate
+sodium_distance,0.09181121026399987,1323,113,approved or candidate
+sodium_missing,-0.013983096778393645,1436,0,approved or candidate
+post_discharge_calls_30d,0.5795783035695777,1436,0,leakage comparison only

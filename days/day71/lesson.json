@@ -1,0 +1,101 @@
+{
+  "day": 71,
+  "title": "Healthcare capstone feature engineering and model iteration: build a scikit-learn pipeline and compare readmission models on validation data in Streamlit",
+  "concept": "Today continues the <b>Days 69-95 healthcare capstone</b>. You put the two Day 70 candidate features into a reusable <b>scikit-learn pipeline</b> that learns its transformations from training data only. A new Streamlit page, <b>Model Iteration</b>, compares six models on validation data using AUROC, average precision, calibration, and precision at a fixed follow-up capacity.<br><br><b>Lesson-box run (simulated data only, seed 69):</b> average precision changed from <b>0.3522</b> for the Day 69 baseline to <b>0.3665</b> with sodium distance. In the top 141 validation discharges, sodium distance found <b>41</b> readmissions, compared with <b>37</b> for the baseline. All paired bootstrap intervals included zero, so the app keeps the Day 69 baseline. <b>90 pytest checks passed</b>. See the full Markdown lesson for details and commit steps.",
+  "stats": [
+    [
+      "Execution",
+      "Local lesson box: six model pipelines, local SQLite, calibration, bootstrap, permutation importance, pytest, Streamlit AppTest, and server health check."
+    ],
+    [
+      "Data splits",
+      "1,436 training discharges; 473 validation discharges with 72 readmissions; 491 test discharges not used for today's comparison"
+    ],
+    [
+      "Validation average precision",
+      "Day 69 baseline: 0.3522 | Sodium distance: 0.3665 | Older, lives alone: 0.3509 | Both features: 0.3653 | Both, stronger penalty: 0.3622 | Gradient boosting: 0.3486"
+    ],
+    [
+      "Review capacity",
+      "At 141 of 473 validation discharges, precision was 26.2% for the baseline and 29.1% for sodium distance"
+    ],
+    [
+      "Calibration",
+      "All six models predicted average validation risks of 17.4% to 17.8%; the observed rate was 15.2%"
+    ],
+    [
+      "Gradient boosting",
+      "Training AUROC 0.8325; validation AUROC 0.6840, suggesting overfitting"
+    ],
+    [
+      "Decision",
+      "Every paired bootstrap interval included zero. The app continues to score with the Day 69 baseline."
+    ],
+    [
+      "Tests",
+      "90 pytest checks passed: 69 retained from Days 69-70 and 21 new; 9 in total use Streamlit AppTest"
+    ]
+  ],
+  "steps": [
+    "Read exercise/capstone/iteration.py and trace how the transformer learns and reuses the sodium median.",
+    "Install requirements and run python run_day71_pipeline.py from exercise/. Confirm earlier models are reproduced.",
+    "Compare the SQL and pandas top-k results. Each model reviews 141 validation discharges.",
+    "Start python -m streamlit run app.py and open Model Iteration. Switch models and set review capacity to 10%.",
+    "Review calibration, overfitting, permutation importance, and paired bootstrap intervals.",
+    "Run python -m pytest -v (90 passed).",
+    "Add your observations to exercise/docs/day71_findings.md and commit days/day71."
+  ],
+  "snippets": [
+    {
+      "title": "Fit and use the Day 71 feature pipeline",
+      "lang": "python",
+      "code": "from capstone.iteration import build_iteration_pipeline, top_k_metrics\n\nsplits = temporal_split(load_cohort())\ntrain, val = splits['train'], splits['validation']\npipe = build_iteration_pipeline(['sodium_distance', 'older_lives_alone'])\npipe.fit(train[FEATURES], train[TARGET])\nprobability = pipe.predict_proba(val[FEATURES])[:, 1]\nmetrics = top_k_metrics(val[TARGET], probability, capacity=0.30)"
+    },
+    {
+      "title": "Precision at k in local SQLite",
+      "lang": "sql",
+      "code": "WITH ranked AS (\n  SELECT encounter_id, probability, readmitted_30d,\n         ROW_NUMBER() OVER (ORDER BY probability DESC, row_order) AS review_rank\n  FROM validation_predictions\n)\nSELECT COUNT(*) AS reviewed,\n       COALESCE(SUM(readmitted_30d), 0) AS readmitted,\n       1.0 * COALESCE(SUM(readmitted_30d), 0) / NULLIF(COUNT(*), 0) AS precision_at_k\nFROM ranked\nWHERE review_rank <= 141;"
+    },
+    {
+      "title": "Run the pipeline, tests, and app",
+      "lang": "bash",
+      "code": "cd days/day71/exercise\npython -m pip install -r requirements.txt\npython run_day71_pipeline.py\npython -m pytest -v\npython -m streamlit run app.py"
+    }
+  ],
+  "images": [
+    [
+      "day71_v1_cheat_sheet.png",
+      "Sheet 1: Cheat Sheet (Feature Pipeline, Metrics, Review Capacity and Average Precision Charts)"
+    ],
+    [
+      "day71_v2_infographic.png",
+      "Sheet 2: Visual Infographic (Pipeline Flow, Calibration, Overfitting, Bootstrap, Feature Importance)"
+    ],
+    [
+      "day71_v3_worksheet.png",
+      "Sheet 3: Hands-On Code Worksheet (60-90 Min Checklist, Commands, Model Comparison, Precision-Recall Chart)"
+    ],
+    [
+      "day71_v4_quiz.png",
+      "Sheet 4: Practice Quiz & Answer Key (6 Questions)"
+    ]
+  ],
+  "pdf": "day71_lesson.pdf",
+  "audio": "day71_podcast.mp3",
+  "podcast": [
+    "Welcome to Day 71 of your data science and generative AI plan. Today we're continuing the healthcare capstone. On Day 70, you explored the training data and found two ideas for new features. Today you'll put those ideas into a reusable pipeline and compare several models. Everything here uses simulated discharge data.",
+    "The first feature measures how far a patient's sodium is from the training median of 139.1. Both low and high sodium were associated with higher readmission rates. The second feature marks patients who are at least 80 years old and live alone. Both values can be calculated from information available at discharge.",
+    "Yesterday, you created these columns in pandas before training. Today, a custom transformer learns the sodium median itself. It sits at the beginning of a scikit-learn pipeline, followed by preprocessing and the model. When you train, the pipeline learns from the training discharges. When you predict, it reuses exactly the same values. That means you're less likely to prepare new patients differently from the patients used for training. The pipeline also accepts only the approved discharge columns, so outcomes and post-discharge calls stay out.",
+    "We compare six models. There's the Day 69 baseline, then one model for each new feature, then a model with both features. Another version adds stronger regularization, which discourages large coefficients. Finally, a small gradient boosting model gives us a different type of model to compare. Testing one change at a time is called an ablation study. It helps you see which change made a difference.",
+    "All six models learn from 1,436 training discharges and are compared on the same 473 validation discharges. The 491 later test discharges stay out of today's comparison.",
+    "Look at more than one metric. The area under the ROC curve tells you how well the model separates readmitted patients from those who weren't readmitted. The baseline scores about 0.695. Average precision, which we use as our main precision and recall summary, rises from 0.352 for the baseline to 0.367 when we add sodium distance.",
+    "Next, check calibration. If a model says a group has a 20 percent risk, roughly one in five of those patients should be readmitted. All six models predicted average risks around 17 to 18 percent, while the actual validation rate was about 15 percent. So their probabilities tend to be a little high. The Brier score combines errors in ranking and probability, and a lower score is better.",
+    "The care team also has a limited number of follow-up reviews. If the team reviews 30 percent of the validation discharges, that's 141 patients. The baseline list contains 37 patients who were readmitted, or 26.2 percent. The sodium distance list contains 41, or 29.1 percent. Giving every model the same number of reviews makes this a fairer comparison than comparing lists of different lengths.",
+    "The gradient boosting model is a useful warning. Its training ROC score was about 0.83, but its validation score was only 0.68. It fit the training data much better than the later data, which suggests overfitting. A more complicated model isn't automatically a better one.",
+    "There's a new Streamlit page called Model Iteration. You can pick a candidate, change the review capacity, and inspect the ranking, calibration, review list, and feature importance. Changing the capacity doesn't retrain the models.",
+    "Should the app switch to a new model? Not yet. We repeated the comparison on 300 bootstrap samples, and every interval for the differences between candidates and the baseline included zero. The small gains could be due to chance, and there are only 72 readmissions in the validation data. The app keeps the Day 69 baseline for scoring.",
+    "On Day 72, you'll turn to data quality. You'll introduce simulated problems into copies of the discharge data and build a report that shows which records need attention before you train or score a model."
+  ],
+  "zip": "day71_all_materials.zip",
+  "md": "lesson.md"
+}

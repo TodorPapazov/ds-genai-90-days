@@ -1454,6 +1454,24 @@
         "Streamlit AppTest",
         "pytest"
       ]
+    },
+    {
+      "day": 71,
+      "folder": "day71",
+      "title": "Healthcare capstone feature engineering and model iteration",
+      "tags": [
+        "Capstone",
+        "Streamlit",
+        "Healthcare AI",
+        "Readmission",
+        "Feature engineering",
+        "scikit-learn",
+        "Calibration",
+        "Bootstrap",
+        "SQL",
+        "Streamlit AppTest",
+        "pytest"
+      ]
     }
   ]
 }

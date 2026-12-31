@@ -1,0 +1,114 @@
+Day 71 healthcare capstone: feature engineering and model iteration (simulated data only)
+train: 1436 discharges, 255 readmitted, 2026-01-01 to 2026-06-16
+validation: 473 discharges, 72 readmitted, 2026-06-17 to 2026-08-08
+Test: 491 discharges, not used for Day 71 comparison
+Sodium training median: 139.1
+
+Validation comparison; each model reviews the top 141 discharges
+                 Model  AUROC  Average precision  PR AUC (trapezoid)  Brier    ECE  Mean predicted  Top-k readmitted  Top-k precision  Top-k recall
+       Day 69 baseline 0.6954             0.3522              0.3480 0.1188 0.0308          0.1770                37           0.2624        0.5139
+       Sodium distance 0.6967             0.3665              0.3620 0.1177 0.0345          0.1748                41           0.2908        0.5694
+    Older, lives alone 0.6955             0.3509              0.3453 0.1184 0.0312          0.1779                38           0.2695        0.5278
+         Both features 0.6956             0.3653              0.3604 0.1173 0.0350          0.1757                40           0.2837        0.5556
+Both, stronger penalty 0.6963             0.3622              0.3567 0.1171 0.0288          0.1761                41           0.2908        0.5694
+     Gradient boosting 0.6840             0.3486              0.3439 0.1198 0.0328          0.1740                37           0.2624        0.5139
+
+Dummy reference (top-k precision is the expected precision of a random list)
+{"model": "Dummy (training rate)", "roc_auc": 0.5, "average_precision": 0.1522, "brier": 0.1297, "log_loss": 0.4288, "ece": 0.0259, "mean_predicted": 0.1776, "top_k_precision": 0.1522}
+
+Training and validation average precision (overfitting check)
+                 model  train_roc_auc  roc_auc  train_average_precision  average_precision
+       Day 69 baseline         0.7141   0.6954                   0.3844             0.3522
+       Sodium distance         0.7249   0.6967                   0.3907             0.3665
+    Older, lives alone         0.7163   0.6955                   0.3853             0.3509
+         Both features         0.7267   0.6956                   0.3939             0.3653
+Both, stronger penalty         0.7265   0.6963                   0.3945             0.3622
+     Gradient boosting         0.8325   0.6840                   0.5664             0.3486
+
+Precision at several review capacities
+model     Day 69 baseline  Sodium distance  Older, lives alone  Both features  Both, stronger penalty  Gradient boosting
+capacity                                                                                                                
+0.05               0.4348           0.5217              0.4783         0.5217                  0.5652             0.5652
+0.10               0.3830           0.4043              0.4043         0.4681                  0.4468             0.3830
+0.15               0.3714           0.3714              0.3714         0.3857                  0.3857             0.2857
+0.20               0.3085           0.3298              0.3404         0.3191                  0.3298             0.2979
+0.25               0.3051           0.2966              0.2881         0.2966                  0.3051             0.3051
+0.30               0.2624           0.2908              0.2695         0.2837                  0.2908             0.2624
+
+Paired bootstrap differences versus Day 69 baseline
+                 model            metric  difference  ci_low  ci_high  samples
+       Sodium distance           roc_auc      0.0012 -0.0201   0.0226      300
+       Sodium distance average_precision      0.0143 -0.0303   0.0595      300
+       Sodium distance             brier     -0.0011 -0.0041   0.0021      300
+       Sodium distance   top_k_precision      0.0284 -0.0179   0.0638      300
+    Older, lives alone           roc_auc      0.0001 -0.0095   0.0098      300
+    Older, lives alone average_precision     -0.0013 -0.0322   0.0292      300
+    Older, lives alone             brier     -0.0004 -0.0021   0.0018      300
+    Older, lives alone   top_k_precision      0.0071 -0.0355   0.0284      300
+         Both features           roc_auc      0.0001 -0.0252   0.0229      300
+         Both features average_precision      0.0131 -0.0324   0.0642      300
+         Both features             brier     -0.0015 -0.0048   0.0019      300
+         Both features   top_k_precision      0.0213 -0.0250   0.0567      300
+Both, stronger penalty           roc_auc      0.0009 -0.0227   0.0232      300
+Both, stronger penalty average_precision      0.0100 -0.0356   0.0630      300
+Both, stronger penalty             brier     -0.0017 -0.0049   0.0016      300
+Both, stronger penalty   top_k_precision      0.0284 -0.0179   0.0567      300
+     Gradient boosting           roc_auc     -0.0115 -0.0469   0.0265      300
+     Gradient boosting average_precision     -0.0036 -0.0615   0.0583      300
+     Gradient boosting             brier      0.0010 -0.0040   0.0056      300
+     Gradient boosting   top_k_precision      0.0000 -0.0426   0.0567      300
+
+Calibration on validation data
+                 model  bin  n  readmitted  mean_predicted  observed  ci_low  ci_high
+       Day 69 baseline    1 95           7          0.0587    0.0737  0.0361   0.1444
+       Day 69 baseline    2 95           6          0.1033    0.0632  0.0293   0.1310
+       Day 69 baseline    3 95          12          0.1489    0.1263  0.0738   0.2079
+       Day 69 baseline    4 94          18          0.2127    0.1915  0.1247   0.2825
+       Day 69 baseline    5 94          29          0.3636    0.3085  0.2242   0.4079
+       Sodium distance    1 95           8          0.0546    0.0842  0.0433   0.1575
+       Sodium distance    2 95           8          0.0987    0.0842  0.0433   0.1575
+       Sodium distance    3 95           9          0.1428    0.0947  0.0506   0.1703
+       Sodium distance    4 94          16          0.2073    0.1702  0.1076   0.2587
+       Sodium distance    5 94          31          0.3731    0.3298  0.2431   0.4299
+    Older, lives alone    1 95           7          0.0601    0.0737  0.0361   0.1444
+    Older, lives alone    2 95           7          0.1027    0.0737  0.0361   0.1444
+    Older, lives alone    3 95          11          0.1466    0.1158  0.0659   0.1955
+    Older, lives alone    4 94          15          0.2116    0.1596  0.0992   0.2467
+    Older, lives alone    5 94          32          0.3711    0.3404  0.2526   0.4408
+         Both features    1 95           8          0.0558    0.0842  0.0433   0.1575
+         Both features    2 95           8          0.0979    0.0842  0.0433   0.1575
+         Both features    3 95           9          0.1425    0.0947  0.0506   0.1703
+         Both features    4 94          17          0.2061    0.1809  0.1161   0.2707
+         Both features    5 94          30          0.3789    0.3191  0.2336   0.4189
+Both, stronger penalty    1 95           7          0.0613    0.0737  0.0361   0.1444
+Both, stronger penalty    2 95           9          0.1028    0.0947  0.0506   0.1703
+Both, stronger penalty    3 95           9          0.1459    0.0947  0.0506   0.1703
+Both, stronger penalty    4 94          16          0.2048    0.1702  0.1076   0.2587
+Both, stronger penalty    5 94          31          0.3679    0.3298  0.2431   0.4299
+     Gradient boosting    1 95           9          0.0673    0.0947  0.0506   0.1703
+     Gradient boosting    2 95           6          0.1000    0.0632  0.0293   0.1310
+     Gradient boosting    3 95          10          0.1390    0.1053  0.0582   0.1830
+     Gradient boosting    4 94          19          0.2035    0.2021  0.1334   0.2943
+     Gradient boosting    5 94          28          0.3625    0.2979  0.2148   0.3968
+
+Permutation importance: Both features model, drop in validation average precision
+             feature  mean_drop  std_drop
+prior_admissions_12m     0.0728    0.0250
+                 age     0.0716    0.0281
+   comorbidity_count     0.0391    0.0185
+           diagnosis     0.0343    0.0163
+         lives_alone     0.0245    0.0195
+              sodium     0.0205    0.0137
+    medication_count     0.0163    0.0071
+      length_of_stay    -0.0040    0.0087
+
+Recommended candidate under the fixed rule: Day 69 baseline
+Risk Model and Discharge Assistant continue to use the Day 69 baseline.
+The Day 71 comparison did not use test outcomes.
+Check reproduces Day 69 baseline and Day 70 candidates: PASS
+Check feature center learned from training data: PASS
+Check every model reviews the same number of discharges: PASS
+Check SQL agrees with pandas top-k: PASS
+Check probabilities are valid: PASS
+Check training precedes validation: PASS
+Day 71 checks: PASS
