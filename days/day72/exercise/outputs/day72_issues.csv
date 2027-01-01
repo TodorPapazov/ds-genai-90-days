@@ -1,0 +1,61 @@
+scenario,row_number,encounter_id,rule,column,severity,observed,expected
+Mixed data errors,11,SIM-ENC-0011,age.required,age,FAIL,(missing),value is present
+Mixed data errors,21,SIM-ENC-0021,age.required,age,FAIL,(missing),value is present
+Mixed data errors,31,SIM-ENC-0031,age.required,age,FAIL,(missing),value is present
+Mixed data errors,41,SIM-ENC-0041,age.required,age,FAIL,(missing),value is present
+Mixed data errors,2401,SIM-ENC-0051,encounter_id.unique,encounter_id,FAIL,SIM-ENC-0051,one row per encounter
+Mixed data errors,2402,SIM-ENC-0061,encounter_id.unique,encounter_id,FAIL,SIM-ENC-0061,one row per encounter
+Mixed data errors,2403,SIM-ENC-0071,encounter_id.unique,encounter_id,FAIL,SIM-ENC-0071,one row per encounter
+Mixed data errors,2404,SIM-ENC-0081,encounter_id.unique,encounter_id,FAIL,SIM-ENC-0081,one row per encounter
+Mixed data errors,2405,SIM-ENC-0151,encounter_id.unique,encounter_id,FAIL,SIM-ENC-0151,one row per encounter
+Mixed data errors,2406,SIM-ENC-0251,encounter_id.unique,encounter_id,FAIL,SIM-ENC-0251,one row per encounter
+Mixed data errors,2401,SIM-ENC-0051,patient_id.unique,patient_id,FAIL,SIM-PAT-0051,one encounter per simulated patient
+Mixed data errors,2402,SIM-ENC-0061,patient_id.unique,patient_id,FAIL,SIM-PAT-0061,one encounter per simulated patient
+Mixed data errors,2403,SIM-ENC-0071,patient_id.unique,patient_id,FAIL,SIM-PAT-0071,one encounter per simulated patient
+Mixed data errors,2404,SIM-ENC-0081,patient_id.unique,patient_id,FAIL,SIM-PAT-0081,one encounter per simulated patient
+Mixed data errors,2407,SIM-ENC-9001,patient_id.unique,patient_id,FAIL,SIM-PAT-0351,one encounter per simulated patient
+Mixed data errors,101,SIM-ENC-0101,age.range,age,FAIL,130.0,integer from 18 to 100
+Mixed data errors,201,SIM-ENC-0201,age.range,age,FAIL,130.0,integer from 18 to 100
+Mixed data errors,301,SIM-ENC-0301,age.range,age,FAIL,130.0,integer from 18 to 100
+Mixed data errors,401,SIM-ENC-0401,length_of_stay.range,length_of_stay,FAIL,0,integer from 1 to 30
+Mixed data errors,501,SIM-ENC-0501,length_of_stay.range,length_of_stay,FAIL,0,integer from 1 to 30
+Mixed data errors,601,SIM-ENC-0601,length_of_stay.range,length_of_stay,FAIL,0,integer from 1 to 30
+Mixed data errors,1001,SIM-ENC-1001,medication_count.range,medication_count,FAIL,2.5,integer from 0 to 40
+Mixed data errors,1101,SIM-ENC-1101,medication_count.range,medication_count,FAIL,2.5,integer from 0 to 40
+Mixed data errors,701,SIM-ENC-0701,sodium.range,sodium,FAIL,180.0,"number from 115 to 160 mmol/L, or missing"
+Mixed data errors,801,SIM-ENC-0801,sodium.range,sodium,FAIL,180.0,"number from 115 to 160 mmol/L, or missing"
+Mixed data errors,901,SIM-ENC-0901,sodium.range,sodium,FAIL,180.0,"number from 115 to 160 mmol/L, or missing"
+Mixed data errors,1201,SIM-ENC-1201,department.consistent,department,FAIL,Oncology,department matches the diagnosis
+Mixed data errors,1301,SIM-ENC-1301,department.consistent,department,FAIL,Cardiology,department matches the diagnosis
+Mixed data errors,1501,SIM-ENC-1501,discharge_date.follow_up,discharge_date,FAIL,2026-11-20,discharge at least 30 days before 2026-11-30
+Mixed data errors,1601,SIM-ENC-1601,discharge_date.follow_up,discharge_date,FAIL,2026-11-20,discharge at least 30 days before 2026-11-30
+Missing values,11,SIM-ENC-0011,age.required,age,FAIL,(missing),value is present
+Missing values,21,SIM-ENC-0021,age.required,age,FAIL,(missing),value is present
+Missing values,31,SIM-ENC-0031,age.required,age,FAIL,(missing),value is present
+Missing values,41,SIM-ENC-0041,age.required,age,FAIL,(missing),value is present
+Invalid values,101,SIM-ENC-0101,age.range,age,FAIL,130,integer from 18 to 100
+Invalid values,201,SIM-ENC-0201,age.range,age,FAIL,130,integer from 18 to 100
+Invalid values,301,SIM-ENC-0301,age.range,age,FAIL,130,integer from 18 to 100
+Invalid values,401,SIM-ENC-0401,length_of_stay.range,length_of_stay,FAIL,0,integer from 1 to 30
+Invalid values,501,SIM-ENC-0501,length_of_stay.range,length_of_stay,FAIL,0,integer from 1 to 30
+Invalid values,601,SIM-ENC-0601,length_of_stay.range,length_of_stay,FAIL,0,integer from 1 to 30
+Invalid values,1001,SIM-ENC-1001,medication_count.range,medication_count,FAIL,2.5,integer from 0 to 40
+Invalid values,1101,SIM-ENC-1101,medication_count.range,medication_count,FAIL,2.5,integer from 0 to 40
+Invalid values,701,SIM-ENC-0701,sodium.range,sodium,FAIL,180.0,"number from 115 to 160 mmol/L, or missing"
+Invalid values,801,SIM-ENC-0801,sodium.range,sodium,FAIL,180.0,"number from 115 to 160 mmol/L, or missing"
+Invalid values,901,SIM-ENC-0901,sodium.range,sodium,FAIL,180.0,"number from 115 to 160 mmol/L, or missing"
+Invalid values,1201,SIM-ENC-1201,department.consistent,department,FAIL,Oncology,department matches the diagnosis
+Invalid values,1301,SIM-ENC-1301,department.consistent,department,FAIL,Cardiology,department matches the diagnosis
+Invalid values,1501,SIM-ENC-1501,discharge_date.follow_up,discharge_date,FAIL,2026-11-20,discharge at least 30 days before 2026-11-30
+Invalid values,1601,SIM-ENC-1601,discharge_date.follow_up,discharge_date,FAIL,2026-11-20,discharge at least 30 days before 2026-11-30
+Duplicate records,2401,SIM-ENC-0051,encounter_id.unique,encounter_id,FAIL,SIM-ENC-0051,one row per encounter
+Duplicate records,2402,SIM-ENC-0061,encounter_id.unique,encounter_id,FAIL,SIM-ENC-0061,one row per encounter
+Duplicate records,2403,SIM-ENC-0071,encounter_id.unique,encounter_id,FAIL,SIM-ENC-0071,one row per encounter
+Duplicate records,2404,SIM-ENC-0081,encounter_id.unique,encounter_id,FAIL,SIM-ENC-0081,one row per encounter
+Duplicate records,2405,SIM-ENC-0151,encounter_id.unique,encounter_id,FAIL,SIM-ENC-0151,one row per encounter
+Duplicate records,2406,SIM-ENC-0251,encounter_id.unique,encounter_id,FAIL,SIM-ENC-0251,one row per encounter
+Duplicate records,2401,SIM-ENC-0051,patient_id.unique,patient_id,FAIL,SIM-PAT-0051,one encounter per simulated patient
+Duplicate records,2402,SIM-ENC-0061,patient_id.unique,patient_id,FAIL,SIM-PAT-0061,one encounter per simulated patient
+Duplicate records,2403,SIM-ENC-0071,patient_id.unique,patient_id,FAIL,SIM-PAT-0071,one encounter per simulated patient
+Duplicate records,2404,SIM-ENC-0081,patient_id.unique,patient_id,FAIL,SIM-PAT-0081,one encounter per simulated patient
+Duplicate records,2407,SIM-ENC-9001,patient_id.unique,patient_id,FAIL,SIM-PAT-0351,one encounter per simulated patient

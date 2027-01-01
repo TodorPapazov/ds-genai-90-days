@@ -1,0 +1,982 @@
+{
+  "seed": 69,
+  "injection_seed": 72,
+  "validation_start": "2026-06-17",
+  "test_start": "2026-08-09",
+  "thresholds": {
+    "psi_moderate": 0.1,
+    "psi_large": 0.25,
+    "sodium_missing_limit": 0.15,
+    "missing_change_limit": 0.05
+  },
+  "sodium_train_median": 139.1,
+  "scenarios": {
+    "Original cohort": {
+      "rows": 2400,
+      "status": "PASS",
+      "checks": {
+        "PASS": 41
+      },
+      "issues": 0,
+      "rows_with_errors": 0,
+      "drift": {
+        "PASS": 16
+      },
+      "leakage": {
+        "PASS": 12
+      }
+    },
+    "Mixed data errors": {
+      "rows": 2407,
+      "status": "FAIL",
+      "checks": {
+        "PASS": 31,
+        "FAIL": 10
+      },
+      "issues": 30,
+      "rows_with_errors": 26,
+      "drift": {
+        "PASS": 15,
+        "WARN": 1
+      },
+      "leakage": {
+        "PASS": 12
+      }
+    },
+    "Missing values": {
+      "rows": 2400,
+      "status": "FAIL",
+      "checks": {
+        "PASS": 39,
+        "FAIL": 2
+      },
+      "issues": 4,
+      "rows_with_errors": 4,
+      "drift": {
+        "PASS": 15,
+        "WARN": 1
+      },
+      "leakage": {
+        "PASS": 12
+      }
+    },
+    "Invalid values": {
+      "rows": 2400,
+      "status": "FAIL",
+      "checks": {
+        "PASS": 34,
+        "FAIL": 7
+      },
+      "issues": 15,
+      "rows_with_errors": 15,
+      "drift": {
+        "PASS": 16
+      },
+      "leakage": {
+        "PASS": 12
+      }
+    },
+    "Duplicate records": {
+      "rows": 2407,
+      "status": "FAIL",
+      "checks": {
+        "PASS": 38,
+        "FAIL": 3
+      },
+      "issues": 11,
+      "rows_with_errors": 7,
+      "drift": {
+        "PASS": 16
+      },
+      "leakage": {
+        "PASS": 12
+      }
+    },
+    "Changed schema": {
+      "rows": 2400,
+      "status": "FAIL",
+      "checks": {
+        "PASS": 36,
+        "FAIL": 2,
+        "SKIPPED": 2
+      },
+      "issues": 0,
+      "rows_with_errors": 0,
+      "drift": {
+        "PASS": 14
+      },
+      "leakage": {
+        "PASS": 12
+      }
+    },
+    "Shifted later period": {
+      "rows": 2400,
+      "status": "WARN",
+      "checks": {
+        "PASS": 41
+      },
+      "issues": 0,
+      "rows_with_errors": 0,
+      "drift": {
+        "PASS": 14,
+        "WARN": 2
+      },
+      "leakage": {
+        "PASS": 12
+      }
+    },
+    "Possible leakage": {
+      "rows": 2400,
+      "status": "FAIL",
+      "checks": {
+        "PASS": 41
+      },
+      "issues": 0,
+      "rows_with_errors": 0,
+      "drift": {
+        "PASS": 16
+      },
+      "leakage": {
+        "PASS": 11,
+        "FAIL": 1
+      }
+    }
+  },
+  "periods": [
+    {
+      "period": "train",
+      "rows": 1436,
+      "start": "2026-01-01",
+      "end": "2026-06-16"
+    },
+    {
+      "period": "validation",
+      "rows": 473,
+      "start": "2026-06-17",
+      "end": "2026-08-08"
+    },
+    {
+      "period": "test",
+      "rows": 491,
+      "start": "2026-08-09",
+      "end": "2026-09-30"
+    }
+  ],
+  "original_missingness": [
+    {
+      "column": "encounter_id",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "patient_id",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "discharge_date",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "department",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "diagnosis",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "age",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "length_of_stay",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "prior_admissions_12m",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "comorbidity_count",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "medication_count",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "sodium",
+      "allowed_to_be_missing": true,
+      "missing": 188,
+      "missing_rate": 0.0783333333,
+      "train": 0.0786908078,
+      "validation": 0.0866807611,
+      "test": 0.0692464358
+    },
+    {
+      "column": "lives_alone",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "post_discharge_calls_30d",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "readmitted_30d",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "note_text",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "simulated",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    }
+  ],
+  "mixed_missingness": [
+    {
+      "column": "encounter_id",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "patient_id",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "discharge_date",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "department",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "diagnosis",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "age",
+      "allowed_to_be_missing": false,
+      "missing": 4,
+      "missing_rate": 0.0016618197,
+      "train": 0.0027720028,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "length_of_stay",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "prior_admissions_12m",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "comorbidity_count",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "medication_count",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "sodium",
+      "allowed_to_be_missing": true,
+      "missing": 307,
+      "missing_rate": 0.1275446614,
+      "train": 0.0776160776,
+      "validation": 0.0870488323,
+      "test": 0.3123732252
+    },
+    {
+      "column": "lives_alone",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "post_discharge_calls_30d",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "readmitted_30d",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "note_text",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    {
+      "column": "simulated",
+      "allowed_to_be_missing": false,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    }
+  ],
+  "departments": [
+    {
+      "department": "Cardiology",
+      "discharges": 1029,
+      "missing_sodium": 82,
+      "missing_rate": 0.0796890185
+    },
+    {
+      "department": "Internal Medicine",
+      "discharges": 474,
+      "missing_sodium": 42,
+      "missing_rate": 0.0886075949
+    },
+    {
+      "department": "Oncology",
+      "discharges": 391,
+      "missing_sodium": 23,
+      "missing_rate": 0.0588235294
+    },
+    {
+      "department": "Pulmonology",
+      "discharges": 506,
+      "missing_sodium": 41,
+      "missing_rate": 0.081027668
+    }
+  ],
+  "distributions": {
+    "Original cohort": {
+      "age": {
+        "labels": [
+          "< 53",
+          "53 to < 62",
+          "62 to < 69",
+          "69 to < 77",
+          ">= 77",
+          "Missing"
+        ],
+        "train": [
+          0.182451,
+          0.198468,
+          0.20961,
+          0.205432,
+          0.204039,
+          0.0
+        ],
+        "test": [
+          0.211813,
+          0.207739,
+          0.185336,
+          0.173116,
+          0.221996,
+          0.0
+        ]
+      },
+      "sodium": {
+        "labels": [
+          "< 136.1",
+          "136.1 to < 138.1",
+          "138.1 to < 140.02",
+          "140.02 to < 142",
+          ">= 142",
+          "Missing"
+        ],
+        "train": [
+          0.178273,
+          0.181058,
+          0.193593,
+          0.17688,
+          0.191504,
+          0.078691
+        ],
+        "test": [
+          0.207739,
+          0.167006,
+          0.221996,
+          0.148676,
+          0.185336,
+          0.069246
+        ]
+      }
+    },
+    "Shifted later period": {
+      "age": {
+        "labels": [
+          "< 53",
+          "53 to < 62",
+          "62 to < 69",
+          "69 to < 77",
+          ">= 77",
+          "Missing"
+        ],
+        "train": [
+          0.182451,
+          0.198468,
+          0.20961,
+          0.205432,
+          0.204039,
+          0.0
+        ],
+        "test": [
+          0.038697,
+          0.0611,
+          0.136456,
+          0.183299,
+          0.580448,
+          0.0
+        ]
+      },
+      "sodium": {
+        "labels": [
+          "< 136.1",
+          "136.1 to < 138.1",
+          "138.1 to < 140.02",
+          "140.02 to < 142",
+          ">= 142",
+          "Missing"
+        ],
+        "train": [
+          0.178273,
+          0.181058,
+          0.193593,
+          0.17688,
+          0.191504,
+          0.078691
+        ],
+        "test": [
+          0.551935,
+          0.175153,
+          0.11609,
+          0.059063,
+          0.028513,
+          0.069246
+        ]
+      }
+    }
+  },
+  "mixed_issues": [
+    {
+      "row_number": 11,
+      "encounter_id": "SIM-ENC-0011",
+      "rule": "age.required",
+      "column": "age",
+      "severity": "FAIL",
+      "observed": "(missing)",
+      "expected": "value is present"
+    },
+    {
+      "row_number": 21,
+      "encounter_id": "SIM-ENC-0021",
+      "rule": "age.required",
+      "column": "age",
+      "severity": "FAIL",
+      "observed": "(missing)",
+      "expected": "value is present"
+    },
+    {
+      "row_number": 31,
+      "encounter_id": "SIM-ENC-0031",
+      "rule": "age.required",
+      "column": "age",
+      "severity": "FAIL",
+      "observed": "(missing)",
+      "expected": "value is present"
+    },
+    {
+      "row_number": 41,
+      "encounter_id": "SIM-ENC-0041",
+      "rule": "age.required",
+      "column": "age",
+      "severity": "FAIL",
+      "observed": "(missing)",
+      "expected": "value is present"
+    },
+    {
+      "row_number": 2401,
+      "encounter_id": "SIM-ENC-0051",
+      "rule": "encounter_id.unique",
+      "column": "encounter_id",
+      "severity": "FAIL",
+      "observed": "SIM-ENC-0051",
+      "expected": "one row per encounter"
+    },
+    {
+      "row_number": 2402,
+      "encounter_id": "SIM-ENC-0061",
+      "rule": "encounter_id.unique",
+      "column": "encounter_id",
+      "severity": "FAIL",
+      "observed": "SIM-ENC-0061",
+      "expected": "one row per encounter"
+    },
+    {
+      "row_number": 2403,
+      "encounter_id": "SIM-ENC-0071",
+      "rule": "encounter_id.unique",
+      "column": "encounter_id",
+      "severity": "FAIL",
+      "observed": "SIM-ENC-0071",
+      "expected": "one row per encounter"
+    },
+    {
+      "row_number": 2404,
+      "encounter_id": "SIM-ENC-0081",
+      "rule": "encounter_id.unique",
+      "column": "encounter_id",
+      "severity": "FAIL",
+      "observed": "SIM-ENC-0081",
+      "expected": "one row per encounter"
+    },
+    {
+      "row_number": 2405,
+      "encounter_id": "SIM-ENC-0151",
+      "rule": "encounter_id.unique",
+      "column": "encounter_id",
+      "severity": "FAIL",
+      "observed": "SIM-ENC-0151",
+      "expected": "one row per encounter"
+    },
+    {
+      "row_number": 2406,
+      "encounter_id": "SIM-ENC-0251",
+      "rule": "encounter_id.unique",
+      "column": "encounter_id",
+      "severity": "FAIL",
+      "observed": "SIM-ENC-0251",
+      "expected": "one row per encounter"
+    },
+    {
+      "row_number": 2401,
+      "encounter_id": "SIM-ENC-0051",
+      "rule": "patient_id.unique",
+      "column": "patient_id",
+      "severity": "FAIL",
+      "observed": "SIM-PAT-0051",
+      "expected": "one encounter per simulated patient"
+    },
+    {
+      "row_number": 2402,
+      "encounter_id": "SIM-ENC-0061",
+      "rule": "patient_id.unique",
+      "column": "patient_id",
+      "severity": "FAIL",
+      "observed": "SIM-PAT-0061",
+      "expected": "one encounter per simulated patient"
+    },
+    {
+      "row_number": 2403,
+      "encounter_id": "SIM-ENC-0071",
+      "rule": "patient_id.unique",
+      "column": "patient_id",
+      "severity": "FAIL",
+      "observed": "SIM-PAT-0071",
+      "expected": "one encounter per simulated patient"
+    },
+    {
+      "row_number": 2404,
+      "encounter_id": "SIM-ENC-0081",
+      "rule": "patient_id.unique",
+      "column": "patient_id",
+      "severity": "FAIL",
+      "observed": "SIM-PAT-0081",
+      "expected": "one encounter per simulated patient"
+    },
+    {
+      "row_number": 2407,
+      "encounter_id": "SIM-ENC-9001",
+      "rule": "patient_id.unique",
+      "column": "patient_id",
+      "severity": "FAIL",
+      "observed": "SIM-PAT-0351",
+      "expected": "one encounter per simulated patient"
+    },
+    {
+      "row_number": 101,
+      "encounter_id": "SIM-ENC-0101",
+      "rule": "age.range",
+      "column": "age",
+      "severity": "FAIL",
+      "observed": "130.0",
+      "expected": "integer from 18 to 100"
+    },
+    {
+      "row_number": 201,
+      "encounter_id": "SIM-ENC-0201",
+      "rule": "age.range",
+      "column": "age",
+      "severity": "FAIL",
+      "observed": "130.0",
+      "expected": "integer from 18 to 100"
+    },
+    {
+      "row_number": 301,
+      "encounter_id": "SIM-ENC-0301",
+      "rule": "age.range",
+      "column": "age",
+      "severity": "FAIL",
+      "observed": "130.0",
+      "expected": "integer from 18 to 100"
+    },
+    {
+      "row_number": 401,
+      "encounter_id": "SIM-ENC-0401",
+      "rule": "length_of_stay.range",
+      "column": "length_of_stay",
+      "severity": "FAIL",
+      "observed": "0",
+      "expected": "integer from 1 to 30"
+    },
+    {
+      "row_number": 501,
+      "encounter_id": "SIM-ENC-0501",
+      "rule": "length_of_stay.range",
+      "column": "length_of_stay",
+      "severity": "FAIL",
+      "observed": "0",
+      "expected": "integer from 1 to 30"
+    },
+    {
+      "row_number": 601,
+      "encounter_id": "SIM-ENC-0601",
+      "rule": "length_of_stay.range",
+      "column": "length_of_stay",
+      "severity": "FAIL",
+      "observed": "0",
+      "expected": "integer from 1 to 30"
+    },
+    {
+      "row_number": 1001,
+      "encounter_id": "SIM-ENC-1001",
+      "rule": "medication_count.range",
+      "column": "medication_count",
+      "severity": "FAIL",
+      "observed": "2.5",
+      "expected": "integer from 0 to 40"
+    },
+    {
+      "row_number": 1101,
+      "encounter_id": "SIM-ENC-1101",
+      "rule": "medication_count.range",
+      "column": "medication_count",
+      "severity": "FAIL",
+      "observed": "2.5",
+      "expected": "integer from 0 to 40"
+    },
+    {
+      "row_number": 701,
+      "encounter_id": "SIM-ENC-0701",
+      "rule": "sodium.range",
+      "column": "sodium",
+      "severity": "FAIL",
+      "observed": "180.0",
+      "expected": "number from 115 to 160 mmol/L, or missing"
+    },
+    {
+      "row_number": 801,
+      "encounter_id": "SIM-ENC-0801",
+      "rule": "sodium.range",
+      "column": "sodium",
+      "severity": "FAIL",
+      "observed": "180.0",
+      "expected": "number from 115 to 160 mmol/L, or missing"
+    },
+    {
+      "row_number": 901,
+      "encounter_id": "SIM-ENC-0901",
+      "rule": "sodium.range",
+      "column": "sodium",
+      "severity": "FAIL",
+      "observed": "180.0",
+      "expected": "number from 115 to 160 mmol/L, or missing"
+    },
+    {
+      "row_number": 1201,
+      "encounter_id": "SIM-ENC-1201",
+      "rule": "department.consistent",
+      "column": "department",
+      "severity": "FAIL",
+      "observed": "Oncology",
+      "expected": "department matches the diagnosis"
+    },
+    {
+      "row_number": 1301,
+      "encounter_id": "SIM-ENC-1301",
+      "rule": "department.consistent",
+      "column": "department",
+      "severity": "FAIL",
+      "observed": "Cardiology",
+      "expected": "department matches the diagnosis"
+    },
+    {
+      "row_number": 1501,
+      "encounter_id": "SIM-ENC-1501",
+      "rule": "discharge_date.follow_up",
+      "column": "discharge_date",
+      "severity": "FAIL",
+      "observed": "2026-11-20",
+      "expected": "discharge at least 30 days before 2026-11-30"
+    },
+    {
+      "row_number": 1601,
+      "encounter_id": "SIM-ENC-1601",
+      "rule": "discharge_date.follow_up",
+      "column": "discharge_date",
+      "severity": "FAIL",
+      "observed": "2026-11-20",
+      "expected": "discharge at least 30 days before 2026-11-30"
+    }
+  ],
+  "duplicate_encounters": [
+    {
+      "encounter_id": "SIM-ENC-0051",
+      "copies": 2
+    },
+    {
+      "encounter_id": "SIM-ENC-0061",
+      "copies": 2
+    },
+    {
+      "encounter_id": "SIM-ENC-0071",
+      "copies": 2
+    },
+    {
+      "encounter_id": "SIM-ENC-0081",
+      "copies": 2
+    },
+    {
+      "encounter_id": "SIM-ENC-0151",
+      "copies": 2
+    },
+    {
+      "encounter_id": "SIM-ENC-0251",
+      "copies": 2
+    }
+  ],
+  "leakage": [
+    {
+      "check": "features.forbidden",
+      "status": "PASS",
+      "detail": "no identifiers, outcomes, notes, or post-discharge fields"
+    },
+    {
+      "check": "features.approved",
+      "status": "PASS",
+      "detail": "inputs match the eight approved discharge features"
+    },
+    {
+      "check": "time.train_before_validation",
+      "status": "PASS",
+      "detail": "train ends before validation starts"
+    },
+    {
+      "check": "overlap.encounter_id.train_validation",
+      "status": "PASS",
+      "detail": "0 shared values"
+    },
+    {
+      "check": "overlap.patient_id.train_validation",
+      "status": "PASS",
+      "detail": "0 shared values"
+    },
+    {
+      "check": "time.train_before_test",
+      "status": "PASS",
+      "detail": "train ends before test starts"
+    },
+    {
+      "check": "overlap.encounter_id.train_test",
+      "status": "PASS",
+      "detail": "0 shared values"
+    },
+    {
+      "check": "overlap.patient_id.train_test",
+      "status": "PASS",
+      "detail": "0 shared values"
+    },
+    {
+      "check": "time.validation_before_test",
+      "status": "PASS",
+      "detail": "validation ends before test starts"
+    },
+    {
+      "check": "overlap.encounter_id.validation_test",
+      "status": "PASS",
+      "detail": "0 shared values"
+    },
+    {
+      "check": "overlap.patient_id.validation_test",
+      "status": "PASS",
+      "detail": "0 shared values"
+    },
+    {
+      "check": "features.copied",
+      "status": "PASS",
+      "detail": "no approved input exactly copies the label or post-discharge calls"
+    }
+  ],
+  "blocked_scenarios": [
+    "Mixed data errors",
+    "Missing values",
+    "Invalid values",
+    "Duplicate records",
+    "Changed schema",
+    "Possible leakage"
+  ],
+  "allowed_scenarios": [
+    "Original cohort",
+    "Shifted later period"
+  ],
+  "rejected_features": {
+    "post_discharge_calls_30d": true,
+    "readmitted_30d": true,
+    "patient_id": true
+  },
+  "day72_used_test_outcomes": false,
+  "checks": {
+    "original cohort passes every check": true,
+    "fixed periods match the Day 69 temporal split": true,
+    "every scenario has the expected status": true,
+    "every failing scenario is blocked before training": true,
+    "forbidden model inputs are rejected": true,
+    "SQL agrees with pandas duplicate counts": true,
+    "imputation uses the training median": true,
+    "source data remains unchanged": true
+  },
+  "all_passed": true
+}

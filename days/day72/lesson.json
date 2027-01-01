@@ -1,0 +1,99 @@
+{
+  "day": 72,
+  "title": "Healthcare capstone data quality checks: validate simulated discharge data, guard against leakage, and measure drift in Streamlit",
+  "concept": "Today continues the <b>Days 69-95 healthcare capstone</b>. You build a detailed pandas report using rules for schema, missing values, ranges, duplicates, leakage, and drift between periods. A new Streamlit page, <b>Data Quality</b>, shows the original cohort and copies with simulated problems.<br><br><b>Lesson-box run (simulated data only, seed 69):</b> the original <b>2,400</b> discharges passed. The mixed-error copy had <b>30</b> issues across <b>26</b> rows and was blocked before training. A later-period shift raised drift warnings even though every value remained within range. <b>137 pytest checks passed</b>. See the full Markdown lesson for details and commit steps.",
+  "stats": [
+    [
+      "Execution",
+      "Local lesson box: eight data scenarios, local SQLite, drift checks, training gate, pytest, Streamlit AppTest, and server health check."
+    ],
+    [
+      "Original cohort",
+      "2,400 discharges passed 41 table and row checks, 16 drift checks, and 12 leakage checks."
+    ],
+    [
+      "Mixed data errors",
+      "2,407 rows; 30 row issues across 26 rows; training blocked."
+    ],
+    [
+      "Missing sodium",
+      "Original: 188 of 2,400 (7.83%). Mixed errors: 12.75% overall and 31.24% in the test period."
+    ],
+    [
+      "Drift",
+      "Original test PSI: age 0.0148, sodium 0.0158. Shifted later period: age 0.8121, sodium 0.9030."
+    ],
+    [
+      "Leakage guard",
+      "Forbidden features and an exact copy of the readmission outcome block the new training gate."
+    ],
+    [
+      "Decision",
+      "Keep the original cohort unchanged and continue to use the Day 69 baseline for app scoring."
+    ],
+    [
+      "Tests",
+      "137 pytest checks passed: 90 retained from Days 69-71 and 47 new; 16 in total use Streamlit AppTest."
+    ]
+  ],
+  "steps": [
+    "Read docs/data_contract.md and the rules in capstone/quality.py. Identify which checks apply to a whole table and which apply to individual rows.",
+    "Run python run_day72_pipeline.py from exercise/. Confirm that the original cohort passes and compare the eight scenarios.",
+    "Inspect outputs/day72_issues.csv and outputs/day72_quarantine.csv. Compare the duplicate counts with outputs/day72_duplicates.sql.",
+    "Start the app with python -m streamlit run app.py and open Data Quality. Switch between Original cohort, Mixed data errors, and Shifted later period.",
+    "Open the Leakage guard tab and add post_discharge_calls_30d to the proposed inputs. Then open Possible leakage and explain how that error differs.",
+    "Run python -m pytest -v.",
+    "Write your own observations in docs/day72_findings.md, including one error that blocks training and one warning that needs investigation."
+  ],
+  "snippets": [
+    {
+      "title": "Check data quality and fit the baseline",
+      "lang": "python",
+      "code": "from capstone.quality import check_quality, fit_checked_baseline, load_raw\n\ncohort = load_raw()\nreport = check_quality(cohort)\nprint(report.summary())\nprint(report.issues)\npipe = fit_checked_baseline(cohort)"
+    },
+    {
+      "title": "Find duplicate encounters in local SQLite",
+      "lang": "sql",
+      "code": "SELECT encounter_id, COUNT(*) AS copies\nFROM discharges\nWHERE encounter_id IS NOT NULL\nGROUP BY encounter_id\nHAVING COUNT(*) > 1\nORDER BY encounter_id;"
+    },
+    {
+      "title": "Run the pipeline, tests, and app",
+      "lang": "bash",
+      "code": "cd days/day72/exercise\npython -m pip install -r requirements.txt\npython run_day72_pipeline.py\npython -m pytest -v\npython -m streamlit run app.py"
+    }
+  ],
+  "images": [
+    [
+      "day72_v1_cheat_sheet.png",
+      "Sheet 1: Cheat Sheet (Validation Rules, Missingness and Drift Charts)"
+    ],
+    [
+      "day72_v2_infographic.png",
+      "Sheet 2: Visual Infographic (Quality Workflow, Shifted Distributions, Issues, Department Missingness)"
+    ],
+    [
+      "day72_v3_worksheet.png",
+      "Sheet 3: Hands-On Code Worksheet (60-90 Min Checklist, Commands, Scenario Results, Drift Chart)"
+    ],
+    [
+      "day72_v4_quiz.png",
+      "Sheet 4: Practice Quiz & Answer Key (6 Questions)"
+    ]
+  ],
+  "pdf": "day72_lesson.pdf",
+  "audio": "day72_podcast.mp3",
+  "podcast": [
+    "Welcome to Day 72 of your data science and generative AI plan. Today we're continuing the healthcare capstone with data quality checks. Yesterday, you compared several models that estimate the chance a patient returns to the hospital within thirty days. Before trusting a model, we need to know whether the data going into it is reliable. Everything here uses simulated discharge data.",
+    "On Day 69, you created a data contract. The loader rejected a file if it broke that contract. Today, you'll get a more detailed report. It runs all the applicable checks together and tells you which rule failed, which record failed, and what value was expected. We write these rules in pandas, using the same general approach as a data validation library.",
+    "Some checks concern the whole table. Are all sixteen expected columns present? Did an unexpected column appear? Other checks concern individual records. Is the patient's age a whole number between eighteen and one hundred? Does the diagnosis match the hospital department? Has enough time passed to know whether the patient was readmitted?",
+    "Missing values need some judgment. Sodium is allowed to be missing in this project, and the model fills it in using the median from the training data. Age is required, so a missing age blocks training. In the original data, about eight percent of sodium values are missing. In one changed copy, we remove more sodium values from the latest period. The overall percentage still looks fairly modest, but in that latest period, about thirty one percent are missing. That's why it's useful to break the results down by time period or department.",
+    "Duplicates also need investigation. Sometimes the same record is loaded twice, and the copies are exactly identical. Other times, two records have the same identifier but different values. If that happens, you shouldn't automatically delete one of them. First find out which version is correct. Today's report lists the affected records and holds the whole batch instead of silently changing the data.",
+    "Next comes leakage. Our prediction happens when the patient leaves the hospital. Information recorded after discharge, such as later phone calls, cannot be an input to that prediction. The leakage guard checks the approved inputs and makes sure the training, validation, and test periods don't overlap. It also detects an approved column that exactly copies the outcome. In one demonstration, every value in the changed column still looks valid, but the column contains the answer the model is supposed to predict.",
+    "Then we look at drift. Drift means that the distribution of the data changes over time. We compare later discharges with the training discharges using a measure called the population stability index. In the original simulated data, the periods are quite similar. In another copy, we make the later patients older and lower their sodium values. Every individual value is still within its allowed range, yet the later population looks very different. A drift warning is a reason to investigate. It doesn't prove that the model has stopped working well.",
+    "These tasks are closely related to healthcare analytics jobs. Recent healthcare job postings ask analysts to use SQL and Python to check completeness, find inconsistent records, monitor changes over time, and report exceptions for people to review.",
+    "You'll explore all of this on a new app page called Data Quality. You can switch between the original cohort and several copies with deliberately added problems, filter the issue report, compare distributions, and test the leakage guard. None of those experiments changes the saved data.",
+    "On Day 73, we'll turn to calibration. Yesterday, all six models predicted average risks that were a little higher than the actual readmission rate. Next time, you'll see how to adjust those predicted probabilities so they better match what happened."
+  ],
+  "zip": "day72_all_materials.zip",
+  "md": "lesson.md"
+}

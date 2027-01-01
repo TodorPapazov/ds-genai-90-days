@@ -1,0 +1,27 @@
+row_number,encounter_id,rules
+11,SIM-ENC-0011,age.required
+21,SIM-ENC-0021,age.required
+31,SIM-ENC-0031,age.required
+41,SIM-ENC-0041,age.required
+101,SIM-ENC-0101,age.range
+201,SIM-ENC-0201,age.range
+301,SIM-ENC-0301,age.range
+401,SIM-ENC-0401,length_of_stay.range
+501,SIM-ENC-0501,length_of_stay.range
+601,SIM-ENC-0601,length_of_stay.range
+701,SIM-ENC-0701,sodium.range
+801,SIM-ENC-0801,sodium.range
+901,SIM-ENC-0901,sodium.range
+1001,SIM-ENC-1001,medication_count.range
+1101,SIM-ENC-1101,medication_count.range
+1201,SIM-ENC-1201,department.consistent
+1301,SIM-ENC-1301,department.consistent
+1501,SIM-ENC-1501,discharge_date.follow_up
+1601,SIM-ENC-1601,discharge_date.follow_up
+2401,SIM-ENC-0051,encounter_id.unique; patient_id.unique
+2402,SIM-ENC-0061,encounter_id.unique; patient_id.unique
+2403,SIM-ENC-0071,encounter_id.unique; patient_id.unique
+2404,SIM-ENC-0081,encounter_id.unique; patient_id.unique
+2405,SIM-ENC-0151,encounter_id.unique
+2406,SIM-ENC-0251,encounter_id.unique
+2407,SIM-ENC-9001,patient_id.unique

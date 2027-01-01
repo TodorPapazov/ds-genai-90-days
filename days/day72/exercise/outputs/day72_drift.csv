@@ -1,0 +1,127 @@
+scenario,feature,period,reference_n,current_n,reference_missing,current_missing,missing_change,psi,level,status
+Original cohort,age,validation,1436,473,0.0,0.0,0.0,0.007964077613294856,Small,PASS
+Original cohort,length_of_stay,validation,1436,473,0.0,0.0,0.0,0.0027999850174344415,Small,PASS
+Original cohort,prior_admissions_12m,validation,1436,473,0.0,0.0,0.0,1.2066846214094722e-05,Small,PASS
+Original cohort,comorbidity_count,validation,1436,473,0.0,0.0,0.0,0.00643343903330744,Small,PASS
+Original cohort,medication_count,validation,1436,473,0.0,0.0,0.0,0.016230331427390242,Small,PASS
+Original cohort,sodium,validation,1436,473,0.0786908077994429,0.08668076109936575,0.007989953299922845,0.006058208563505133,Small,PASS
+Original cohort,lives_alone,validation,1436,473,0.0,0.0,0.0,0.004314184455169728,Small,PASS
+Original cohort,diagnosis,validation,1436,473,0.0,0.0,0.0,0.01320814117627471,Small,PASS
+Original cohort,age,test,1436,491,0.0,0.0,0.0,0.01483618560083716,Small,PASS
+Original cohort,length_of_stay,test,1436,491,0.0,0.0,0.0,0.009310021353318675,Small,PASS
+Original cohort,prior_admissions_12m,test,1436,491,0.0,0.0,0.0,6.276320434961481e-05,Small,PASS
+Original cohort,comorbidity_count,test,1436,491,0.0,0.0,0.0,0.000978068896123525,Small,PASS
+Original cohort,medication_count,test,1436,491,0.0,0.0,0.0,0.009775763284258738,Small,PASS
+Original cohort,sodium,test,1436,491,0.0786908077994429,0.06924643584521385,-0.00944437195422905,0.015839545234551587,Small,PASS
+Original cohort,lives_alone,test,1436,491,0.0,0.0,0.0,0.0007331947024829946,Small,PASS
+Original cohort,diagnosis,test,1436,491,0.0,0.0,0.0,0.006038418716906383,Small,PASS
+Mixed data errors,age,validation,1443,471,0.002772002772002772,0.0,-0.002772002772002772,0.018631544561583155,Small,PASS
+Mixed data errors,length_of_stay,validation,1443,471,0.0,0.0,0.0,0.0032071373081257208,Small,PASS
+Mixed data errors,prior_admissions_12m,validation,1443,471,0.0,0.0,0.0,1.9780039073905153e-05,Small,PASS
+Mixed data errors,comorbidity_count,validation,1443,471,0.0,0.0,0.0,0.006057713158003391,Small,PASS
+Mixed data errors,medication_count,validation,1443,471,0.0,0.0,0.0,0.015545161602329799,Small,PASS
+Mixed data errors,sodium,validation,1443,471,0.07761607761607761,0.0870488322717622,0.009432754655684591,0.006150107277093569,Small,PASS
+Mixed data errors,lives_alone,validation,1443,471,0.0,0.0,0.0,0.004507130742430433,Small,PASS
+Mixed data errors,diagnosis,validation,1443,471,0.0,0.0,0.0,0.013176494516902261,Small,PASS
+Mixed data errors,age,test,1443,493,0.002772002772002772,0.0,-0.002772002772002772,0.022988180366172346,Small,PASS
+Mixed data errors,length_of_stay,test,1443,493,0.0,0.0,0.0,0.008103174279274556,Small,PASS
+Mixed data errors,prior_admissions_12m,test,1443,493,0.0,0.0,0.0,9.772487639128362e-05,Small,PASS
+Mixed data errors,comorbidity_count,test,1443,493,0.0,0.0,0.0,0.001204892966336208,Small,PASS
+Mixed data errors,medication_count,test,1443,493,0.0,0.0,0.0,0.010469502304366387,Small,PASS
+Mixed data errors,sodium,test,1443,493,0.07761607761607761,0.31237322515212984,0.23475714753605223,0.41716846620695835,Large,WARN
+Mixed data errors,lives_alone,test,1443,493,0.0,0.0,0.0,0.0005258206866032282,Small,PASS
+Mixed data errors,diagnosis,test,1443,493,0.0,0.0,0.0,0.005435458249847939,Small,PASS
+Missing values,age,validation,1436,473,0.002785515320334262,0.0,-0.002785515320334262,0.016840850916675105,Small,PASS
+Missing values,length_of_stay,validation,1436,473,0.0,0.0,0.0,0.0027999850174344415,Small,PASS
+Missing values,prior_admissions_12m,validation,1436,473,0.0,0.0,0.0,1.2066846214094722e-05,Small,PASS
+Missing values,comorbidity_count,validation,1436,473,0.0,0.0,0.0,0.00643343903330744,Small,PASS
+Missing values,medication_count,validation,1436,473,0.0,0.0,0.0,0.016230331427390242,Small,PASS
+Missing values,sodium,validation,1436,473,0.0786908077994429,0.08668076109936575,0.007989953299922845,0.006058208563505133,Small,PASS
+Missing values,lives_alone,validation,1436,473,0.0,0.0,0.0,0.004314184455169728,Small,PASS
+Missing values,diagnosis,validation,1436,473,0.0,0.0,0.0,0.01320814117627471,Small,PASS
+Missing values,age,test,1436,491,0.002785515320334262,0.0,-0.002785515320334262,0.024160120893781136,Small,PASS
+Missing values,length_of_stay,test,1436,491,0.0,0.0,0.0,0.009310021353318675,Small,PASS
+Missing values,prior_admissions_12m,test,1436,491,0.0,0.0,0.0,6.276320434961481e-05,Small,PASS
+Missing values,comorbidity_count,test,1436,491,0.0,0.0,0.0,0.000978068896123525,Small,PASS
+Missing values,medication_count,test,1436,491,0.0,0.0,0.0,0.009775763284258738,Small,PASS
+Missing values,sodium,test,1436,491,0.0786908077994429,0.3136456211812627,0.2349548133818198,0.41467545972790376,Large,WARN
+Missing values,lives_alone,test,1436,491,0.0,0.0,0.0,0.0007331947024829946,Small,PASS
+Missing values,diagnosis,test,1436,491,0.0,0.0,0.0,0.006038418716906383,Small,PASS
+Invalid values,age,validation,1436,471,0.0,0.0,0.0,0.009377549494041248,Small,PASS
+Invalid values,length_of_stay,validation,1436,471,0.0,0.0,0.0,0.0029148521266601727,Small,PASS
+Invalid values,prior_admissions_12m,validation,1436,471,0.0,0.0,0.0,8.751579257244918e-06,Small,PASS
+Invalid values,comorbidity_count,validation,1436,471,0.0,0.0,0.0,0.006141321644519328,Small,PASS
+Invalid values,medication_count,validation,1436,471,0.0,0.0,0.0,0.015402066974525841,Small,PASS
+Invalid values,sodium,validation,1436,471,0.07799442896935933,0.0870488322717622,0.00905440330240287,0.0044203329789074645,Small,PASS
+Invalid values,lives_alone,validation,1436,471,0.0,0.0,0.0,0.004706363175392546,Small,PASS
+Invalid values,diagnosis,validation,1436,471,0.0,0.0,0.0,0.013212708633921315,Small,PASS
+Invalid values,age,test,1436,493,0.0,0.0,0.0,0.015069365795185512,Small,PASS
+Invalid values,length_of_stay,test,1436,493,0.0,0.0,0.0,0.00882648257416968,Small,PASS
+Invalid values,prior_admissions_12m,test,1436,493,0.0,0.0,0.0,7.049987508836129e-05,Small,PASS
+Invalid values,comorbidity_count,test,1436,493,0.0,0.0,0.0,0.001126964348503985,Small,PASS
+Invalid values,medication_count,test,1436,493,0.0,0.0,0.0,0.010173487313539646,Small,PASS
+Invalid values,sodium,test,1436,493,0.07799442896935933,0.06896551724137931,-0.009028911727980024,0.015856014458797994,Small,PASS
+Invalid values,lives_alone,test,1436,493,0.0,0.0,0.0,0.0005952826152501769,Small,PASS
+Invalid values,diagnosis,test,1436,493,0.0,0.0,0.0,0.005615124355792698,Small,PASS
+Duplicate records,age,validation,1443,473,0.0,0.0,0.0,0.00811339480334119,Small,PASS
+Duplicate records,length_of_stay,validation,1443,473,0.0,0.0,0.0,0.0030823083064997567,Small,PASS
+Duplicate records,prior_admissions_12m,validation,1443,473,0.0,0.0,0.0,2.4630430098866898e-05,Small,PASS
+Duplicate records,comorbidity_count,validation,1443,473,0.0,0.0,0.0,0.006356366025119374,Small,PASS
+Duplicate records,medication_count,validation,1443,473,0.0,0.0,0.0,0.016349738287029028,Small,PASS
+Duplicate records,sodium,validation,1443,473,0.07830907830907831,0.08668076109936575,0.008371682790287438,0.006216539287789882,Small,PASS
+Duplicate records,lives_alone,validation,1443,473,0.0,0.0,0.0,0.004123526840408904,Small,PASS
+Duplicate records,diagnosis,validation,1443,473,0.0,0.0,0.0,0.0131818481126731,Small,PASS
+Duplicate records,age,test,1443,491,0.0,0.0,0.0,0.014585080764814387,Small,PASS
+Duplicate records,length_of_stay,test,1443,491,0.0,0.0,0.0,0.008582027239636011,Small,PASS
+Duplicate records,prior_admissions_12m,test,1443,491,0.0,0.0,0.0,8.857618353176684e-05,Small,PASS
+Duplicate records,comorbidity_count,test,1443,491,0.0,0.0,0.0,0.0010499920244654436,Small,PASS
+Duplicate records,medication_count,test,1443,491,0.0,0.0,0.0,0.010065596481680882,Small,PASS
+Duplicate records,sodium,test,1443,491,0.07830907830907831,0.06924643584521385,-0.009062642463864456,0.015929359585001836,Small,PASS
+Duplicate records,lives_alone,test,1443,491,0.0,0.0,0.0,0.0006558684912529819,Small,PASS
+Duplicate records,diagnosis,test,1443,491,0.0,0.0,0.0,0.005848659019146053,Small,PASS
+Changed schema,age,validation,1436,473,0.0,0.0,0.0,0.007964077613294856,Small,PASS
+Changed schema,length_of_stay,validation,1436,473,0.0,0.0,0.0,0.0027999850174344415,Small,PASS
+Changed schema,prior_admissions_12m,validation,1436,473,0.0,0.0,0.0,1.2066846214094722e-05,Small,PASS
+Changed schema,comorbidity_count,validation,1436,473,0.0,0.0,0.0,0.00643343903330744,Small,PASS
+Changed schema,sodium,validation,1436,473,0.0786908077994429,0.08668076109936575,0.007989953299922845,0.006058208563505133,Small,PASS
+Changed schema,lives_alone,validation,1436,473,0.0,0.0,0.0,0.004314184455169728,Small,PASS
+Changed schema,diagnosis,validation,1436,473,0.0,0.0,0.0,0.01320814117627471,Small,PASS
+Changed schema,age,test,1436,491,0.0,0.0,0.0,0.01483618560083716,Small,PASS
+Changed schema,length_of_stay,test,1436,491,0.0,0.0,0.0,0.009310021353318675,Small,PASS
+Changed schema,prior_admissions_12m,test,1436,491,0.0,0.0,0.0,6.276320434961481e-05,Small,PASS
+Changed schema,comorbidity_count,test,1436,491,0.0,0.0,0.0,0.000978068896123525,Small,PASS
+Changed schema,sodium,test,1436,491,0.0786908077994429,0.06924643584521385,-0.00944437195422905,0.015839545234551587,Small,PASS
+Changed schema,lives_alone,test,1436,491,0.0,0.0,0.0,0.0007331947024829946,Small,PASS
+Changed schema,diagnosis,test,1436,491,0.0,0.0,0.0,0.006038418716906383,Small,PASS
+Shifted later period,age,validation,1436,473,0.0,0.0,0.0,0.007964077613294856,Small,PASS
+Shifted later period,length_of_stay,validation,1436,473,0.0,0.0,0.0,0.0027999850174344415,Small,PASS
+Shifted later period,prior_admissions_12m,validation,1436,473,0.0,0.0,0.0,1.2066846214094722e-05,Small,PASS
+Shifted later period,comorbidity_count,validation,1436,473,0.0,0.0,0.0,0.00643343903330744,Small,PASS
+Shifted later period,medication_count,validation,1436,473,0.0,0.0,0.0,0.016230331427390242,Small,PASS
+Shifted later period,sodium,validation,1436,473,0.0786908077994429,0.08668076109936575,0.007989953299922845,0.006058208563505133,Small,PASS
+Shifted later period,lives_alone,validation,1436,473,0.0,0.0,0.0,0.004314184455169728,Small,PASS
+Shifted later period,diagnosis,validation,1436,473,0.0,0.0,0.0,0.01320814117627471,Small,PASS
+Shifted later period,age,test,1436,491,0.0,0.0,0.0,0.8121354902339001,Large,WARN
+Shifted later period,length_of_stay,test,1436,491,0.0,0.0,0.0,0.009310021353318675,Small,PASS
+Shifted later period,prior_admissions_12m,test,1436,491,0.0,0.0,0.0,6.276320434961481e-05,Small,PASS
+Shifted later period,comorbidity_count,test,1436,491,0.0,0.0,0.0,0.000978068896123525,Small,PASS
+Shifted later period,medication_count,test,1436,491,0.0,0.0,0.0,0.009775763284258738,Small,PASS
+Shifted later period,sodium,test,1436,491,0.0786908077994429,0.06924643584521385,-0.00944437195422905,0.9029714990254186,Large,WARN
+Shifted later period,lives_alone,test,1436,491,0.0,0.0,0.0,0.0007331947024829946,Small,PASS
+Shifted later period,diagnosis,test,1436,491,0.0,0.0,0.0,0.006038418716906383,Small,PASS
+Possible leakage,age,validation,1436,473,0.0,0.0,0.0,0.007964077613294856,Small,PASS
+Possible leakage,length_of_stay,validation,1436,473,0.0,0.0,0.0,0.0027999850174344415,Small,PASS
+Possible leakage,prior_admissions_12m,validation,1436,473,0.0,0.0,0.0,1.2066846214094722e-05,Small,PASS
+Possible leakage,comorbidity_count,validation,1436,473,0.0,0.0,0.0,0.00643343903330744,Small,PASS
+Possible leakage,medication_count,validation,1436,473,0.0,0.0,0.0,0.016230331427390242,Small,PASS
+Possible leakage,sodium,validation,1436,473,0.0786908077994429,0.08668076109936575,0.007989953299922845,0.006058208563505133,Small,PASS
+Possible leakage,lives_alone,validation,1436,473,0.0,0.0,0.0,0.004676379028583094,Small,PASS
+Possible leakage,diagnosis,validation,1436,473,0.0,0.0,0.0,0.01320814117627471,Small,PASS
+Possible leakage,age,test,1436,491,0.0,0.0,0.0,0.01483618560083716,Small,PASS
+Possible leakage,length_of_stay,test,1436,491,0.0,0.0,0.0,0.009310021353318675,Small,PASS
+Possible leakage,prior_admissions_12m,test,1436,491,0.0,0.0,0.0,6.276320434961481e-05,Small,PASS
+Possible leakage,comorbidity_count,test,1436,491,0.0,0.0,0.0,0.000978068896123525,Small,PASS
+Possible leakage,medication_count,test,1436,491,0.0,0.0,0.0,0.009775763284258738,Small,PASS
+Possible leakage,sodium,test,1436,491,0.0786908077994429,0.06924643584521385,-0.00944437195422905,0.015839545234551587,Small,PASS
+Possible leakage,lives_alone,test,1436,491,0.0,0.0,0.0,1.856046618877702e-05,Small,PASS
+Possible leakage,diagnosis,test,1436,491,0.0,0.0,0.0,0.006038418716906383,Small,PASS

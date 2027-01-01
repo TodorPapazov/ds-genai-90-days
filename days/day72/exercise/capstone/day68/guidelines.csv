@@ -1,0 +1,7 @@
+doc_id,title,text
+GL-HF,Heart failure discharge follow-up guideline,"Guideline: patients discharged with heart failure should have a follow-up visit within 7 days, weigh themselves daily, follow a low sodium diet, and call the clinic for weight gain over 3 pounds in a day."
+GL-DM,Diabetes discharge follow-up guideline,"Guideline: patients discharged with type 2 diabetes should check blood glucose as instructed, review insulin technique before discharge, and have a follow-up visit within 14 days."
+GL-COPD,COPD discharge follow-up guideline,"Guideline: patients discharged after a COPD exacerbation should receive inhaler technique teaching, complete the steroid course, and have a follow-up visit within 14 days."
+GL-ACS,Cardiac event discharge follow-up guideline,Guideline: patients discharged after a myocardial infarction or chest pain evaluation should attend cardiac rehabilitation referral review and have a cardiology follow-up visit within 14 days.
+GL-ONC,Oncology discharge follow-up guideline,Guideline: patients discharged during oncology treatment should report fever of 100.4 F or higher immediately and have an oncology follow-up visit within 7 days.
+GL-GEN,General discharge follow-up guideline,"Guideline: every discharged patient should leave with a written medication list, warning signs to watch for, and a scheduled follow-up visit, usually within 7 to 14 days."

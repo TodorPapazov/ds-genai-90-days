@@ -1,0 +1,84 @@
+Day 72 healthcare capstone: data quality checks (simulated data only)
+Original cohort: 2400 discharges, 16 columns
+    period  rows      start        end
+     train  1436 2026-01-01 2026-06-16
+validation   473 2026-06-17 2026-08-08
+      test   491 2026-08-09 2026-09-30
+
+Scenario summary
+            scenario status  rows  failed_checks  row_issues  affected_rows  drift_warnings  leakage_failures
+     Original cohort   PASS  2400              0           0              0               0                 0
+   Mixed data errors   FAIL  2407             10          30             26               1                 0
+      Missing values   FAIL  2400              2           4              4               1                 0
+      Invalid values   FAIL  2400              7          15             15               0                 0
+   Duplicate records   FAIL  2407              3          11              7               0                 0
+      Changed schema   FAIL  2400              2           0              0               0                 0
+Shifted later period   WARN  2400              0           0              0               2                 0
+    Possible leakage   FAIL  2400              0           0              0               0                 1
+
+Mixed data errors: failed checks
+                    rule  failed_count
+            age.required             4
+     encounter_id.unique             6
+       patient_id.unique             5
+               age.range             3
+    length_of_stay.range             3
+  medication_count.range             2
+            sodium.range             3
+   department.consistent             2
+discharge_date.follow_up             2
+          contract.day69             1
+
+Missing sodium by period
+Original cohort: all 188/2400 (7.83%); train 7.87%; validation 8.67%; test 6.92%
+Mixed data errors: all 307/2407 (12.75%); train 7.76%; validation 8.70%; test 31.24%
+
+Drift from training: population stability index
+Original cohort
+period                validation    test
+feature                                 
+age                       0.0080  0.0148
+comorbidity_count         0.0064  0.0010
+diagnosis                 0.0132  0.0060
+length_of_stay            0.0028  0.0093
+lives_alone               0.0043  0.0007
+medication_count          0.0162  0.0098
+prior_admissions_12m      0.0000  0.0001
+sodium                    0.0061  0.0158
+
+Shifted later period
+period                validation    test
+feature                                 
+age                       0.0080  0.8121
+comorbidity_count         0.0064  0.0010
+diagnosis                 0.0132  0.0060
+length_of_stay            0.0028  0.0093
+lives_alone               0.0043  0.0007
+medication_count          0.0162  0.0098
+prior_admissions_12m      0.0000  0.0001
+sodium                    0.0061  0.9030
+
+Mixed data errors
+period                validation    test
+feature                                 
+age                       0.0186  0.0230
+comorbidity_count         0.0061  0.0012
+diagnosis                 0.0132  0.0054
+length_of_stay            0.0032  0.0081
+lives_alone               0.0045  0.0005
+medication_count          0.0155  0.0105
+prior_admissions_12m      0.0000  0.0001
+sodium                    0.0062  0.4172
+
+Sodium training median: 139.1
+Scenarios are copies held in memory. Other app pages continue to use the original cohort.
+The Day 72 checks did not use test outcomes.
+Check original cohort passes every check: PASS
+Check fixed periods match the Day 69 temporal split: PASS
+Check every scenario has the expected status: PASS
+Check every failing scenario is blocked before training: PASS
+Check forbidden model inputs are rejected: PASS
+Check SQL agrees with pandas duplicate counts: PASS
+Check imputation uses the training median: PASS
+Check source data remains unchanged: PASS
+Day 72 checks: PASS

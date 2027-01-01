@@ -1472,6 +1472,25 @@
         "Streamlit AppTest",
         "pytest"
       ]
+    },
+    {
+      "day": 72,
+      "folder": "day72",
+      "title": "Healthcare capstone data quality checks",
+      "tags": [
+        "Capstone",
+        "Streamlit",
+        "Healthcare AI",
+        "Readmission",
+        "Data quality",
+        "pandas",
+        "Data validation",
+        "Data drift",
+        "Data leakage",
+        "SQL",
+        "Streamlit AppTest",
+        "pytest"
+      ]
     }
   ]
 }
