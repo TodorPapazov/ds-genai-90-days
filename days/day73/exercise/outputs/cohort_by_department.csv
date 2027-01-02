@@ -1,0 +1,5 @@
+department,encounters,readmitted,readmission_rate,mean_length_of_stay
+Cardiology,1029,188,0.1827,3.99
+Oncology,391,68,0.1739,3.97
+Pulmonology,506,85,0.168,3.85
+Internal Medicine,474,74,0.1561,4.0

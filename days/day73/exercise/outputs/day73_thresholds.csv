@@ -1,0 +1,19 @@
+period,model,policy,threshold,accuracy,precision,recall,f1,flagged,tn,fp,fn,tp,flagged_rate,over_capacity
+selection,Uncalibrated,Locked capacity threshold,0.21,0.6917,0.2361,0.4722,0.3148,72,149,55,19,17,0.3,False
+selection,Uncalibrated,Fixed 0.20,0.2,0.7,0.2632,0.5556,0.3571,76,148,56,16,20,0.3166666667,True
+selection,Uncalibrated,Fixed 0.50,0.5,0.8417,0.3333,0.0556,0.0952,6,200,4,34,2,0.025,False
+selection,Sigmoid (Platt),Locked capacity threshold,0.18,0.7,0.2429,0.4722,0.3208,70,151,53,19,17,0.2916666667,False
+selection,Sigmoid (Platt),Fixed 0.20,0.2,0.7375,0.2712,0.4444,0.3368,59,161,43,20,16,0.2458333333,False
+selection,Sigmoid (Platt),Fixed 0.50,0.5,0.8417,0.3333,0.0556,0.0952,6,200,4,34,2,0.025,False
+selection,Isotonic,Locked capacity threshold,0.26,0.8208,0.36,0.25,0.2951,25,188,16,27,9,0.1041666667,False
+selection,Isotonic,Fixed 0.20,0.2,0.6917,0.2564,0.5556,0.3509,78,146,58,16,20,0.325,True
+selection,Isotonic,Fixed 0.50,0.5,0.8292,0.2222,0.0556,0.0889,9,197,7,34,2,0.0375,False
+test,Uncalibrated,Locked capacity threshold,0.21,0.7189,0.3288,0.5455,0.4103,146,305,98,40,48,0.2973523422,False
+test,Uncalibrated,Fixed 0.20,0.2,0.7047,0.3185,0.5682,0.4082,157,296,107,38,50,0.3197556008,True
+test,Uncalibrated,Fixed 0.50,0.5,0.833,0.8,0.0909,0.1633,10,401,2,80,8,0.02036659878,False
+test,Sigmoid (Platt),Locked capacity threshold,0.18,0.721,0.331,0.5455,0.412,145,306,97,40,48,0.2953156823,False
+test,Sigmoid (Platt),Fixed 0.20,0.2,0.7332,0.3307,0.4773,0.3907,127,318,85,46,42,0.2586558045,False
+test,Sigmoid (Platt),Fixed 0.50,0.5,0.833,0.8,0.0909,0.1633,10,401,2,80,8,0.02036659878,False
+test,Isotonic,Locked capacity threshold,0.26,0.8106,0.459,0.3182,0.3758,61,370,33,60,28,0.1242362525,False
+test,Isotonic,Fixed 0.20,0.2,0.7067,0.3228,0.5795,0.4146,158,296,107,37,51,0.3217922607,True
+test,Isotonic,Fixed 0.50,0.5,0.8371,0.6429,0.2045,0.3103,28,393,10,70,18,0.05702647658,False

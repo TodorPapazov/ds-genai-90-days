@@ -1,0 +1,328 @@
+scenario,rule,dimension,column,severity,status,failed_count,expected
+Original cohort,schema.missing_columns,Schema,(table),FAIL,PASS,0,all 16 contract columns
+Original cohort,schema.unexpected_columns,Schema,(table),FAIL,PASS,0,no unexpected columns
+Original cohort,schema.non_empty,Schema,(table),FAIL,PASS,0,at least one row
+Original cohort,encounter_id.required,Completeness,encounter_id,FAIL,PASS,0,value is present
+Original cohort,patient_id.required,Completeness,patient_id,FAIL,PASS,0,value is present
+Original cohort,discharge_date.required,Completeness,discharge_date,FAIL,PASS,0,value is present
+Original cohort,department.required,Completeness,department,FAIL,PASS,0,value is present
+Original cohort,diagnosis.required,Completeness,diagnosis,FAIL,PASS,0,value is present
+Original cohort,age.required,Completeness,age,FAIL,PASS,0,value is present
+Original cohort,length_of_stay.required,Completeness,length_of_stay,FAIL,PASS,0,value is present
+Original cohort,prior_admissions_12m.required,Completeness,prior_admissions_12m,FAIL,PASS,0,value is present
+Original cohort,comorbidity_count.required,Completeness,comorbidity_count,FAIL,PASS,0,value is present
+Original cohort,medication_count.required,Completeness,medication_count,FAIL,PASS,0,value is present
+Original cohort,lives_alone.required,Completeness,lives_alone,FAIL,PASS,0,value is present
+Original cohort,post_discharge_calls_30d.required,Completeness,post_discharge_calls_30d,FAIL,PASS,0,value is present
+Original cohort,readmitted_30d.required,Completeness,readmitted_30d,FAIL,PASS,0,value is present
+Original cohort,note_text.required,Completeness,note_text,FAIL,PASS,0,value is present
+Original cohort,simulated.required,Completeness,simulated,FAIL,PASS,0,value is present
+Original cohort,encounter_id.format,Validity,encounter_id,FAIL,PASS,0,SIM-ENC- followed by at least 4 digits
+Original cohort,patient_id.format,Validity,patient_id,FAIL,PASS,0,SIM-PAT- followed by at least 4 digits
+Original cohort,encounter_id.unique,Uniqueness,encounter_id,FAIL,PASS,0,one row per encounter
+Original cohort,patient_id.unique,Uniqueness,patient_id,FAIL,PASS,0,one encounter per simulated patient
+Original cohort,age.range,Validity,age,FAIL,PASS,0,integer from 18 to 100
+Original cohort,length_of_stay.range,Validity,length_of_stay,FAIL,PASS,0,integer from 1 to 30
+Original cohort,prior_admissions_12m.range,Validity,prior_admissions_12m,FAIL,PASS,0,integer from 0 to 20
+Original cohort,comorbidity_count.range,Validity,comorbidity_count,FAIL,PASS,0,integer from 0 to 20
+Original cohort,medication_count.range,Validity,medication_count,FAIL,PASS,0,integer from 0 to 40
+Original cohort,lives_alone.range,Validity,lives_alone,FAIL,PASS,0,integer from 0 to 1
+Original cohort,post_discharge_calls_30d.range,Validity,post_discharge_calls_30d,FAIL,PASS,0,integer from 0 to 30
+Original cohort,readmitted_30d.range,Validity,readmitted_30d,FAIL,PASS,0,integer from 0 to 1
+Original cohort,sodium.range,Validity,sodium,FAIL,PASS,0,"number from 115 to 160 mmol/L, or missing"
+Original cohort,diagnosis.allowed,Validity,diagnosis,FAIL,PASS,0,one of the five known diagnoses
+Original cohort,department.consistent,Consistency,department,FAIL,PASS,0,department matches the diagnosis
+Original cohort,discharge_date.format,Validity,discharge_date,FAIL,PASS,0,YYYY-MM-DD
+Original cohort,discharge_date.follow_up,Timeliness,discharge_date,FAIL,PASS,0,discharge at least 30 days before 2026-11-30
+Original cohort,note_text.present,Completeness,note_text,FAIL,PASS,0,non-empty text
+Original cohort,simulated.only,Validity,simulated,FAIL,PASS,0,simulated = 1
+Original cohort,sodium.dtype,Schema,sodium,FAIL,PASS,0,numeric column
+Original cohort,sodium.missing_rate,Completeness,sodium,WARN,PASS,0,missing rate at most 15%
+Original cohort,sodium.not_all_missing,Completeness,sodium,FAIL,PASS,0,at least one recorded sodium value
+Original cohort,contract.day69,Contract,(table),FAIL,PASS,0,accepted by the original Day 69 data contract
+Mixed data errors,schema.missing_columns,Schema,(table),FAIL,PASS,0,all 16 contract columns
+Mixed data errors,schema.unexpected_columns,Schema,(table),FAIL,PASS,0,no unexpected columns
+Mixed data errors,schema.non_empty,Schema,(table),FAIL,PASS,0,at least one row
+Mixed data errors,encounter_id.required,Completeness,encounter_id,FAIL,PASS,0,value is present
+Mixed data errors,patient_id.required,Completeness,patient_id,FAIL,PASS,0,value is present
+Mixed data errors,discharge_date.required,Completeness,discharge_date,FAIL,PASS,0,value is present
+Mixed data errors,department.required,Completeness,department,FAIL,PASS,0,value is present
+Mixed data errors,diagnosis.required,Completeness,diagnosis,FAIL,PASS,0,value is present
+Mixed data errors,age.required,Completeness,age,FAIL,FAIL,4,value is present
+Mixed data errors,length_of_stay.required,Completeness,length_of_stay,FAIL,PASS,0,value is present
+Mixed data errors,prior_admissions_12m.required,Completeness,prior_admissions_12m,FAIL,PASS,0,value is present
+Mixed data errors,comorbidity_count.required,Completeness,comorbidity_count,FAIL,PASS,0,value is present
+Mixed data errors,medication_count.required,Completeness,medication_count,FAIL,PASS,0,value is present
+Mixed data errors,lives_alone.required,Completeness,lives_alone,FAIL,PASS,0,value is present
+Mixed data errors,post_discharge_calls_30d.required,Completeness,post_discharge_calls_30d,FAIL,PASS,0,value is present
+Mixed data errors,readmitted_30d.required,Completeness,readmitted_30d,FAIL,PASS,0,value is present
+Mixed data errors,note_text.required,Completeness,note_text,FAIL,PASS,0,value is present
+Mixed data errors,simulated.required,Completeness,simulated,FAIL,PASS,0,value is present
+Mixed data errors,encounter_id.format,Validity,encounter_id,FAIL,PASS,0,SIM-ENC- followed by at least 4 digits
+Mixed data errors,patient_id.format,Validity,patient_id,FAIL,PASS,0,SIM-PAT- followed by at least 4 digits
+Mixed data errors,encounter_id.unique,Uniqueness,encounter_id,FAIL,FAIL,6,one row per encounter
+Mixed data errors,patient_id.unique,Uniqueness,patient_id,FAIL,FAIL,5,one encounter per simulated patient
+Mixed data errors,age.range,Validity,age,FAIL,FAIL,3,integer from 18 to 100
+Mixed data errors,length_of_stay.range,Validity,length_of_stay,FAIL,FAIL,3,integer from 1 to 30
+Mixed data errors,prior_admissions_12m.range,Validity,prior_admissions_12m,FAIL,PASS,0,integer from 0 to 20
+Mixed data errors,comorbidity_count.range,Validity,comorbidity_count,FAIL,PASS,0,integer from 0 to 20
+Mixed data errors,medication_count.range,Validity,medication_count,FAIL,FAIL,2,integer from 0 to 40
+Mixed data errors,lives_alone.range,Validity,lives_alone,FAIL,PASS,0,integer from 0 to 1
+Mixed data errors,post_discharge_calls_30d.range,Validity,post_discharge_calls_30d,FAIL,PASS,0,integer from 0 to 30
+Mixed data errors,readmitted_30d.range,Validity,readmitted_30d,FAIL,PASS,0,integer from 0 to 1
+Mixed data errors,sodium.range,Validity,sodium,FAIL,FAIL,3,"number from 115 to 160 mmol/L, or missing"
+Mixed data errors,diagnosis.allowed,Validity,diagnosis,FAIL,PASS,0,one of the five known diagnoses
+Mixed data errors,department.consistent,Consistency,department,FAIL,FAIL,2,department matches the diagnosis
+Mixed data errors,discharge_date.format,Validity,discharge_date,FAIL,PASS,0,YYYY-MM-DD
+Mixed data errors,discharge_date.follow_up,Timeliness,discharge_date,FAIL,FAIL,2,discharge at least 30 days before 2026-11-30
+Mixed data errors,note_text.present,Completeness,note_text,FAIL,PASS,0,non-empty text
+Mixed data errors,simulated.only,Validity,simulated,FAIL,PASS,0,simulated = 1
+Mixed data errors,sodium.dtype,Schema,sodium,FAIL,PASS,0,numeric column
+Mixed data errors,sodium.missing_rate,Completeness,sodium,WARN,PASS,0,missing rate at most 15%
+Mixed data errors,sodium.not_all_missing,Completeness,sodium,FAIL,PASS,0,at least one recorded sodium value
+Mixed data errors,contract.day69,Contract,(table),FAIL,FAIL,1,accepted by the original Day 69 data contract
+Missing values,schema.missing_columns,Schema,(table),FAIL,PASS,0,all 16 contract columns
+Missing values,schema.unexpected_columns,Schema,(table),FAIL,PASS,0,no unexpected columns
+Missing values,schema.non_empty,Schema,(table),FAIL,PASS,0,at least one row
+Missing values,encounter_id.required,Completeness,encounter_id,FAIL,PASS,0,value is present
+Missing values,patient_id.required,Completeness,patient_id,FAIL,PASS,0,value is present
+Missing values,discharge_date.required,Completeness,discharge_date,FAIL,PASS,0,value is present
+Missing values,department.required,Completeness,department,FAIL,PASS,0,value is present
+Missing values,diagnosis.required,Completeness,diagnosis,FAIL,PASS,0,value is present
+Missing values,age.required,Completeness,age,FAIL,FAIL,4,value is present
+Missing values,length_of_stay.required,Completeness,length_of_stay,FAIL,PASS,0,value is present
+Missing values,prior_admissions_12m.required,Completeness,prior_admissions_12m,FAIL,PASS,0,value is present
+Missing values,comorbidity_count.required,Completeness,comorbidity_count,FAIL,PASS,0,value is present
+Missing values,medication_count.required,Completeness,medication_count,FAIL,PASS,0,value is present
+Missing values,lives_alone.required,Completeness,lives_alone,FAIL,PASS,0,value is present
+Missing values,post_discharge_calls_30d.required,Completeness,post_discharge_calls_30d,FAIL,PASS,0,value is present
+Missing values,readmitted_30d.required,Completeness,readmitted_30d,FAIL,PASS,0,value is present
+Missing values,note_text.required,Completeness,note_text,FAIL,PASS,0,value is present
+Missing values,simulated.required,Completeness,simulated,FAIL,PASS,0,value is present
+Missing values,encounter_id.format,Validity,encounter_id,FAIL,PASS,0,SIM-ENC- followed by at least 4 digits
+Missing values,patient_id.format,Validity,patient_id,FAIL,PASS,0,SIM-PAT- followed by at least 4 digits
+Missing values,encounter_id.unique,Uniqueness,encounter_id,FAIL,PASS,0,one row per encounter
+Missing values,patient_id.unique,Uniqueness,patient_id,FAIL,PASS,0,one encounter per simulated patient
+Missing values,age.range,Validity,age,FAIL,PASS,0,integer from 18 to 100
+Missing values,length_of_stay.range,Validity,length_of_stay,FAIL,PASS,0,integer from 1 to 30
+Missing values,prior_admissions_12m.range,Validity,prior_admissions_12m,FAIL,PASS,0,integer from 0 to 20
+Missing values,comorbidity_count.range,Validity,comorbidity_count,FAIL,PASS,0,integer from 0 to 20
+Missing values,medication_count.range,Validity,medication_count,FAIL,PASS,0,integer from 0 to 40
+Missing values,lives_alone.range,Validity,lives_alone,FAIL,PASS,0,integer from 0 to 1
+Missing values,post_discharge_calls_30d.range,Validity,post_discharge_calls_30d,FAIL,PASS,0,integer from 0 to 30
+Missing values,readmitted_30d.range,Validity,readmitted_30d,FAIL,PASS,0,integer from 0 to 1
+Missing values,sodium.range,Validity,sodium,FAIL,PASS,0,"number from 115 to 160 mmol/L, or missing"
+Missing values,diagnosis.allowed,Validity,diagnosis,FAIL,PASS,0,one of the five known diagnoses
+Missing values,department.consistent,Consistency,department,FAIL,PASS,0,department matches the diagnosis
+Missing values,discharge_date.format,Validity,discharge_date,FAIL,PASS,0,YYYY-MM-DD
+Missing values,discharge_date.follow_up,Timeliness,discharge_date,FAIL,PASS,0,discharge at least 30 days before 2026-11-30
+Missing values,note_text.present,Completeness,note_text,FAIL,PASS,0,non-empty text
+Missing values,simulated.only,Validity,simulated,FAIL,PASS,0,simulated = 1
+Missing values,sodium.dtype,Schema,sodium,FAIL,PASS,0,numeric column
+Missing values,sodium.missing_rate,Completeness,sodium,WARN,PASS,0,missing rate at most 15%
+Missing values,sodium.not_all_missing,Completeness,sodium,FAIL,PASS,0,at least one recorded sodium value
+Missing values,contract.day69,Contract,(table),FAIL,FAIL,1,accepted by the original Day 69 data contract
+Invalid values,schema.missing_columns,Schema,(table),FAIL,PASS,0,all 16 contract columns
+Invalid values,schema.unexpected_columns,Schema,(table),FAIL,PASS,0,no unexpected columns
+Invalid values,schema.non_empty,Schema,(table),FAIL,PASS,0,at least one row
+Invalid values,encounter_id.required,Completeness,encounter_id,FAIL,PASS,0,value is present
+Invalid values,patient_id.required,Completeness,patient_id,FAIL,PASS,0,value is present
+Invalid values,discharge_date.required,Completeness,discharge_date,FAIL,PASS,0,value is present
+Invalid values,department.required,Completeness,department,FAIL,PASS,0,value is present
+Invalid values,diagnosis.required,Completeness,diagnosis,FAIL,PASS,0,value is present
+Invalid values,age.required,Completeness,age,FAIL,PASS,0,value is present
+Invalid values,length_of_stay.required,Completeness,length_of_stay,FAIL,PASS,0,value is present
+Invalid values,prior_admissions_12m.required,Completeness,prior_admissions_12m,FAIL,PASS,0,value is present
+Invalid values,comorbidity_count.required,Completeness,comorbidity_count,FAIL,PASS,0,value is present
+Invalid values,medication_count.required,Completeness,medication_count,FAIL,PASS,0,value is present
+Invalid values,lives_alone.required,Completeness,lives_alone,FAIL,PASS,0,value is present
+Invalid values,post_discharge_calls_30d.required,Completeness,post_discharge_calls_30d,FAIL,PASS,0,value is present
+Invalid values,readmitted_30d.required,Completeness,readmitted_30d,FAIL,PASS,0,value is present
+Invalid values,note_text.required,Completeness,note_text,FAIL,PASS,0,value is present
+Invalid values,simulated.required,Completeness,simulated,FAIL,PASS,0,value is present
+Invalid values,encounter_id.format,Validity,encounter_id,FAIL,PASS,0,SIM-ENC- followed by at least 4 digits
+Invalid values,patient_id.format,Validity,patient_id,FAIL,PASS,0,SIM-PAT- followed by at least 4 digits
+Invalid values,encounter_id.unique,Uniqueness,encounter_id,FAIL,PASS,0,one row per encounter
+Invalid values,patient_id.unique,Uniqueness,patient_id,FAIL,PASS,0,one encounter per simulated patient
+Invalid values,age.range,Validity,age,FAIL,FAIL,3,integer from 18 to 100
+Invalid values,length_of_stay.range,Validity,length_of_stay,FAIL,FAIL,3,integer from 1 to 30
+Invalid values,prior_admissions_12m.range,Validity,prior_admissions_12m,FAIL,PASS,0,integer from 0 to 20
+Invalid values,comorbidity_count.range,Validity,comorbidity_count,FAIL,PASS,0,integer from 0 to 20
+Invalid values,medication_count.range,Validity,medication_count,FAIL,FAIL,2,integer from 0 to 40
+Invalid values,lives_alone.range,Validity,lives_alone,FAIL,PASS,0,integer from 0 to 1
+Invalid values,post_discharge_calls_30d.range,Validity,post_discharge_calls_30d,FAIL,PASS,0,integer from 0 to 30
+Invalid values,readmitted_30d.range,Validity,readmitted_30d,FAIL,PASS,0,integer from 0 to 1
+Invalid values,sodium.range,Validity,sodium,FAIL,FAIL,3,"number from 115 to 160 mmol/L, or missing"
+Invalid values,diagnosis.allowed,Validity,diagnosis,FAIL,PASS,0,one of the five known diagnoses
+Invalid values,department.consistent,Consistency,department,FAIL,FAIL,2,department matches the diagnosis
+Invalid values,discharge_date.format,Validity,discharge_date,FAIL,PASS,0,YYYY-MM-DD
+Invalid values,discharge_date.follow_up,Timeliness,discharge_date,FAIL,FAIL,2,discharge at least 30 days before 2026-11-30
+Invalid values,note_text.present,Completeness,note_text,FAIL,PASS,0,non-empty text
+Invalid values,simulated.only,Validity,simulated,FAIL,PASS,0,simulated = 1
+Invalid values,sodium.dtype,Schema,sodium,FAIL,PASS,0,numeric column
+Invalid values,sodium.missing_rate,Completeness,sodium,WARN,PASS,0,missing rate at most 15%
+Invalid values,sodium.not_all_missing,Completeness,sodium,FAIL,PASS,0,at least one recorded sodium value
+Invalid values,contract.day69,Contract,(table),FAIL,FAIL,1,accepted by the original Day 69 data contract
+Duplicate records,schema.missing_columns,Schema,(table),FAIL,PASS,0,all 16 contract columns
+Duplicate records,schema.unexpected_columns,Schema,(table),FAIL,PASS,0,no unexpected columns
+Duplicate records,schema.non_empty,Schema,(table),FAIL,PASS,0,at least one row
+Duplicate records,encounter_id.required,Completeness,encounter_id,FAIL,PASS,0,value is present
+Duplicate records,patient_id.required,Completeness,patient_id,FAIL,PASS,0,value is present
+Duplicate records,discharge_date.required,Completeness,discharge_date,FAIL,PASS,0,value is present
+Duplicate records,department.required,Completeness,department,FAIL,PASS,0,value is present
+Duplicate records,diagnosis.required,Completeness,diagnosis,FAIL,PASS,0,value is present
+Duplicate records,age.required,Completeness,age,FAIL,PASS,0,value is present
+Duplicate records,length_of_stay.required,Completeness,length_of_stay,FAIL,PASS,0,value is present
+Duplicate records,prior_admissions_12m.required,Completeness,prior_admissions_12m,FAIL,PASS,0,value is present
+Duplicate records,comorbidity_count.required,Completeness,comorbidity_count,FAIL,PASS,0,value is present
+Duplicate records,medication_count.required,Completeness,medication_count,FAIL,PASS,0,value is present
+Duplicate records,lives_alone.required,Completeness,lives_alone,FAIL,PASS,0,value is present
+Duplicate records,post_discharge_calls_30d.required,Completeness,post_discharge_calls_30d,FAIL,PASS,0,value is present
+Duplicate records,readmitted_30d.required,Completeness,readmitted_30d,FAIL,PASS,0,value is present
+Duplicate records,note_text.required,Completeness,note_text,FAIL,PASS,0,value is present
+Duplicate records,simulated.required,Completeness,simulated,FAIL,PASS,0,value is present
+Duplicate records,encounter_id.format,Validity,encounter_id,FAIL,PASS,0,SIM-ENC- followed by at least 4 digits
+Duplicate records,patient_id.format,Validity,patient_id,FAIL,PASS,0,SIM-PAT- followed by at least 4 digits
+Duplicate records,encounter_id.unique,Uniqueness,encounter_id,FAIL,FAIL,6,one row per encounter
+Duplicate records,patient_id.unique,Uniqueness,patient_id,FAIL,FAIL,5,one encounter per simulated patient
+Duplicate records,age.range,Validity,age,FAIL,PASS,0,integer from 18 to 100
+Duplicate records,length_of_stay.range,Validity,length_of_stay,FAIL,PASS,0,integer from 1 to 30
+Duplicate records,prior_admissions_12m.range,Validity,prior_admissions_12m,FAIL,PASS,0,integer from 0 to 20
+Duplicate records,comorbidity_count.range,Validity,comorbidity_count,FAIL,PASS,0,integer from 0 to 20
+Duplicate records,medication_count.range,Validity,medication_count,FAIL,PASS,0,integer from 0 to 40
+Duplicate records,lives_alone.range,Validity,lives_alone,FAIL,PASS,0,integer from 0 to 1
+Duplicate records,post_discharge_calls_30d.range,Validity,post_discharge_calls_30d,FAIL,PASS,0,integer from 0 to 30
+Duplicate records,readmitted_30d.range,Validity,readmitted_30d,FAIL,PASS,0,integer from 0 to 1
+Duplicate records,sodium.range,Validity,sodium,FAIL,PASS,0,"number from 115 to 160 mmol/L, or missing"
+Duplicate records,diagnosis.allowed,Validity,diagnosis,FAIL,PASS,0,one of the five known diagnoses
+Duplicate records,department.consistent,Consistency,department,FAIL,PASS,0,department matches the diagnosis
+Duplicate records,discharge_date.format,Validity,discharge_date,FAIL,PASS,0,YYYY-MM-DD
+Duplicate records,discharge_date.follow_up,Timeliness,discharge_date,FAIL,PASS,0,discharge at least 30 days before 2026-11-30
+Duplicate records,note_text.present,Completeness,note_text,FAIL,PASS,0,non-empty text
+Duplicate records,simulated.only,Validity,simulated,FAIL,PASS,0,simulated = 1
+Duplicate records,sodium.dtype,Schema,sodium,FAIL,PASS,0,numeric column
+Duplicate records,sodium.missing_rate,Completeness,sodium,WARN,PASS,0,missing rate at most 15%
+Duplicate records,sodium.not_all_missing,Completeness,sodium,FAIL,PASS,0,at least one recorded sodium value
+Duplicate records,contract.day69,Contract,(table),FAIL,FAIL,1,accepted by the original Day 69 data contract
+Changed schema,schema.missing_columns,Schema,(table),FAIL,FAIL,1,all 16 contract columns; missing: medication_count
+Changed schema,schema.unexpected_columns,Schema,(table),FAIL,FAIL,1,no unexpected columns; found: insurance_plan
+Changed schema,schema.non_empty,Schema,(table),FAIL,PASS,0,at least one row
+Changed schema,encounter_id.required,Completeness,encounter_id,FAIL,PASS,0,value is present
+Changed schema,patient_id.required,Completeness,patient_id,FAIL,PASS,0,value is present
+Changed schema,discharge_date.required,Completeness,discharge_date,FAIL,PASS,0,value is present
+Changed schema,department.required,Completeness,department,FAIL,PASS,0,value is present
+Changed schema,diagnosis.required,Completeness,diagnosis,FAIL,PASS,0,value is present
+Changed schema,age.required,Completeness,age,FAIL,PASS,0,value is present
+Changed schema,length_of_stay.required,Completeness,length_of_stay,FAIL,PASS,0,value is present
+Changed schema,prior_admissions_12m.required,Completeness,prior_admissions_12m,FAIL,PASS,0,value is present
+Changed schema,comorbidity_count.required,Completeness,comorbidity_count,FAIL,PASS,0,value is present
+Changed schema,medication_count.required,Completeness,medication_count,FAIL,SKIPPED,0,value is present
+Changed schema,lives_alone.required,Completeness,lives_alone,FAIL,PASS,0,value is present
+Changed schema,post_discharge_calls_30d.required,Completeness,post_discharge_calls_30d,FAIL,PASS,0,value is present
+Changed schema,readmitted_30d.required,Completeness,readmitted_30d,FAIL,PASS,0,value is present
+Changed schema,note_text.required,Completeness,note_text,FAIL,PASS,0,value is present
+Changed schema,simulated.required,Completeness,simulated,FAIL,PASS,0,value is present
+Changed schema,encounter_id.format,Validity,encounter_id,FAIL,PASS,0,SIM-ENC- followed by at least 4 digits
+Changed schema,patient_id.format,Validity,patient_id,FAIL,PASS,0,SIM-PAT- followed by at least 4 digits
+Changed schema,encounter_id.unique,Uniqueness,encounter_id,FAIL,PASS,0,one row per encounter
+Changed schema,patient_id.unique,Uniqueness,patient_id,FAIL,PASS,0,one encounter per simulated patient
+Changed schema,age.range,Validity,age,FAIL,PASS,0,integer from 18 to 100
+Changed schema,length_of_stay.range,Validity,length_of_stay,FAIL,PASS,0,integer from 1 to 30
+Changed schema,prior_admissions_12m.range,Validity,prior_admissions_12m,FAIL,PASS,0,integer from 0 to 20
+Changed schema,comorbidity_count.range,Validity,comorbidity_count,FAIL,PASS,0,integer from 0 to 20
+Changed schema,medication_count.range,Validity,medication_count,FAIL,SKIPPED,0,integer from 0 to 40
+Changed schema,lives_alone.range,Validity,lives_alone,FAIL,PASS,0,integer from 0 to 1
+Changed schema,post_discharge_calls_30d.range,Validity,post_discharge_calls_30d,FAIL,PASS,0,integer from 0 to 30
+Changed schema,readmitted_30d.range,Validity,readmitted_30d,FAIL,PASS,0,integer from 0 to 1
+Changed schema,sodium.range,Validity,sodium,FAIL,PASS,0,"number from 115 to 160 mmol/L, or missing"
+Changed schema,diagnosis.allowed,Validity,diagnosis,FAIL,PASS,0,one of the five known diagnoses
+Changed schema,department.consistent,Consistency,department,FAIL,PASS,0,department matches the diagnosis
+Changed schema,discharge_date.format,Validity,discharge_date,FAIL,PASS,0,YYYY-MM-DD
+Changed schema,discharge_date.follow_up,Timeliness,discharge_date,FAIL,PASS,0,discharge at least 30 days before 2026-11-30
+Changed schema,note_text.present,Completeness,note_text,FAIL,PASS,0,non-empty text
+Changed schema,simulated.only,Validity,simulated,FAIL,PASS,0,simulated = 1
+Changed schema,sodium.dtype,Schema,sodium,FAIL,PASS,0,numeric column
+Changed schema,sodium.missing_rate,Completeness,sodium,WARN,PASS,0,missing rate at most 15%
+Changed schema,sodium.not_all_missing,Completeness,sodium,FAIL,PASS,0,at least one recorded sodium value
+Shifted later period,schema.missing_columns,Schema,(table),FAIL,PASS,0,all 16 contract columns
+Shifted later period,schema.unexpected_columns,Schema,(table),FAIL,PASS,0,no unexpected columns
+Shifted later period,schema.non_empty,Schema,(table),FAIL,PASS,0,at least one row
+Shifted later period,encounter_id.required,Completeness,encounter_id,FAIL,PASS,0,value is present
+Shifted later period,patient_id.required,Completeness,patient_id,FAIL,PASS,0,value is present
+Shifted later period,discharge_date.required,Completeness,discharge_date,FAIL,PASS,0,value is present
+Shifted later period,department.required,Completeness,department,FAIL,PASS,0,value is present
+Shifted later period,diagnosis.required,Completeness,diagnosis,FAIL,PASS,0,value is present
+Shifted later period,age.required,Completeness,age,FAIL,PASS,0,value is present
+Shifted later period,length_of_stay.required,Completeness,length_of_stay,FAIL,PASS,0,value is present
+Shifted later period,prior_admissions_12m.required,Completeness,prior_admissions_12m,FAIL,PASS,0,value is present
+Shifted later period,comorbidity_count.required,Completeness,comorbidity_count,FAIL,PASS,0,value is present
+Shifted later period,medication_count.required,Completeness,medication_count,FAIL,PASS,0,value is present
+Shifted later period,lives_alone.required,Completeness,lives_alone,FAIL,PASS,0,value is present
+Shifted later period,post_discharge_calls_30d.required,Completeness,post_discharge_calls_30d,FAIL,PASS,0,value is present
+Shifted later period,readmitted_30d.required,Completeness,readmitted_30d,FAIL,PASS,0,value is present
+Shifted later period,note_text.required,Completeness,note_text,FAIL,PASS,0,value is present
+Shifted later period,simulated.required,Completeness,simulated,FAIL,PASS,0,value is present
+Shifted later period,encounter_id.format,Validity,encounter_id,FAIL,PASS,0,SIM-ENC- followed by at least 4 digits
+Shifted later period,patient_id.format,Validity,patient_id,FAIL,PASS,0,SIM-PAT- followed by at least 4 digits
+Shifted later period,encounter_id.unique,Uniqueness,encounter_id,FAIL,PASS,0,one row per encounter
+Shifted later period,patient_id.unique,Uniqueness,patient_id,FAIL,PASS,0,one encounter per simulated patient
+Shifted later period,age.range,Validity,age,FAIL,PASS,0,integer from 18 to 100
+Shifted later period,length_of_stay.range,Validity,length_of_stay,FAIL,PASS,0,integer from 1 to 30
+Shifted later period,prior_admissions_12m.range,Validity,prior_admissions_12m,FAIL,PASS,0,integer from 0 to 20
+Shifted later period,comorbidity_count.range,Validity,comorbidity_count,FAIL,PASS,0,integer from 0 to 20
+Shifted later period,medication_count.range,Validity,medication_count,FAIL,PASS,0,integer from 0 to 40
+Shifted later period,lives_alone.range,Validity,lives_alone,FAIL,PASS,0,integer from 0 to 1
+Shifted later period,post_discharge_calls_30d.range,Validity,post_discharge_calls_30d,FAIL,PASS,0,integer from 0 to 30
+Shifted later period,readmitted_30d.range,Validity,readmitted_30d,FAIL,PASS,0,integer from 0 to 1
+Shifted later period,sodium.range,Validity,sodium,FAIL,PASS,0,"number from 115 to 160 mmol/L, or missing"
+Shifted later period,diagnosis.allowed,Validity,diagnosis,FAIL,PASS,0,one of the five known diagnoses
+Shifted later period,department.consistent,Consistency,department,FAIL,PASS,0,department matches the diagnosis
+Shifted later period,discharge_date.format,Validity,discharge_date,FAIL,PASS,0,YYYY-MM-DD
+Shifted later period,discharge_date.follow_up,Timeliness,discharge_date,FAIL,PASS,0,discharge at least 30 days before 2026-11-30
+Shifted later period,note_text.present,Completeness,note_text,FAIL,PASS,0,non-empty text
+Shifted later period,simulated.only,Validity,simulated,FAIL,PASS,0,simulated = 1
+Shifted later period,sodium.dtype,Schema,sodium,FAIL,PASS,0,numeric column
+Shifted later period,sodium.missing_rate,Completeness,sodium,WARN,PASS,0,missing rate at most 15%
+Shifted later period,sodium.not_all_missing,Completeness,sodium,FAIL,PASS,0,at least one recorded sodium value
+Shifted later period,contract.day69,Contract,(table),FAIL,PASS,0,accepted by the original Day 69 data contract
+Possible leakage,schema.missing_columns,Schema,(table),FAIL,PASS,0,all 16 contract columns
+Possible leakage,schema.unexpected_columns,Schema,(table),FAIL,PASS,0,no unexpected columns
+Possible leakage,schema.non_empty,Schema,(table),FAIL,PASS,0,at least one row
+Possible leakage,encounter_id.required,Completeness,encounter_id,FAIL,PASS,0,value is present
+Possible leakage,patient_id.required,Completeness,patient_id,FAIL,PASS,0,value is present
+Possible leakage,discharge_date.required,Completeness,discharge_date,FAIL,PASS,0,value is present
+Possible leakage,department.required,Completeness,department,FAIL,PASS,0,value is present
+Possible leakage,diagnosis.required,Completeness,diagnosis,FAIL,PASS,0,value is present
+Possible leakage,age.required,Completeness,age,FAIL,PASS,0,value is present
+Possible leakage,length_of_stay.required,Completeness,length_of_stay,FAIL,PASS,0,value is present
+Possible leakage,prior_admissions_12m.required,Completeness,prior_admissions_12m,FAIL,PASS,0,value is present
+Possible leakage,comorbidity_count.required,Completeness,comorbidity_count,FAIL,PASS,0,value is present
+Possible leakage,medication_count.required,Completeness,medication_count,FAIL,PASS,0,value is present
+Possible leakage,lives_alone.required,Completeness,lives_alone,FAIL,PASS,0,value is present
+Possible leakage,post_discharge_calls_30d.required,Completeness,post_discharge_calls_30d,FAIL,PASS,0,value is present
+Possible leakage,readmitted_30d.required,Completeness,readmitted_30d,FAIL,PASS,0,value is present
+Possible leakage,note_text.required,Completeness,note_text,FAIL,PASS,0,value is present
+Possible leakage,simulated.required,Completeness,simulated,FAIL,PASS,0,value is present
+Possible leakage,encounter_id.format,Validity,encounter_id,FAIL,PASS,0,SIM-ENC- followed by at least 4 digits
+Possible leakage,patient_id.format,Validity,patient_id,FAIL,PASS,0,SIM-PAT- followed by at least 4 digits
+Possible leakage,encounter_id.unique,Uniqueness,encounter_id,FAIL,PASS,0,one row per encounter
+Possible leakage,patient_id.unique,Uniqueness,patient_id,FAIL,PASS,0,one encounter per simulated patient
+Possible leakage,age.range,Validity,age,FAIL,PASS,0,integer from 18 to 100
+Possible leakage,length_of_stay.range,Validity,length_of_stay,FAIL,PASS,0,integer from 1 to 30
+Possible leakage,prior_admissions_12m.range,Validity,prior_admissions_12m,FAIL,PASS,0,integer from 0 to 20
+Possible leakage,comorbidity_count.range,Validity,comorbidity_count,FAIL,PASS,0,integer from 0 to 20
+Possible leakage,medication_count.range,Validity,medication_count,FAIL,PASS,0,integer from 0 to 40
+Possible leakage,lives_alone.range,Validity,lives_alone,FAIL,PASS,0,integer from 0 to 1
+Possible leakage,post_discharge_calls_30d.range,Validity,post_discharge_calls_30d,FAIL,PASS,0,integer from 0 to 30
+Possible leakage,readmitted_30d.range,Validity,readmitted_30d,FAIL,PASS,0,integer from 0 to 1
+Possible leakage,sodium.range,Validity,sodium,FAIL,PASS,0,"number from 115 to 160 mmol/L, or missing"
+Possible leakage,diagnosis.allowed,Validity,diagnosis,FAIL,PASS,0,one of the five known diagnoses
+Possible leakage,department.consistent,Consistency,department,FAIL,PASS,0,department matches the diagnosis
+Possible leakage,discharge_date.format,Validity,discharge_date,FAIL,PASS,0,YYYY-MM-DD
+Possible leakage,discharge_date.follow_up,Timeliness,discharge_date,FAIL,PASS,0,discharge at least 30 days before 2026-11-30
+Possible leakage,note_text.present,Completeness,note_text,FAIL,PASS,0,non-empty text
+Possible leakage,simulated.only,Validity,simulated,FAIL,PASS,0,simulated = 1
+Possible leakage,sodium.dtype,Schema,sodium,FAIL,PASS,0,numeric column
+Possible leakage,sodium.missing_rate,Completeness,sodium,WARN,PASS,0,missing rate at most 15%
+Possible leakage,sodium.not_all_missing,Completeness,sodium,FAIL,PASS,0,at least one recorded sodium value
+Possible leakage,contract.day69,Contract,(table),FAIL,PASS,0,accepted by the original Day 69 data contract

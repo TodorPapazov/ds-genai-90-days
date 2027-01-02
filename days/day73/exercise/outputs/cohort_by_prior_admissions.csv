@@ -1,0 +1,5 @@
+prior_group,encounters,readmitted,readmission_rate,mean_length_of_stay
+0,1054,136,0.129,3.96
+1,880,147,0.167,3.97
+2,342,85,0.2485,3.97
+3+,124,47,0.379,3.84

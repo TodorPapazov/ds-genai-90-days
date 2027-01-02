@@ -1491,6 +1491,26 @@
         "Streamlit AppTest",
         "pytest"
       ]
+    },
+    {
+      "day": 73,
+      "folder": "day73",
+      "title": "Healthcare capstone probability calibration",
+      "tags": [
+        "Capstone",
+        "Streamlit",
+        "Healthcare AI",
+        "Readmission",
+        "Probability calibration",
+        "Platt scaling",
+        "Isotonic regression",
+        "Brier score",
+        "Decision thresholds",
+        "Subgroup analysis",
+        "SQL",
+        "Streamlit AppTest",
+        "pytest"
+      ]
     }
   ]
 }

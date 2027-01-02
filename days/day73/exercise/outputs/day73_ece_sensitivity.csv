@@ -1,0 +1,13 @@
+strategy,bins,model,nonempty_bins,ece
+quantile,5,Uncalibrated,5,0.01485659267
+quantile,5,Sigmoid (Platt),5,0.02889974342
+quantile,5,Isotonic,5,0.03223749657
+quantile,10,Uncalibrated,10,0.03752866951
+quantile,10,Sigmoid (Platt),10,0.04804146209
+quantile,10,Isotonic,10,0.03615733161
+uniform,5,Uncalibrated,5,0.01551344054
+uniform,5,Sigmoid (Platt),5,0.03700819028
+uniform,5,Isotonic,5,0.03484545945
+uniform,10,Uncalibrated,8,0.01551344054
+uniform,10,Sigmoid (Platt),8,0.04018179162
+uniform,10,Isotonic,7,0.0440658775
